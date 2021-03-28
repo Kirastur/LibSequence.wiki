@@ -70,7 +70,7 @@ _If you are using 3rd party actions you must take care that the action is regist
 There are two actions already build in. We expect that you write your own actions to extend the LibSequence functionallity.
 
 ### broadcast
-Sends a broadcast to the player. The message-text must be set in the "message"-attribute.
+Sends a broadcast to all players. The message-text must be set in the "message"-attribute.
 
 ### command
 Executes a given command as it was entered in the server console. The command itself must be set in the "command"-attribute.You can disable the "commnad" action in the config.
