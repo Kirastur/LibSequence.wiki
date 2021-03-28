@@ -61,3 +61,7 @@ Evey sequence have a name. So you can handle more than one sequence. If you use 
                 action command
                 command time set day
 
+# Syntax check
+The syntax of a sequence is checked when the sequence is loaded or reloaded into plugin memory. Sequences with contains errors are not listed in outputs and cannot be executed.
+
+_If you are using 3rd party actions you must take care that the action is registered before you can load your sequence._
