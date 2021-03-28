@@ -1,0 +1,32 @@
+All config is done by the config.yml. 
+The plugin does not write dara to the config.yml by itself, so any changes must be made offline. They take effect only after a restart of the minecraft server.
+Only parameters defined in the „sequences“ section can be reloaded during runtime using the „/libsequence reload“ command.
+
+
+# startup
+
+### enableCommands: true
+Enables the /libsequence command.
+If the command is disabled, sequences can only be started by the API.
+
+### enableControlAPI: true
+Enables the ControlAPI.
+The ControlAPI is only needed to start local sequences defined in the LibSequence's config.yml.
+Sequences loaded in the Shared Sequencer are managed by the SequencerAPI, not by the ControlAPI.
+
+### enableSequencerAPI: true
+Enables the SequencerAPI.
+The Sequencer API ist used if you are a plugin developer and are using LibSequence to run your own sequences. You don't need the SequencerAPI if you are instanciating the LibSequencer objects on your own (so called „private sequencers“).
+
+The complete LibSequencer Framework is not startet up if all three options here are disabled. In this case, you can use only private sequencers.
+
+# commands
+
+### enableCommandAction: true
+Using commands as part of a sequence is a security risk because they are executed in the console context. So we give you the option to disable them.
+
+# sequences
+Here you can define your sequences. You can delete the out-of-the-box „demo“ sequence.
+
+# messages
+If  you want to translate the message visible to players to other languages, here you can adjust them. You can use a two-letter-lode („de“) or a five-letter-code („de-de“) to identnfy the language.
