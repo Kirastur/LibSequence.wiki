@@ -3,8 +3,8 @@ The ControlAPI is a another way to execute the sequences defined in the LibSeque
 # Getting the ControlAPI object
 Before you can use the ControlAPI, you must fetch the ControlAPI-Object first.
 
-    lsAPI=LibSequenceProvider.getAPI();
-    ControlAPI=lsAPI.getController();
+    LibSequenceAPI lsAPI=LibSequenceProvider.getAPI();
+    LibSequenceController ControlAPI=lsAPI.getController();
 
 # Using the ControlAPI
 
