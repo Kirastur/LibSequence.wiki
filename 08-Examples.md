@@ -1,1 +1,1 @@
-We have developed an example plugin based on this libaray. But this not yet uploaded to github. Please come again i a few days (this was written 2021-03-28).
+We have developed an example plugin based on this library. But this not yet uploaded to github. Please come again i a few days (this was written 2021-03-28).
