@@ -9,7 +9,7 @@ Some names have a special meaning. Other names are used only in specific scenari
 This name defines the action which should be executed when the sequence reaces this step.
 
 ### wait-after-action
-This name defines how long the sequence should pauses after the action is executed.
+This name defines how long the sequence should pauses after the action is executed. Time is given in seconds
 
 # Examples
 
