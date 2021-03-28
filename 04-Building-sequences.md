@@ -67,7 +67,7 @@ The syntax of a sequence is checked when the sequence is loaded or reloaded into
 _If you are using 3rd party actions you must take care that the action is registered before you can load your sequence._
 
 # Buildin Actions
-There are two actions already build in. We expect that you write your own actions to extend the LibSequence functionallity
+There are two actions already build in. We expect that you write your own actions to extend the LibSequence functionallity.
 
 ### broadcast
 Sends a broadcast to the player. The message-text must be set in the "message"-attribute.
