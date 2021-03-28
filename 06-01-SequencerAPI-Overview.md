@@ -6,19 +6,21 @@ Normally only one instance of a sequencer is running - this is the so called sha
 
 # Sections
 A section is a set of sequences delivered by a single source. Normally every plugin which delivres a sequence is a "source". But you can split up your plugin to be seen as more than one source.
-All sequences of a section has the same "owner". Only the owner can start, cancel or modify a sequence. The owner can create a "token" for the sequence and can give this token to other plugins, you they are able to start the sequence even if they are not the owner.
+All sequences of a section has the same "owner". Only the owner can start, cancel or modify a sequence. The owner can create a "token" for the sequence and can give this token to other plugins, so they are able to start the sequence even if they are not the owner.
 
-# 
+# Callback
+Each section is identified by its callback object. The callback-object is responsable for:
+* Load and relod the sequences into the shared sequencer memory.
+* Start the Bukkit wait task, so the sequence is executed in the context of your plugin and not in the context of the library.
+* Handle exceptions during sequence execution.
+* Receive debug notifications, e.g. when a sequence step is reached.
+
+It is also used as an authentication for the owner, so the callback object must not be given to other untrusted plugins.
+
+# Getting the SequencerAPI object
+Before you can use the SequencerAPI, you must fetch the SequencerAPI-Object first.
+
+    LibSequenceAPI lsAPI=LibSequenceProvider.getAPI();
+    LibSequenceSequencer SequencerAPI=lsAPI.getSequencer();
 
 
-
-
-another way to execute the sequences defined in the LibSequence's config.yml. It does much the same as the commands described in the chapter before.
-
-# Getting the ControlAPI object
-Before you can use the ControlAPI, you must fetch the ControlAPI-Object first.
-
-    lsAPI=LibSequenceProvider.getAPI();
-    ControlAPI=lsAPI.getController();
-
-# Using the ControlAPI
