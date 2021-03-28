@@ -51,3 +51,6 @@ You can build you own Java objects which inherits the LibSequence objects to ext
 ### Custom Actions
 Furthermore you can define you own actions and provide them for use by other plugins.
 
+## Your first step
+Together with the plugin default config you receive an example sequence called "demo". Simple run "/libsequence start demo" from the console. If this command should be executed by a player, you must give him the permissions "libsequence.command.start" and "libsequence.sequence.demo" first.
+
