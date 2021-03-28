@@ -41,8 +41,8 @@ You define your sequence in the LibSequence config.yml.
 Then you use the LibSequence _ControlAPI_ to start a sequence.
 
 ### 3. Use API with the shared sequencer
-You load your own sequences into the scheduler using the SchedulerAPI. These schedules can be read from your own *.yml files delivered with your plugin, or you build the sequence on-the-fly inside you plugin using java MAP objects.
-Then you can use the SchedulerAPI to start your sequences or handover a security token to other plugins so they can start your sequences.
+You load your own sequences into the scheduler using the _SequencerAPI_. These schedules can be read from your own *.yml files delivered with your plugin, or you build the sequence on-the-fly inside you plugin using java MAP objects.
+Then you can use the SequencerAPI to start your sequences or handover a security token to other plugins so they can start your sequences.
 This is the most common way the LibSequence is designed to use for.
 
 ### 4.  Use private sequencers (no API needed)
