@@ -73,4 +73,4 @@ There are two actions already build in. We expect that you write your own action
 Sends a broadcast to all players. The message-text must be set in the "message"-attribute.
 
 ### command
-Executes a given command as it was entered in the server console. The command itself must be set in the "command"-attribute.You can disable the "commnad" action in the config.
+Executes a given command as it was entered in the server console. The command itself must be set in the "command"-attribute. You can disable the "command" action in the config.
