@@ -47,7 +47,7 @@ In ths example we have two steps: The first "message" is brodcasted just after t
 
 ### Multiple Sequences
 
-Evey sequence have a name. So you can handle more than one sequence. If you use the local shedduler, the sequences have to be defined in the LibSequence config.yml. You must place the sequences in the predefined section „sequences“ there.
+Every sequence have a name. So you can handle more than one sequence. If you use the local shedduler, the sequences have to be defined in the LibSequence config.yml. You must place the sequences in the predefined section „sequences“ there.
 
     sequences:
 
@@ -65,3 +65,12 @@ Evey sequence have a name. So you can handle more than one sequence. If you use 
 The syntax of a sequence is checked when the sequence is loaded or reloaded into plugin memory. Sequences with contains errors are not listed in outputs and cannot be executed.
 
 _If you are using 3rd party actions you must take care that the action is registered before you can load your sequence._
+
+# Buildin Actions
+There are two actions already build in. We expect that you write your own actions to extend the LibSequence functionallity
+
+### broadcast
+Sends a broadcast to the player. The message-text must be set in the "message"-attribute.
+
+### command
+Executes a given command as it was entered in the server console. The command itself must be set in the "command"-attribute.You can disable the "commnad" action in the config.
