@@ -1,0 +1,40 @@
+# Commands
+All commands can be executed by using the „/libsequence“ command.
+
+### /libsequence start _SequenceName_
+Starts the Sequence with the given name. The sequence must be defined in the LibSequence's config.yml.
+
+### /libsequence stop _SequenceName_
+Stops all sequences with the given name which are currently running. Does only work for sequences defined in the LibSequence's config.yml.
+
+### /libsequence list
+List all sequences defined in the LibSequence's config.yml.
+Only sequences the caller has execute-permission for are listed.
+
+### /libsequence info
+List all curently runnung sequences. Only sequences defined in in the LibSequence's config.yml are print out.
+
+### /libsequence reload
+Reload all sequences from the LibSequence's config.yml. 
+Does not affeced sequences loaded by the SequencerAPI. 
+
+# Permissions
+There are two types of permission: Command-based and sequence-based.
+
+Command-based permissions are needed to execute a specific command. Per default only OP is allowed to execute /libsequece commands
+
+`libsequence.command.start`: Can execure /libsequence start <SequenceName>
+
+`libsequence.command.cancel`: Can execute /libsequence cancel <SequenceName>
+
+`libsequence.command.list`: Can execute /libsequence list
+
+`libsequence.command.info`: Can execute /libsequence info
+
+`libsequence.command.reload`: Can execute /libsequence reload
+
+`libsequence.sequence.*`: Can access all sequences
+
+To have access to a specific sequence (e.g. start or cancel a sequence) the palyer does also need a permission dedicated to ths sequence. The name of the permission is dreived from the sequence name „libsequence.sequence.<SequenceName>“. E.g. if you have a sequence called „demo“, the permissionname is „libsequence.sequence.demo“.
+
+The permission system does only check if the start or cancel is called by the /libsequence-command. Is does not care when the sequence is started or cancelled by the ControlAPI.
