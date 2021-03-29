@@ -1,1 +1,0 @@
-We have developed an example plugin based on this library. But this not yet uploaded to github. Please come again in a few days (this was written 2021-03-28).
