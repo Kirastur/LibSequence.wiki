@@ -1,3 +1,5 @@
+## First example
+
 Copy the complete "sequences" section fom LibSequence's config.yml to your plugin's config.yml (so you can use the "demo" sequence inside of your own plugin). Then include the following code in your plugin:
 
     // Get the LibSequence Sequencer API     
@@ -16,3 +18,7 @@ Copy the complete "sequences" section fom LibSequence's config.yml to your plugi
     // Unload the sequence definition
     // It is safe to unload while the sequence is still running
     LibSequenceConfigResult sqConfigResultRemove = sqSequencer.removeSection(sqCallback);
+
+
+## Ragnarök
+We have written an complete plugin using the LibSequence. Please see [https://github.com/Kirastur/Ragnarok-shutdown](https://github.com/Kirastur/Ragnarok-shutdown)
