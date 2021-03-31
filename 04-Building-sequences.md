@@ -53,13 +53,14 @@ Every sequence have a name. So you can handle more than one sequence. If you use
 
         demo:
             1:
-                action broadcast
-                message this is a demo broadcast
+                action: broadcast
+                message: this is a demo broadcast
 
         sunrise:
             1:
-                action command
-                command time set day
+                action: command
+                command: time set day
+                sender: initiator 
 
 # Syntax check
 The syntax of a sequence is checked when the sequence is loaded or reloaded into plugin memory. Sequences with contains errors are not listed in outputs and cannot be executed.
@@ -74,3 +75,5 @@ Sends a broadcast to all players. The message-text must be set in the "message"-
 
 ### command
 Executes a given command as it was entered in the server console. The command itself must be set in the "command"-attribute. You can disable the "command" action in the config.
+
+Normally the command is executed as server console. But you can select that the command should be executed in the context of the initiator (the player or command block who triggered the sequence start). For this, set the optional attribute "sender" to "intiator". Other value for the "sender"-attribute is "console" (which is the same as you are obmitting the "sender"-attribute).
