@@ -26,7 +26,7 @@ A Sequence is an ordered list of steps. The steps are executed straight forward 
 
         3:
             action: command
-            command: /time set noon
+            command: time set noon
 
 ## How to use
 There are four ways you can use the LibSequence:
