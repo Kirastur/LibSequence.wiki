@@ -28,9 +28,10 @@ Before you can use the SequencerAPI, you must fetch the SequencerAPI-Object firs
     LibSequenceSequencer SequencerAPI=lsAPI.getSequencer();
 
 # Managers
-The sequencer is build on top of three "managers"
+The sequencer is build on top of four "managers"
 * The ConfigManager is responsible for parsing the sequence definitions and loading them into memory
 * The RunManager manages a list of currently running sequence instances, and for starting and stopping them
 * The ActionManager handles the registration ad execution of actions (which are part of a sequence step)
+* The PlaceholderManager handles the replacement of placeholders in attributes.
 
 
