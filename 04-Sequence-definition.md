@@ -1,5 +1,9 @@
 # General
 A sequence is a collection if steps.
-A step is a unordered list of name/value pairs, called attributes.
-Some names have a special meaning. Other names are used only in specific scenarios
+
+A step is an unordered list of name/value pairs, called attributes.
+
+Sequences are grouped together to "sections". Normally a section represents a single plugin using the LibSequence.
+
+The action which is taken when a step is reached is called "action".
 
