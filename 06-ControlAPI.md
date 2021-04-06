@@ -17,10 +17,16 @@ Check if a sequence with a given name is known and executable by the LibSequence
 ### `public boolean hasPermission(Player player, String sequenceName)`
 Check if the given player has the permission to execute the given sequence. The needed permission is "libsequence.sequence._sequencename_".
 
-### `public LibSequenceRunResult execute(String sequenceName, CommandSender initiator)`
+### `public LibSequenceRunResult execute(String sequenceName, LibSequenceRunOptions runOptions)`
 Executes the sequence with the given name. You can run a sequence more than once at the same time.
 The return is a status object containing a link to the instance of the sequence you have just started, or the error information.
-The initiator can be null (in this case the "command" action always executes the command as ConsoleSender).
+
+The runOption can contain:
+* Initiator (CommandSender)
+* Placeholders
+* Action authorization keys
+
+For more information about the runOption, please see the _SequencerAPI_.
 
 ### `public LibSequenceRunResult cancel(String sequenceName)`
 Cancel all running sequences with the given name. If more than one instance is running at the same time, all of them are cancelled.
