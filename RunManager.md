@@ -9,7 +9,7 @@ This starts a sequence with the given name. For authorization you must provide y
 ### `public LibSequenceRunResult cancelSequence(LibSequenceRunningSequence runningSequence)`
 Cancel the given sequence. The runningSequence is part of the LibSequenceRunResult (please see the error-handling chapter for more information).
 
-## `public LibSequenceRunResult cancelSequenceByName(LibSequenceCallback callback, String sequenceName)`
+### `public LibSequenceRunResult cancelSequenceByName(LibSequenceCallback callback, String sequenceName)`
 Cancel all sequences with a given name. For authorization you must provide your callback-object. 
 
 ### `public Set<LibSequenceRunningSequence> queryRunningSequences(LibSequenceCallback callback)`
