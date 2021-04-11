@@ -1,7 +1,7 @@
 API function calls often returns a "Result"-Object. Every Manager has defined it's own Result-Object, but all are build on the same mechanism.
 
 # Result-Object
-### `public Boolean hasError()`
+### `public boolean hasError()`
 True if the Result represents an ERROR, False if OK (success).
 
 ### `public final _xxx_ errorCode`
@@ -16,7 +16,7 @@ Generate a textual representation of the error.
 ### `public final String sequenceName`
 Name of the sequence the Result belogs to.
 
-### `public final Integer stepNr`
+### `public final integer stepNr`
 Number of the step (if applicable) the Result belongs to.
 
 ### `public final LibSequenceRunningSequence newSequence` (only Run)
@@ -59,6 +59,3 @@ Normally a sequence is checked on load. But the check is done also just before e
 * LSAERR_MISSING_ATTRIBUTE ("Required attribute is mssing"),
 * LSAERR_WRONG_INSTANCE ("Step belongs to another instance"),
 * LSAERR_EXCEPTION ("Exception caught");
-
-
-
