@@ -13,11 +13,15 @@ An Action can be
 
 A Sequence is an ordered list of steps. The steps are executed straight forward one by one in the defined order. Branches, loops, conditions etc. are not implemented. The sequence stops after the last step is executed.
 
+## Features
+* Support placeholders (local placeholders and PlaceholderAPI)
+* Can resolve chains (Player => Button => CommandBlock => Sequene) to detect the correct initiator
+
 ## Example
     demo:
         1:
             action: broadcast
-            message: First notification
+            message: Sequence is started by %PLAYER%
             wait-after-action: 10
 
         2:
