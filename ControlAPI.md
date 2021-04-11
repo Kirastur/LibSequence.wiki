@@ -52,7 +52,7 @@ This Enum contains the error or "LSRERR_OK" if all is OK. Please see _LibSequenc
 ### `public final LibSequenceConfigResult configResult`
 This object contains more infos about the syntax error if the start is rejected due to a configuration error. Please see the _SequencerAPI_ for more information.
 
-### `public Boolean hasError()`
+### `public boolean hasError()`
 True if the operation (start or cancel) has delivered an error. You can see query the _errorCode_ or _toString()_ for more information.
 
 ### `public String toString()`
