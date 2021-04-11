@@ -16,3 +16,4 @@
 > * [[PlaceholderManager]]
 > * [[ChainManager]]
 > * [[runOptions]]
+> * [[Error Handling]]
