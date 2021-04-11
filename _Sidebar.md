@@ -4,3 +4,4 @@
 1. [[Configuration]]
 1. [[Sequence definition]]
 > 1. [[Building sequences]]
+> 1. [[Predefined Actions]]
