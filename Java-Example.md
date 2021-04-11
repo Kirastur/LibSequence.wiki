@@ -14,7 +14,7 @@ Copy the complete "sequences" section fom LibSequence's config.yml to your plugi
 
     // Set the Options
     LibSequenceRunOptions runOptions = new LibSequenceRunOptions();
-    // Add needed options here
+    // Add needed options here (or leave it blank)
  
     // Start the sequence
     LibSequenceRunResult sqRunResult = sqSequencer.executeOwnSequence(sqCallback, "demo", runOptions);
