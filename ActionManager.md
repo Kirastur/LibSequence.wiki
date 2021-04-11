@@ -33,4 +33,5 @@ Now the ActionManager expects that the action-object handles the action. For Ret
 * The action-object can access the _runOptions_ by using "sequence.getRunOptions()"
 * The action-object can call the Placeholder Resolver by using "sequence.resolvePlaceholder"
 * It is intended that the action-object does not have access to the complete sequence, the runManager or the sequence owner's callback-object
+* _In one of the next versions we will make the plugin-object accessable for actions so they can execute Bukkit-Operations in the context the sequence is running in._
 
