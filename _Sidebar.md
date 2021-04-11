@@ -1,1 +1,1 @@
-[Home](https://github.com/Kirastur/LibSequence/wiki)
+[[Home]]
