@@ -12,8 +12,8 @@ can resolve to:
 # Predefined Placeholders
 If you set an initiator (CommandSender) in the runOptions, the system will automatically set the following placeholders:
 
-    USER: <The name of of the CommandSender object, e.g. Player Name>
-    PLAYER: <If the CommandSender is a player, this is the Displayname. For other objects, it is the same as USER>
+    NAME: <The name of of the CommandSender object, e.g. Player Name>
+    PLAYER: <If the CommandSender is a player, this is the Displayname. For other objects, it is the same as NAME>
 
 # PlaceholderAPI
 If PlaceholderAPI is installed, the placeholder resolver tries to resove the string using the PlaceholderAPI. Local definded placeholders take precedence over PlaceholderAPI.
