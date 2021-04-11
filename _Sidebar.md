@@ -17,3 +17,4 @@
 > * [[ChainManager]]
 > * [[runOptions]]
 > * [[Error Handling]]
+* [[Private Sequencers]]
