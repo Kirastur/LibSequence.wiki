@@ -4,7 +4,7 @@ The runOption defines additional options for the sequence execution.
 Add a Placeholder. The action can lateron call "resolvePlaceholder" to replace a placeholder with a given value. Please see the chapter "Placeholders" for more information.
 
 ### `public void setInitiator(CommandSender initiator)`
-Sets the initiator of a sequence. This automatically creates the two predifined placeholders %USER% and "%PLAYER%.
+Sets the initiator of a sequence. This automatically creates the two predifined placeholders %NAME% and "%PLAYER%.
 
 Together with the "initiator" attribute of the "command"-action you can control in which context the command should be executed.
 
