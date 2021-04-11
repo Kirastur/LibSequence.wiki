@@ -19,3 +19,4 @@
 > * [[Error Handling]]
 * [[Private Sequencers]]
 * [[Java Example]]
+* [[Final Remarks]]
