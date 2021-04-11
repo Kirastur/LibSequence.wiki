@@ -6,5 +6,6 @@
 > * [[Building sequences]]
 > * [[Predefined Actions]]
 > * [[Placeholders]]
+> * [[Chains]]
 * [[ControlAPI]]
 * [[SequencerAPI]]
