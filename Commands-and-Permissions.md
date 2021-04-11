@@ -23,7 +23,7 @@ There are two types of permission: Command-based and sequence-based.
 
 Command-based permissions are needed to execute a specific command. Per default only OP is allowed to execute /libsequece commands
 
-`libsequence.command.start`: Can execure /libsequence start <SequenceName>
+`libsequence.command.start`: Can execute /libsequence start <SequenceName>
 
 `libsequence.command.cancel`: Can execute /libsequence cancel <SequenceName>
 
@@ -33,8 +33,11 @@ Command-based permissions are needed to execute a specific command. Per default 
 
 `libsequence.command.reload`: Can execute /libsequence reload
 
-`libsequence.sequence.*`: Can access all sequences
+`libsequence.command.*`: Can execute all commands
 
-To have access to a specific sequence (e.g. start or cancel a sequence) the palyer does also need a permission dedicated to ths sequence. The name of the permission is dreived from the sequence name „libsequence.sequence.<SequenceName>“. E.g. if you have a sequence called „demo“, the permissionname is „libsequence.sequence.demo“.
+To have access to a specific sequence (e.g. start or cancel a sequence) the palyer does also need a permission dedicated to ths sequence. The name of the permission is derived from the sequence name „libsequence.sequence._SequenceName_“. E.g. if you have a sequence called „demo“, the permissionname is „libsequence.sequence.demo“.
 
-The permission system does only check if the start or cancel is called by the /libsequence-command. Is does not care when the sequence is started or cancelled by the ControlAPI.
+Or you can use `libsequence.sequence.*` to grant the player access to all sequences.
+
+
+The permission system does only check if the start or cancel is called by the /libsequence command. Is does not care if the sequence is started or cancelled by the ControlAPI.
