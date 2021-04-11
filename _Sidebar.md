@@ -7,3 +7,4 @@
 > * [[Predefined Actions]]
 > * [[Placeholders]]
 * [[ControlAPI]]
+* [[SequencerAPI]]
