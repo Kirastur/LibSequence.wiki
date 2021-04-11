@@ -1,5 +1,5 @@
 All config is done by the config.yml. 
-The plugin does not write dara to the config.yml by itself, so any changes must be made offline. They take effect only after a restart of the minecraft server.
+The plugin does not write data to the config.yml itself, so any changes must be made offline. They take effect only after a restart of the minecraft server.
 Only parameters defined in the „sequences“ section can be reloaded during runtime using the „/libsequence reload“ command.
 
 
@@ -24,6 +24,9 @@ The complete LibSequencer Framework is not startet up if all three options here 
 
 ### enableCommandAction: true
 Using commands as part of a sequence is a security risk because they are executed in the console context. So we give you the option to disable them.
+
+### enableChainEvents: true
+Enables the event listener to resove chained interactions
 
 # sequences
 Here you can define your sequences. You can delete the out-of-the-box „demo“ sequence.
