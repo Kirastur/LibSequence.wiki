@@ -5,6 +5,8 @@ Sends a broadcast to all players.
 
     message: <Message-Text sent as broadcast to all players>
 
+Placeholders are resolved automatically. You can use the "§" char to select a color.
+
 ### command
 Executes a given minecraft command.
 
@@ -13,7 +15,8 @@ Executes a given minecraft command.
 
 The command itself must be set in the "command"-attribute. You can disable the "command" action in the config.
 
-Normally the command is executed as server console. But you can select that the command should be executed in the context of the initiator (the player or command block who triggered the sequence start). For this, set the optional attribute "sender" to "intiator". Other value for the "sender"-attribute is "console" (which is the same as you are obmitting the "sender"-attribute).
+Normally the command is executed as server console. But you can select that the command should be executed in the context of the initiator (the player who triggered the sequence start). For this, set the optional attribute "sender" to "intiator". Other value for the "sender"-attribute is "console" (which is the same as you are obmitting the "sender"-attribute).
+Chained interactions (e.g. Player => Button => CommandBlock => Sequence) are resolved automatically to get the "real" initiator.
 
 ### info
 Sends a info-message to the server.console (like _plugin.getLogger().info_)
