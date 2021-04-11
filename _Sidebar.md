@@ -13,3 +13,4 @@
 > * [[ConfigManager]]
 > * [[RunManager]]
 > * [[ActionManager]]
+> * [[PlaceholderManager]]
