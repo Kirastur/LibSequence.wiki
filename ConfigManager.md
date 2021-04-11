@@ -12,10 +12,10 @@ This removes the section from ConfigManager. All sequences of this sections beco
 ### `public String getSecurityToken (LibSequenceCallback callback, String sequenceName)`
 With this function you can request a security token. Then you can handover this token to another plugin. With this SecurityToken that plugin can start the sequence even if he has no knowledge about the callback-object.
 
-### `public Boolean hasForeignSequence(String securityToken)`
+### `public boolean hasForeignSequence(String securityToken)`
 This simply validates if a given security token is valid, this means if it fits to one sequence, regardles of the sequence owner or the section where it is contained in.
 
-### `public Boolean hasOwnSequence(LibSequenceCallback callback, String sequenceName)`
+### `public boolean hasOwnSequence(LibSequenceCallback callback, String sequenceName)`
 Checks if the section contains a sequence with the given name. Please remember: Sequences with syntax error or which are not executable for any reason are not listed anywhere, so this is a valid mechanism to check if a session was loaded properly before using it.
 
 ### `public Set<String> getSequenceNames(LibSequenceCallback callback)`
