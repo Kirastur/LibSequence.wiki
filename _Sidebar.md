@@ -14,3 +14,4 @@
 > * [[RunManager]]
 > * [[ActionManager]]
 > * [[PlaceholderManager]]
+> * [[ChainManager]]
