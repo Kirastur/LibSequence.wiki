@@ -1,4 +1,4 @@
-Chained Interaction are resolved automatically. This is done on-the-fly in the background.
+Chained Interaction are resolved automatically at sequence-start. This is done on-the-fly in the background.
 
 Currently the follwing chains are detected:
 * Player => Button => CommandBlock => Sequence
