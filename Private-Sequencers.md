@@ -14,7 +14,7 @@ Enables the _PlayerInteraction Listener_ for the ChainManager resolver. Same as 
     startOptions.setOption(LibSequenceStartOptions.OPTION_ENABLE_CHAIN_EVENTS, true);
     LibSequenceSequencer sequencer = new LibSequenceSequencer(plugin, startOptions);
 
-**Attention:** Do not try do free (destroy) the LibSequencer-object. There are circular object references. This will be fixed in a future version.
+**Attention:** Do not try do free (destroy) the LibSequencer-object. There are circular object references. This will be fixed in a future release.
 
 # Extend the functionallity of the Sequencer
 
