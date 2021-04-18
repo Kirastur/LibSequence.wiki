@@ -1,5 +1,5 @@
 # General
-A sequence is a collection if steps.
+A sequence is an ordered collection of steps.
 
 A step is an unordered list of name/value pairs, called attributes.
 
