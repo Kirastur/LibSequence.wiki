@@ -8,6 +8,8 @@ Sets the initiator of a sequence. This automatically creates the two predifined 
 
 Together with the "initiator" attribute of the "command"-action you can control in which context the command should be executed.
 
+The "check" action performs its checks against the given initiator.
+
 ### `public void setSingleton(boolean singleton)`
 A sequence set to Singleton can run only once at the same time.
 
