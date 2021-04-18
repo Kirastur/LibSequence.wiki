@@ -21,9 +21,10 @@ Check if the given player has the permission to execute the given sequence. The 
 Executes the sequence with the given name. You can run a sequence more than once at the same time.
 The return is a status object containing a link to the instance of the sequence you have just started, or the error information.
 
-The runOption can contain:
+The optional _runOptions_ can contain:
 * Initiator (CommandSender)
 * Placeholders
+* Singleton Flag
 * Action authorization keys
 
 For more information about the runOption, please see the _SequencerAPI_.
