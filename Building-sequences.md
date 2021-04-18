@@ -16,19 +16,19 @@ Let's have an example:
     message: Hello
     wait-after-action: 5
 
-The action here is „broadcast“. This is one of the build-in actions. It simply sends a message to all players.
+The action here is „broadcast“. This is one of the build-in actions. It simply sends a message to all players using the standard minecraft broadcast function.
 
 This action needs additional information: The text which should be broadcasted to the palyers.
 So this action needs a additional attribute containing the message which should be sent.
-This additional attribute has a fixed name „message“. Other action can have other attribte names. The attributes needed for an action is described in the documentation for this specific action.
+This additional attribute has a fixed name „message“. Other action can have other attribte names. The attributes needed for an action are described in the documentation for this specific action.
 
-After the message is sent via brodacst, the sequencese wait 5 seconds before going to the next step.
+After the message is sent via brodacst, the sequence wait 5 seconds before going to the next step.
 
 The order of the attributes in the step are not relevant. But is a good design to place the „action“ attribute on top, the „wait-after-actio“ attribute on the botton and the action-specific attributes between them.
 
 # Sequence of steps
 
-The steps mentioned above a now connected to a sequence using an incrementing number. The steps are executed in the given order. If a step-number is missing, the sequence stopps at this point. Every sequence starts at step 1.
+The steps mentioned above are now connected to a sequence using an incrementing number. The steps are executed in the given order. If a step-number is missing, the sequence stopps at this point. Every sequence starts at step 1.
 
     1:
         action: broadcast
@@ -43,7 +43,7 @@ In ths example we have two steps: The first "message" is brodcasted just after t
 
 # Multiple Sequences ("section")
 
-Every sequence have a name. So you can handle more than one sequence. If you use the local shedduler, the sequences have to be defined in the LibSequence config.yml. You must place the sequences in the predefined section „sequences“ there.
+Every sequence have a name. So you can handle more than one sequence. If you use the local sheduler, the sequences have to be defined in the LibSequence config.yml. You must place the sequences in the predefined section „sequences“ there.
 
     sequences:
 
