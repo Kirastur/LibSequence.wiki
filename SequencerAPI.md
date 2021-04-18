@@ -7,7 +7,7 @@ Normally only one instance of the sequencer is running - this is the so called _
 
 # Sections
 A section is a set of sequences delivered by a single source. Normally every plugin which delivers sequences is a "source". But you can split up your plugin to be seen as more than one source.
-All sequences of a section has the same "owner". Only the owner can start, cancel or modify a sequence. The owner can create a "token" for the sequence and can give this token to other plugins, so they are able to start the sequence even if they are not the owner.
+All sequences of a section has the same "owner". Only the owner can start, cancel or modify a sequence. The owner can create a "token" for the sequence and give this token to other plugins, so they are able to start the sequence even if they are not the owner.
 
 # Callback
 Each section is identified by its callback object. The callback-object is responsable for:
@@ -28,11 +28,12 @@ Before you can use the SequencerAPI, you must fetch the SequencerAPI-Object firs
     LibSequenceSequencer SequencerAPI=lsAPI.getSequencer();
 
 # Managers
-The sequencer is build on top of five "managers"
+The sequencer is build on top of subsystems, called "managers"
 * The ConfigManager is responsible for parsing the sequence definitions and loading them into memory
 * The RunManager manages a list of currently running sequence instances, and for starting and stopping them
 * The ActionManager handles the registration ad execution of actions (which are part of a sequence step)
 * The PlaceholderManager handles the replacement of placeholders in attributes.
 * The ChainManager traces interactions to resolve chained interactions (e.g. Player => Button = > CommandBlock => Sequence)
+* The IntegrationManager handles the link to other plugins (Worldguard, PlaceholerAPI)
 
 
