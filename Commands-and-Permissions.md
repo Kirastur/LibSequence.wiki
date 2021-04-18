@@ -21,7 +21,7 @@ Does not affeced sequences loaded by the SequencerAPI.
 # Permissions
 There are two types of permission: Command-based and sequence-based.
 
-Command-based permissions are needed to execute a specific command. Per default only OP is allowed to execute /libsequece commands
+Command-based permissions are needed to execute a specific command. Per default only OP is allowed to execute /libsequence commands
 
 `libsequence.command.start`: Can execute /libsequence start <SequenceName>
 
