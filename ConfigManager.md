@@ -1,10 +1,9 @@
 This chapter describes the procedures insde the SequencerAPI witch are communicating with the LibSequence's ConfigManager
 
-### `public LibSequenceConfigResult addSection(LibSequenceCallback callback)`
+### `public LibSequenceConfigResult loadSection(LibSequenceCallback callback)`
 This is the first API call you must perform. It creates a new section inside the ConfigManager. As a result, the callback procedure _createConfigSection_ is called so to the sequences get loaded for the first time.
 
-### `public LibSequenceConfigResult reloadSection(LibSequenceCallback callback)`
-This commands the ConfigManager to reload all sequences of the section. The target section is defined by it's callback object. As a result, the current set of sequences is thrown away and a _createConfigSection_ is called to load the new sequences. Currently running sequences are still using the old config and will not get interrupted.
+If this function is called again with the same callback, it simply reloads the section. As a result, the current set of sequences is thrown away and a _createConfigSection_ is called to load the new sequences. Currently running sequences are still using the old config and will not get interrupted.
 
 ### `public LibSequenceConfigResult removeSection(LibSequenceCallback callback)`
 This removes the section from ConfigManager. All sequences of this sections become invalid. This is only used if your 3rd-party-plugin wants to perform a manual cleanup.
