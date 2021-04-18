@@ -1,7 +1,7 @@
 This chapter describes the procedures insde the SequencerAPI witch are communicating with the LibSequence's RunManager
 
 ### `public LibSequenceRunResult executeForeignSequence(LibSequenceCallback callback, String securityToken, LibSequenceRunOptions runOptions)`
-This starts a foreign sequence. The sequence is identified by its SecurityToken. The sequence is running in your plugin context, not in the context of the plugin which owns the section resp. the sequence.
+This starts a foreign sequence. The sequence is identified by its SecurityToken. The sequence is running in your plugin context (given by YOUR callback-object), not in the context of the plugin which owns the section resp. the sequence.
 
 ### `public LibSequenceRunResult executeOwnSequence(LibSequenceCallback callback, String sequenceName, LibSequenceRunOptions runOptions)`
 This starts a sequence with the given name. For authorization you must provide your callback-object. Only sequences contined in the section associated with this callback-object can be started by this way. If you want to start other sequences, you need the securityToken from the owner. 
