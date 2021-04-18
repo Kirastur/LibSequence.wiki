@@ -7,6 +7,14 @@ Sends a broadcast to all players.
 
 Placeholders are resolved automatically. You can use the "§" char to select a color.
 
+### check
+Check if the sender fullfill the given conditions. If not, the sequence stops at this point. You can set one ore more check-criteria. If more than one ist set, the player must fullfill all of them.
+
+    check_condition: yes|true|<numeric value greater or equal 1.0>
+    check_region: <WorldGuard Region Name>    (The sender must stay inside the given region)
+    check_permission: <permission>            (The sender must have the given permission e.g. "ragnarök.acolyte")
+    denymessage: <Text>                       (Message sent to the sender if the check fails and therefor the sequence stops)
+
 ### command
 Executes a given minecraft command.
 
