@@ -15,6 +15,9 @@ Check if the sender fullfill the given conditions. If not, the sequence stops at
     check_permission: <permission>            (The sender must have the given permission e.g. "ragnarök.acolyte")
     denymessage: <Text>                       (Message sent to the sender if the check fails and therefor the sequence stops)
 
+The "check_condition" is very usefull in conjunction with PlaceholderAPI "Math" and "CheckIitem" placeholders.
+
+
 ### command
 Executes a given minecraft command.
 
