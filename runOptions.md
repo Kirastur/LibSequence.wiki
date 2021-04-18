@@ -1,4 +1,4 @@
-The runOption defines additional options for the sequence execution.
+The runOption defines additional options for sequence execution.
 
 ### `public void addPlaceholder (String name, String value)`
 Add a Placeholder. The action can lateron call "resolvePlaceholder" to replace a placeholder with a given value. Please see the chapter "Placeholders" for more information.
