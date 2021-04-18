@@ -16,6 +16,7 @@
 > * [[ActionManager]]
 > * [[PlaceholderManager]]
 > * [[ChainManager]]
+> * [[IntegrationManager]]
 > * [[runOptions]]
 > * [[Error Handling]]
 * [[Private Sequencers]]
