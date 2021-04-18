@@ -27,7 +27,7 @@ Sends a info-message to the server.console (like _plugin.getLogger().info_)
 Sends a message to all players or to a limited group of players.
 
     message: <Message-Text sent to the players>
-    permission: <Minecraft permission, e.g. "ragnarök.acolyte">
+    include_permission: <Minecraft permission, e.g. "ragnarök.acolyte">
 
 If permission is obmitted, the message is send to all players. If a permission is given, the message is only sent to players which have the permission.
 
@@ -36,7 +36,7 @@ Sends a title to all players or to a limited group of players.
 
     title: <The 1st line of Title-Text>
     subtitle: <The 2nd line of Title-Text>
-    permission: <Minecraft permission>
+    include_permission: <Minecraft permission>
     fadein: <Duration of the Fade-In in ticks, defaut is 10 (0,5 seconds)>
     stay: <Duration of the Stay in ticks, defaut is 70 (3,5 seconds)>
     fadeout: <Duration of the Fade-Out in ticks, defaut is 20 (1 second)>
