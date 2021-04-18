@@ -9,6 +9,8 @@ can resolve to:
 
     message: You have earned 2 coins
 
+_**Hint:** If the parser gets in conflict with the placeholder brackets, you can frame the complete message with quotation marks ""._
+
 # Internal Placeholders
 ###  Predefined Placeholders
 If you set an initiator (CommandSender) in the runOptions, the system will automatically set the following placeholders:
