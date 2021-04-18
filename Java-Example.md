@@ -10,7 +10,7 @@ Copy the complete "sequences" section fom LibSequence's config.yml to your plugi
     LibSequenceCallback sqCallback = new LibSequenceCallbackGeneric(plugin);
 
     // Load the sequence definition
-    LibSequenceConfigResult sqConfigResultAdd = sqSequencer.addSection(sqCallback);
+    LibSequenceConfigResult sqConfigResultAdd = sqSequencer.loadSection(sqCallback);
 
     // Set the Options
     LibSequenceRunOptions runOptions = new LibSequenceRunOptions();
