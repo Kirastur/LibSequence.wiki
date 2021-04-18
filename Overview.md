@@ -11,7 +11,7 @@ An Action can be
 * A Mincecraft command
 * A custom action provied by 3rd party plugins using the LibSequence API
 
-A Sequence is an ordered list of steps. The steps are executed straight forward one by one in the defined order. Branches, loops, conditions etc. are not implemented. The sequence stops after the last step is executed.
+A Sequence is an ordered list of steps. The steps are executed straight forward one by one in the defined order. Branches, loops, conditions etc. are not implemented. The sequence stops after the last step is executed or a dedicated "check" fails.
 
 ## Features
 * Support placeholders (local placeholders and PlaceholderAPI)
