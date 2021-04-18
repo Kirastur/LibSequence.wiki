@@ -12,7 +12,7 @@ Normally, the load process is under complete control of the 3rd-party-plugin, bu
 The actionValidator is needed during this build process, so the procedure must simply store it and hand it over to the ConfigManager.
 
 ### `public BukkitTask scheduleTask (BukkitRunnable task, Integer wait)`
-Normally this function should simply call `task.runTaskLater(plugin, wait)`. This is needed because the LibSecquence is no aware of the _Plugin_ object.
+Normally this function should simply call `task.runTaskLater(plugin, wait)`. This is needed because the LibSecquence is not aware of the _Plugin_ object.
 
 ### `public void onExecutionError (LibSequenceRunningSequence secuence, LibSequenceActionResult actionError)`
 The LibSequence Plugin does not write itself any warnings or errors to console output or other destonations. Instead the LibSequence calls this callback procedure. Then the 3rd-party-plugin is responsible for handling the error, e.g. pringing a message to the console.
@@ -32,10 +32,13 @@ This is a notification message which called every time a running sequence has fi
 _It is quaranteed that you receive either a Cancelled or Finished callback at the end of every sqeuence._
 
 # Generic implementation
-To help you with handling the callback, we have created a very generic implementation of the Callback interface. In most circumstances you can use it without modifications. But you can inherited it any add your own business logic if you want.
+To help you with handling the callback, we have created a very generic implementation of the Callback interface. In most circumstances you can use it without any modifications. But you can inherited it any add your own business logic if you want.
+
+### `public LibSequenceCallbackGeneric(Plugin plugin, boolean enableConsoleNotifications)`
+This is the constructor for the callback-object. The Generic callback has an integrated mechanism to printout all messages received through the debugSequence... Fuctions to the server-console. During creation you can enable or disable this feature.
 
 ### `public LibSequenceConfigSection createConfigSection (LibSequenceActionValidator actionValidator)`
-This simply creates the ConfigSection by readig it from a *.yml configuration file. The file source is defined in _getConfigurationSection_.
+This simply creates the ConfigSection by reading it from a *.yml configuration file. The file source is defined in _getConfigurationSection_.
 
 ### `public ConfigurationSection getConfigurationSection ()`
 This defines the bukkit configuraton-file section where the sequences should be read from. If not overwritten it uses the 3rd-party-plugin's config.yml file and searches there for a section named "sequences:"
@@ -50,4 +53,4 @@ As described above, this calls only `task.runTaskLater(plugin, wait)`.
 A string containing a debug message is created and then _printSequenceMessage_ is called.
 
 ### `public void printSequenceMessage(LibSequenceRunningSequence sequence, String message)`
-Prints the given message as _Info_ to the console.
+Prints the given message as _Info_ to the console (only if `enableConsoleNotifications` is set to true).
