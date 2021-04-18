@@ -1,5 +1,5 @@
 ## Introduction
-Lib Sequence is designed to run a sequence of actions with predefined waits between each step.
+LibSequence is designed to run a sequence of actions with predefined waits between each step.
 
 Each Step contains:
 * An Action which shoud be performed
