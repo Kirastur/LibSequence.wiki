@@ -6,4 +6,4 @@ You can define a message in more than one language. When the message should be s
 
 The system first tries to resolve the complete 5-digit localce string ("de_de"). If no atribute is found, the right three chars are cut off and an attribute with the shorten name ("de") is searched. If also not found, the normal attribute is taken.
 
-The Attribute "message" is only an example here. It is the job of the specific action to define, which attributes are resolved by the multilanguage-featue.
+The Attribute "message" is only an example here. It is the job of the specific action to define, which attributes are resolved by the multilanguage-feature.
