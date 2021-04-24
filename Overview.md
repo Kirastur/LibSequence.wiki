@@ -53,8 +53,20 @@ This is the most common way the LibSequence is designed to use for.
 ### 4.  Use private sequencers (no API needed)
 You can build you own Java objects which inherits the LibSequence objects to extend the LibSequence functionallity. You use the methods defined in the objects to load and execute sequences.
 
+## Enhancing functionality
+Furthermore there are many places in the LibSequence where you can hook in and register your own handlers to extend different part of the LibSequence.
+
 ### Custom Actions
-Furthermore you can define you own actions and provide them for use by other plugins. Actions can be public (thay can be used in any sequence) or using an access control (to make them private).
+You can define you own actions and provide them for use by other plugins. Actions can be public (thay can be used in any sequence) or using an access control (to make them private).
+
+### Custom Cheks
+Checks are performed by the out-of-the-box "check" action. You can add additional checks the "check"-action can test for.
+
+### Custom Placeholder Resolver
+You can implement you own method to resolve placeholders, e.g. for calculating specific check conditions or message customization.
+
+### Custom Chain Resolver
+If you have a specific need to detect the real initiator (player) of an interaction, you can add your own chain resolver, e.g. if you have a complicated redstone logic.
 
 ## Your first step
 Together with the plugin default config you receive an example sequence called "demo". Simple run "/libsequence start demo" from the console. If this command should be executed by a player, you must give him the permissions "libsequence.command.start" and "libsequence.sequence.demo" first.
