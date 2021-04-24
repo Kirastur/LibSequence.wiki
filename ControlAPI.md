@@ -50,14 +50,17 @@ This string contains the name of the sequence.
 ### `public final LibSequenceRunErrors errorCode`
 This Enum contains the error or "LSRERR_OK" if all is OK. Please see _LibSequenceRunErrors_ or the _SequencerAPI_ for more information.
 
-### `public final LibSequenceConfigResult configResult`
+### `public LibSequenceResult getSubResult()`
 This object contains more infos about the syntax error if the start is rejected due to a configuration error. Please see the _SequencerAPI_ for more information.
 
 ### `public boolean hasError()`
 True if the operation (start or cancel) has delivered an error. You can see query the _errorCode_ or _toString()_ for more information.
 
+### `public String getLabel()`
+Gives a short name of the error.
+
 ### `public String toString()`
-Deliveres a textual message of the current error.
+Delivers a long textual message of the current error. This string also includes the error-text of the sub-error if avail.
 
 # LibSequenceRunningSequence
 This object is a handle to a running sequence instance. Please see the _SequencerAPI_ for more information. The documentation here is only an excerpt.
