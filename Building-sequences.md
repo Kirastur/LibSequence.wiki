@@ -9,6 +9,12 @@ This name defines the action which should be executed when the sequence reaches 
 ### wait-after-action
 This name defines how long the sequence should pauses after the action is executed. Time is given in seconds.
 
+### check_*
+Multiple check definitions used by "check" actions.
+
+### include_*
+Multiple rules which players should be included in message-sending, e.g. in "notify" and "title".
+
 ## Examples
 Let's have an example:
 
@@ -18,13 +24,13 @@ Let's have an example:
 
 The action here is „broadcast“. This is one of the build-in actions. It simply sends a message to all players using the standard minecraft broadcast function.
 
-This action needs additional information: The text which should be broadcasted to the palyers.
+This action needs additional information: The text which should be broadcasted to the players.
 So this action needs a additional attribute containing the message which should be sent.
 This additional attribute has a fixed name „message“. Other action can have other attribte names. The attributes needed for an action are described in the documentation for this specific action.
 
 After the message is sent via brodacst, the sequence wait 5 seconds before going to the next step.
 
-The order of the attributes in the step are not relevant. But is a good design to place the „action“ attribute on top, the „wait-after-actio“ attribute on the botton and the action-specific attributes between them.
+The order of the attributes in the step are not relevant. But is a good design to place the „action“ attribute on top, the „wait-after-action“ attribute on the botton and the action-specific attributes between them.
 
 # Sequence of steps
 
