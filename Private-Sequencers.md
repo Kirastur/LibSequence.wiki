@@ -14,8 +14,6 @@ Enables the _PlayerInteraction Listener_ for the ChainManager resolver. Same as 
     startOptions.setOption(LibSequenceStartOptions.OPTION_ENABLE_CHAIN_EVENTS, true);
     LibSequenceSequencer sequencer = new LibSequenceSequencer(plugin, startOptions);
 
-**Attention:** Do not try do free (destroy) the LibSequencer-object. There are circular object references. This will be fixed in a future release.
-
 # Extend the functionallity of the Sequencer
 
 
@@ -42,4 +40,10 @@ Another integration point is the registration of the predefined actions, placeho
     protected void registerPredefinedChains(Plugin plugin, Boolean enableChainEvents)
 
 Please see the source code for more information about the used objects.
+
+# Disposing a private Sequencer
+You can dispose a sequencer only if the following conditions are fullfilled:
+
+* The OPTION_ENABLE_CHAIN_EVENTS is disabled
+* All sections are unregistered
 
