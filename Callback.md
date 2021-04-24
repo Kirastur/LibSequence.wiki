@@ -37,14 +37,23 @@ To help you with handling the callback, we have created a very generic implement
 ### `public LibSequenceCallbackGeneric(Plugin plugin, boolean enableConsoleNotifications)`
 This is the constructor for the callback-object. The Generic callback has an integrated mechanism to printout all messages received through the debugSequence... Fuctions to the server-console. During creation you can enable or disable this feature.
 
-### `public LibSequenceConfigSection createConfigSection (LibSequenceActionValidator actionValidator)`
-This simply creates the ConfigSection by reading it from a *.yml configuration file. The file source is defined in _getConfigurationSection_.
+### `protected String getSectionIdentifier()`
+Get the name in the config-file where the sequences are defined in. Per default, this is "sequences".
 
 ### `public ConfigurationSection getConfigurationSection ()`
 This defines the bukkit configuraton-file section where the sequences should be read from. If not overwritten it uses the 3rd-party-plugin's config.yml file and searches there for a section named "sequences:"
 
+### `public LibSequenceConfigSection createConfigSection (LibSequenceActionValidator actionValidator)`
+This simply creates the ConfigSection by reading it from a *.yml configuration file. The file source is defined in _getConfigurationSection_.
+
+### `public void printCheckFailed(String messageText)`
+Print a notification if a check-step returns a FALSE.
+
+### `public void printError(String errorText)`
+Print a warning if an error occurs during sequence execution
+
 ### `public void onExecutionError (LibSequenceRunningSequence secuence, LibSequenceActionResult actionError)`
-This simply prints `actionError.toString()` as _Warning_ to the console.
+Detects if the error is a check-fail and call "printCheckFailed" or "printError" if not.
 
 ### `public BukkitTask scheduleTask (BukkitRunnable task, Integer wait)`
 As described above, this calls only `task.runTaskLater(plugin, wait)`.
