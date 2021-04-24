@@ -8,14 +8,14 @@ Sends a broadcast to all players.
 Placeholders are resolved automatically. You can use the "§" char to select a color.
 
 ### check
-Check if the sender fullfill the given conditions. If not, the sequence stops at this point. You can set one ore more check-criteria. If more than one ist set, the player must fullfill all of them.
+Check if the sender fullfills the given conditions. If not, the sequence stops at this point. You can set one ore more check-rules. If more than one ist set, the player must fullfill **all** of them.
 
-    check_condition: yes|true|<numeric value greater or equal 1.0>
-    check_region: <WorldGuard Region Name>    (The sender must stay inside the given region)
-    check_permission: <permission>            (The sender must have the given permission e.g. "ragnarök.acolyte")
+    check_<RuleName>: <value to check>
     denymessage: <Text>                       (Message sent to the sender if the check fails and therefor the sequence stops)
 
-The "check_condition" is very usefull in conjunction with PlaceholderAPI "Math" and "CheckIitem" placeholders.
+There are different checks avail, e.g. check if a player is inside a specifc WorldGuard region or has a specific permission. The possible checks are covered in a separate chapter.
+
+The "check" action is also is very usefull in conjunction with PlaceholderAPI "Math" and "CheckIitem" placeholders.
 
 
 ### command
