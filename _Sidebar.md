@@ -7,6 +7,7 @@
 > * [[Predefined Actions]]
 > * [[Placeholders]]
 > * [[Multilanguage]]
+> * [[Checks]]
 > * [[Chains]]
 * [[ControlAPI]]
 * [[SequencerAPI]]
