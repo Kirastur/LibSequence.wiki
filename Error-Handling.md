@@ -1,17 +1,30 @@
-API function calls often returns a "Result"-Object. Every Manager has defined it's own Result-Object, but all are build on top of the same mechanism.
+# API
+API function calls often returns a "Result"-Object. This is an implementation of the result-interface. Results can be cascaded, which means, every result-object can include another result-object as "subResult". E.g.
 
-# Result-Object
-### `public boolean hasError()`
-True if the Result represents an ERROR, False if OK (success).
+* The RunManager detects a Syntax-Error during sequence preparation
+* The action failes because of a check-failure
+
+There can be theoretically more then 2 levels of cascading, but in the current implementation max. 2 (master => sub) are used.
+
+# LibSequenceResult Interface
+
+### `public abstract boolean hasError()`
+Returns TRUE if the Return-Object indicates an error. Returns false if the ErrorCode is one of the LSxERR_OK enums.
+
+### `public abstract String getLabel()`
+Get a String with a short name of the error.
+
+### public LibSequenceResult getSubResult()
+Gets the sub-result.
+
+### public String toString()
+Gets a detailed error message, also containing the message text of the sub-error.
+
+# Implementations
+Every Manager has defined it's own Result-Object, but all are build on top of the interface mentioned above.
 
 ### `public final _xxx_ errorCode`
 ENUM representation of the error. Please see the list below.
-
-### `public final String errorSubText`
-Additional info to the error (e.g. a filename if this is a File-Not-Found error).
-
-### `public String toString()`
-Generate a textual representation of the error.
 
 ### `public final String sequenceName`
 Name of the sequence the Result belogs to.
@@ -64,3 +77,13 @@ Normally a sequence is checked on load. But the check is done also just before e
 * LSAERR_UNKNOWN_VALUE ("Unknown attribute value")
 * LSAERR_CHECK_FAILED ("Check failed")
 
+# Check-Errors
+* LSCERR_OK ("OK")
+* LSCERR_FALSE ("check returns FALSE")
+* LSCERR_CHECK_NOT_FOUND ("Check not found")
+* LSCERR_CHECK_ALREADY_EXISTS ("Check already exists")
+* LSCERR_USER_DEFINED_ERROR ("User defined error")
+* LSCERR_SYNTAX_ERROR ("Syntax error")
+* LSCERR_NOT_NUMERIC ("Value is not numeric")
+* LSCERR_VALUE_MISSING ("Value is missing")
+* LSCERR_NOT_A_PLAYER ("Initiator must be a player")
