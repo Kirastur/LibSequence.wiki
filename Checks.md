@@ -16,3 +16,5 @@ Or another example: If you want the sequence should stop if there are less than 
     check_condition: "%math__{playerlist_online,normal,yes,amount}-9%"
 
 Please frame the value with quotation marks "". You must load the appropriate placeholderAPI modules for the examples to get work.
+
+**Important:** You can't have more checks of the same type in the same "check"-action. Please use two "check"-actions instead.
