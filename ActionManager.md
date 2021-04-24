@@ -11,7 +11,7 @@ The LibSequenceAction is an abstract interface which defines an action. You must
 This procedure is called every time a sequence is started, regardless if this sequence contais a step with the associated action or not.
 
 ### `public void onCancel(LibSequenceRunningSequence sequence)`
-This procedure is called every time a sequence is cancelled, regardless if this sequence contais a step with the associated acion or not.
+This procedure is called every time a sequence is cancelled, regardless if this sequence contais a step with the associated action or not.
 
 ### `public void onFinish(LibSequenceRunningSequence sequence)`
 This procedure is called every time a sequence is regular finished, regardless if this sequence contais a step with the associated acion or not.    
