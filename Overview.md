@@ -16,7 +16,7 @@ A Sequence is an ordered list of steps. The steps are executed straight forward 
 ## Features
 * Support placeholders (local placeholders and PlaceholderAPI)
 * Can resolve chains (Player => Button => CommandBlock => Sequene) to detect the correct initiator
-* Support multiple languages to print messages to the player in his own language
+* Support multiple languages to print messages to each player in his own language
 
 ## Example
     demo:
