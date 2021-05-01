@@ -1,7 +1,7 @@
 # Step
 A step is an unordered collection of name/value-pairs, called **attributes**. 
 
-## Examples
+## Example
 
     action: broadcast
     message: Hello
