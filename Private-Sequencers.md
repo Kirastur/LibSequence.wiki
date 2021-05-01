@@ -33,7 +33,7 @@ Then you create your own orchestrator by inherit and overwrite the creators for 
 
 The "Plugin" in the constructor is only needed to register the EventListener and to connect to other plugins (PlaceholderAPI).
 
-Another integration point is the registration of the predefined actions, placeholders, chainesolver etc.
+Another integration point is the registration of the predefined actions, placeholders, chainresolver etc.
 
     protected void registerPredefinedActions(Boolean includeCommand)
     protected void registerPredefinedPlaceholders()
