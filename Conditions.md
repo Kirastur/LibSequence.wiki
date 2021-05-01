@@ -1,5 +1,5 @@
 # Conditions
-Conditions are used if a boolean decision is needed ("yes" or "no").
+Conditions are used if a boolean decision is needed ("yes" or "no"), e.g. as part of an `include_*` or `check_*` rule.
 
 ## Literal string
 A condition is true if the condition-text is one of the words "yes" or "true". A condition is false if the condition-text is one of the words "no" or "false".
