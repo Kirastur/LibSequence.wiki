@@ -8,6 +8,7 @@
 > * [[Placeholders]]
 > * [[Multilanguage]]
 > * [[Checks]]
+> * [[Includes]]
 > * [[Chains]]
 * [[ControlAPI]]
 * [[SequencerAPI]]
