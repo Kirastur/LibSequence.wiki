@@ -35,7 +35,7 @@ Command-based permissions are needed to execute a specific command. Per default 
 
 `libsequence.command.*`: Can execute all commands
 
-To have access to a specific sequence (e.g. start or cancel a sequence) the palyer does also need a permission dedicated to ths sequence. The name of the permission is derived from the sequence name „libsequence.sequence._SequenceName_“. E.g. if you have a sequence called „demo“, the permissionname is „libsequence.sequence.demo“.
+To have access to a specific sequence (e.g. start or cancel a sequence) the palyer does also need a permission dedicated to this sequence. The name of the permission is derived from the sequence name „libsequence.sequence._SequenceName_“. E.g. if you have a sequence called „demo“, the permissionname is „libsequence.sequence.demo“.
 
 Or you can use `libsequence.sequence.*` to grant the player access to all sequences.
 
