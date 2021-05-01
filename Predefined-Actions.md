@@ -15,12 +15,19 @@ Attention: _Broadcast_ is a standard minecraft-feature, so _localized messages_ 
 
 
 ### check
-Check if the sender fullfills the given conditions. If not, the sequence stops at this point. You can set one ore more check-rules. If more than one ist set, the player must fullfill **all** of them.
+This action checks if the sender fulfills the given **rules**. If not, the sequence stops at this point. You can set one ore more check-rules. If more than one rule is set, the player must fulfill **all** of them.
 
     check_<RuleName>: <value to check>
-    denymessage: <Text>                       (Message sent to the sender if the check fails and therefor the sequence stops)
+    denymessage: <Message sent to the player if check fails>
 
-There are different checks avail, e.g. check if a player is inside a specifc WorldGuard region or has a specific permission. The possible checks are covered in a separate chapter.
+There are different checks-rules avail:
+
+* check_condition: Checks if value "yes" or "true", or if numeric >= 1.0
+* check_sendertype: Can be "player" or "console"
+* check_operator: If set to "yes" the sender/initiator must be OP
+* check_permission: The sender/initiator must have the given permission
+* check_region: The sender/initiator must stay inside the given worldGuard region
+* check_list: The player sender/initiator must be included in the given value. Multiple players are sperated by ", "
 
 The "check" action is also is very usefull in conjunction with PlaceholderAPI "Math" and "CheckIitem" placeholders.
 
