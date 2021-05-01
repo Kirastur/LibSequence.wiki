@@ -3,7 +3,7 @@ The SequencerAPI gives you more control over the sequeces. You can use your own 
 
 # Shared Sequencer
 The shared sequencer is the core of the library. It's the central point for managing sequences of different plugins.
-Normally only one instance of the sequencer is running - this is the so called _shared sequencer_. But you can instanciate you own sequencer if you need to extend the functionallity of the java objects. There is an extra Chapter for this in the documentation.
+Normally only one instance of the sequencer is running - this is the so called _shared sequencer_. But you can instanciate you own sequencer if you need to extend the functionallity of the java objects. There is an extra Chapter [[Private Sequencers]] for this in the documentation.
 
 # Sections
 A section is a set of sequences delivered by a single source. Normally every plugin which delivers sequences is a "source". But you can split up your plugin to be seen as more than one source.
