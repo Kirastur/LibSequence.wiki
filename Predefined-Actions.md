@@ -46,9 +46,14 @@ Normally the command is executed as server console. But you can select that the 
 Chained interactions (e.g. Player => Button => CommandBlock => Sequence) are resolved automatically to get the "real" initiator.
 
 ### info
-Sends a info-message to the server.console (like _plugin.getLogger().info_)
+Sends a info-message to the server-console (like _plugin.getLogger().info_)
 
-    message: <Message-Text sent as info to console>
+    message: <Message-Text sent to console>
+    level: info|warning
+
+The text given as **message** is sent to the server-console. On most servers you cannot use text-colors here. 
+
+The **level** is optional an defines if the text sould be sent as "INFO" or "WARN". If obmitted, "INFO" is used.
 
 ### notify
 Sends a message to all players or to a limited group of players.
