@@ -77,16 +77,18 @@ You can use "-" and "!" as exclude resp. inverse operator. If no includes are gi
 The **message** is evaluated for every singe player, so you can use localized messages and placeholders here.
 
 ### title
-Sends a title to all players or to a limited group of players.
+Sends a title to a list of players.
 
     title: <The 1st line of Title-Text>
     subtitle: <The 2nd line of Title-Text>
-    include_permission: <Minecraft permission>
     fadein: <Duration of the Fade-In in ticks, defaut is 10 (0,5 seconds)>
     stay: <Duration of the Stay in ticks, defaut is 70 (3,5 seconds)>
     fadeout: <Duration of the Fade-Out in ticks, defaut is 20 (1 second)>
+    include_<rule-name>: <rule-specific value>
 
-If permission is obmitted, the title is displayed to all players. If a permission is given, the message is only sent to players which have the permission. fadein, stay and fadeout are optional. At least title or subtitle must be set.
+At least **title** or **subtitle** must be set. **fadein**, **stay** and **fadeout** are optional.
+
+The list of players is build in the same way as in the _notify_ action.
 
 
     
