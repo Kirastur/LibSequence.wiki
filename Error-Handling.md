@@ -1,5 +1,5 @@
 # API
-API function calls often returns a "Result"-Object. This is an implementation of the result-interface. Results can be cascaded, which means, every result-object can include another result-object as "subResult". E.g.
+API function calls often returns a "Result"-Object. This is an implementation of the result-interface. Results can be cascaded, which means, every result-object can include another result-object as "subResult", e.g.
 
 * The RunManager detects a Syntax-Error during sequence preparation
 * The action failes because of a check-failure
@@ -8,37 +8,47 @@ There can be theoretically more then 2 levels of cascading, but in the current i
 
 # LibSequenceResult Interface
 
-### `public abstract boolean hasError()`
+### hasError
+    public abstract boolean hasError()
 Returns TRUE if the Return-Object indicates an error. Returns false if the ErrorCode is one of the LSxERR_OK enums.
 
-### `public abstract String getLabel()`
+### getLabel
+    public abstract String getLabel()
 Get a String with a short name of the error.
 
-### public LibSequenceResult getSubResult()
+### getSubResult
+    public LibSequenceResult getSubResult()
 Gets the sub-result.
 
-### public String toString()
+### toString
+    public String toString()
 Gets a detailed error message, also containing the message text of the sub-error.
 
 # Implementations
-Every Manager has defined it's own Result-Object, but all are build on top of the interface mentioned above.
+Every Manager has defined its own Result-Object, but all are build on top of the interface mentioned above.
 
-### `public final _xxx_ errorCode`
+### _xxx_ errorCode`
+    public final _xxx_ errorCode
 ENUM representation of the error. Please see the list below.
 
-### `public final String sequenceName`
+### sequenceName`
+    public final String sequenceName
 Name of the sequence the Result belogs to.
 
-### `public final integer stepNr`
+### stepNr`
+    public final integer stepNr
 Number of the step (if applicable) the Result belongs to.
 
-### `public final LibSequenceRunningSequence newSequence` (only Run)
+### newSequence (only Run)
+    public final LibSequenceRunningSequence newSequence
 If a new sequence instance was started, this object contains the handler object of the new running instance.
 
-### `public final LibSequenceActionResult actionResult` (only Config)
+### actionResult (only Config)
+    public final LibSequenceActionResult actionResult
 If the sequence validate check generates a syntax error, this contains the action error with more specific info.
 
-### `public final LibSequenceConfigResult configResult` (only Run)
+### configResult` (only Run)
+    public final LibSequenceConfigResult configResult
 Normally a sequence is checked on load. But the check is done also just before execution. If this 2nd syntax checked fails, this Result-Object contains the error (it is the same as if the sequence was checked on load, so we don't expect syntax errors on runtime, but we always want to be sure...)
 
 # Config-Errors
