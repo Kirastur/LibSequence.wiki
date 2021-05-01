@@ -1,6 +1,6 @@
 The plugins using LibSequence are able to define their own actions. LibSequence comes together with a set of out-of-the box actions:
 
-### broadcast
+## broadcast
 Sends a broadcast to all players.
 
     message: <Message-Text sent as broadcast to all players>
@@ -14,7 +14,7 @@ Attention: _Broadcast_ is a standard minecraft-feature, so _localized messages_ 
 
 
 
-### check
+## check
 This action checks if the sender fulfills the given **rules**. If not, the sequence stops at this point. You can set one ore more check-rules. If more than one rule is set, the player must fulfill **all** of them.
 
     check_<RuleName>: <value to check>
@@ -34,7 +34,7 @@ The "check" action is also is very usefull in conjunction with PlaceholderAPI "M
 You can use "-" as operator to invert a rule. Every check-rule can be applied ony once. Please see [[Checks]] for more information about the possible check-rules and their options.
 
 
-### command
+## command
 Executes a given minecraft command.
 
     command: <Minecraft command which sould be executed without leading "/" >
@@ -45,7 +45,7 @@ The command itself must be set in the **command**-attribute. You can disable the
 Normally the command is executed as server console. But you can select that the command should be executed in the context of the initiator (the player who triggered the sequence start). For this, set the optional attribute **sender** to "intiator". Other value for **sender** is "console" (which is the same as you obmit the "sender"-attribute).
 Chained interactions (e.g. Player => Button => CommandBlock => Sequence) are resolved automatically to get the "real" initiator.
 
-### info
+## info
 Sends a info-message to the server-console (like _plugin.getLogger().info_)
 
     message: <Message-Text sent to console>
@@ -55,7 +55,7 @@ The text given as **message** is sent to the server-console. On most servers you
 
 The **level** is optional and defines if the text should be sent as "INFO" or "WARN". If obmitted, "INFO" is used.
 
-### notify
+## notify
 Sends a message to a given list of players. Every player which is included in **at least one** of the includes will get the message.
 
     message: <Message-Text sent to the players>
@@ -76,7 +76,7 @@ You can use "-" and "!" as exclude resp. inverse operator. If no includes are gi
 
 The **message** is evaluated for every singe player, so you can use localized messages and placeholders here.
 
-### title
+## title
 Sends a title to a list of players.
 
     title: <The 1st line of Title-Text>
@@ -89,6 +89,3 @@ Sends a title to a list of players.
 At least **title** or **subtitle** must be set. **fadein**, **stay** and **fadeout** are optional.
 
 The list of players is build in the same way as in the _notify_ action.
-
-
-    
