@@ -53,7 +53,7 @@ Sends a info-message to the server-console (like _plugin.getLogger().info_)
 
 The text given as **message** is sent to the server-console. On most servers you cannot use text-colors here. 
 
-The **level** is optional an defines if the text sould be sent as "INFO" or "WARN". If obmitted, "INFO" is used.
+The **level** is optional and defines if the text should be sent as "INFO" or "WARN". If obmitted, "INFO" is used.
 
 ### notify
 Sends a message to all players or to a limited group of players.
