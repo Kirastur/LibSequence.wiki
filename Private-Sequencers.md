@@ -19,7 +19,7 @@ Enables the _PlayerInteraction Listener_ for the ChainManager resolver. Same as 
 
 You can write your own Sequencer based on the existing LibSequenceSequencer object.
 
-The LibSequenceSequencer is only a simply gateway to export select function from the different Managers to the application. The Managers are arranged in the Orchestrator. To extend the functionallity of the Sequencer, you must first inherit the LibSequenceSequencer object and override the "createOrchestrator(plugin, startOptions)" function to create your own orchestrator.
+The LibSequenceSequencer is only a simply gateway to export selected function from the different Managers to the application. The Managers are arranged in the Orchestrator. To extend the functionallity of the Sequencer, you must first inherit the LibSequenceSequencer object and override the "createOrchestrator(plugin, startOptions)" function to create your own orchestrator.
 
 Then you create your own orchestrator by inherit and overwrite the creators for the different managers.
 
