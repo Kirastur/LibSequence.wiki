@@ -24,19 +24,26 @@ The LibSequenceSequencer is only a simply gateway to export selected function fr
 Then you create your own orchestrator by inherit and overwrite the creators for the different managers.
 
 
-    protected LibSequenceIntegrationManager createIntegrationManager(Plugin plugin);
-    protected LibSequenceActionManager createActionManager();
-    protected LibSequenceConfigManager createConfigManager();
-    protected LibSequenceRunManager createRunManager();
-    protected LibSequencePlaceholderManager createPlaceholderManager();
-    protected LibSequenceChainManager createChainManager();
+
+    protected LibSequenceIntegrationManager createIntegrationManager(Plugin plugin)
+    protected LibSequencePlaceholderManager createPlaceholderManager()
+    protected LibSequenceConditionManager createConditionManager()
+    protected LibSequenceCheckManager createCheckManager()
+    protected LibSequenceIncludeManager createIncludeManager()
+    protected LibSequenceActionManager createActionManager()
+    protected LibSequenceConfigManager createConfigManager()
+    protected LibSequenceChainManager createChainManager()
+    protected LibSequenceRunManager createRunManager()
 
 The "Plugin" in the constructor is only needed to register the EventListener and to connect to other plugins (PlaceholderAPI).
 
 Another integration point is the registration of the predefined actions, placeholders, chainresolver etc.
 
-    protected void registerPredefinedActions(Boolean includeCommand)
     protected void registerPredefinedPlaceholders()
+    protected void registerPredefinedConditions()
+    protected void registerPredefinedChecks()
+    protected void registerPredefinedIncludes()
+    protected void registerPredefinedActions(Boolean includeCommand)
     protected void registerPredefinedChains(Plugin plugin, Boolean enableChainEvents)
 
 Please see the source code for more information about the used objects.
@@ -44,6 +51,6 @@ Please see the source code for more information about the used objects.
 # Disposing a private Sequencer
 You can dispose a sequencer only if the following conditions are fullfilled:
 
-* The OPTION_ENABLE_CHAIN_EVENTS is disabled
+* The OPTION_ENABLE_CHAIN_EVENTS was disabled durimng creation
 * All sections are unregistered
 
