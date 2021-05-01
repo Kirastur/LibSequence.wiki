@@ -4,10 +4,12 @@ The IntegrationManager is responsible for the links to other plugins. Currently 
 
 The links are established at sequencer initialization. You can query the link state with the following functions:
 
-### `public boolean hasIntegrationWorldguard()`
+### hasIntegrationWorldguard
+    public boolean hasIntegrationWorldguard()
 Returns _true_ if WorldGuard is detected. The "check" action can use the "check_region" Attribute to verify if the player stays inside the given region.
 
-### `public boolean hasIntegrationPlaceholderAPI()`
+### hasIntegrationPlaceholderAPI
+    public boolean hasIntegrationPlaceholderAPI()
 Returns _true_ if PlaceholderAPI is detected. The Placeholder resolver can use the PlaceholderAPI to resolve foreigen %...% placeholders.
 
 
