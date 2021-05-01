@@ -27,11 +27,11 @@ There are different checks-rules avail:
 * check_operator: If set to "yes" the sender/initiator must be OP
 * check_permission: The sender/initiator must have the given permission
 * check_region: The sender/initiator must stay inside the given WorldGuard region
-* check_list: The player sender/initiator must be included in the given player-name enummeration. Multiple player-names are sperated by ", "
+* check_list: The player sender/initiator must be included in the given player-name enumeration. Multiple player-names are sperated by ", "
 
 The "check" action is also is very usefull in conjunction with PlaceholderAPI "Math" and "CheckIitem" placeholders.
 
-You can use "-" as operator to invert a rule. Please see [[Checks]] for more informations about the possible check-rules and their options.
+You can use "-" as operator to invert a rule. Every check-rule can be applied ony once. Please see [[Checks]] for more information about the possible check-rules and their options.
 
 
 ### command
@@ -56,12 +56,25 @@ The text given as **message** is sent to the server-console. On most servers you
 The **level** is optional and defines if the text should be sent as "INFO" or "WARN". If obmitted, "INFO" is used.
 
 ### notify
-Sends a message to all players or to a limited group of players.
+Sends a message to a given list of players. Every player which is included in **at least one** of the includes will get the message.
 
     message: <Message-Text sent to the players>
-    include_permission: <Minecraft permission, e.g. "ragnarök.acolyte">
+    include_<rule-name>: <rule-specific value>
 
-If permission is obmitted, the message is send to all players. If a permission is given, the message is only sent to players which have the permission.
+There are different include-rules avail:
+
+* include_condition: Checks if value is "yes" or "true", or if numeric >= 1.0. The rule is evaluated for EVERY player, so this mostly used in conjuntion with Placeholders
+* include_console: If "yes", includes the server console
+* include_operator: If "yes", includes every OP (payer with server operator permission)
+* include_initiator: If "yes", includes the sender/initiator of the sequence (after chain resolving)
+* include_permission: Includes all players with the given permission
+* include_region: Includes all palyer staying insid ethe given region
+* include_list: Includes all players in the given player-name enumeration. Multiple player-names are sperated by ", "
+* include_all: Includes all players. Useful if you want to exclude specific players with the "-" operator.
+
+You can use "-" and "!" as exclude resp. inverse operator. If no includes are given, the message has no receiver and is therefore dropped. Every include-role can be applied only once. Please see [[Includes]] for more information about the possible include-rules and their options .
+
+The **message** is evaluated for every singe player, so you can use localized messages and placeholders here.
 
 ### title
 Sends a title to all players or to a limited group of players.
