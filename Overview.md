@@ -1,22 +1,14 @@
 ## Introduction
 LibSequence is designed to run a sequence of actions with predefined waits between each step.
 
-Each Step contains:
-* An Action which shoud be performed
-* Optional data needed by the action
-* An optional wait before jumpover to the next step
-
-An Action can be
-* A predefined action delivered together with LibSequence
-* A Mincecraft command
-* A custom action provied by 3rd party plugins using the LibSequence API
-
-A Sequence is an ordered list of steps. The steps are executed straight forward one by one in the defined order. Branches, loops, jumps etc. are not implemented. The sequence stops after the last step is executed or a dedicated "check" fails.
-
 ## Features
 * Support placeholders (local placeholders and PlaceholderAPI)
-* Can resolve chains (Player => Button => CommandBlock => Sequene) to detect the correct initiator
+* Can resolve chains (Player => Button => CommandBlock => Sequence) to detect the correct initiator
+* Actions can be applied to a set of players (e.g. sending a message)
 * Support multiple languages to print messages to each player in his own language
+* Custom checks to abort a sequence if a predefined condition is not fulfilled (e.g. the player is outside a WorldGuard region)
+* A lot of integration hooks, e.g. for custom actions, custom checks, custom chain resolver, custom player sets ...
+* Permission System and Security Token to control sequence execution
 
 ## Example
     demo:
@@ -33,6 +25,22 @@ A Sequence is an ordered list of steps. The steps are executed straight forward 
             action: command
             command: time set noon
 
+## Definitions
+A **Sequence** is an ordered list of _steps_. The steps are executed straight forward one by one in the defined order. Branches, loops, jumps etc. are not implemented. The sequence stops after the last step is executed or a dedicated "check" fails.
+
+Each **Step** contains:
+* An _Action_ which shoud be performed
+* Optional data needed by the action
+* An optional wait before jumpover to the next step
+
+An **Action** can be
+* A predefined action delivered together with LibSequence
+* A Mincecraft command
+* A custom action provied by 3rd party plugins using the LibSequence API
+
+
+
+
 ## How to use
 There are four ways you can use the LibSequence:
 
@@ -46,7 +54,7 @@ You define your sequence in the LibSequence config.yml.
 Then you use the LibSequence _ControlAPI_ to start a sequence. The ControlAPI is a simple high-level interface to start and stop predefined sequences.
 
 ### 3. Use API with the shared sequencer
-You upload your own sequences into the scheduler using the _SequencerAPI_. These sequences can be read from your own *.yml files delivered with your plugin, or you build the sequence on-the-fly inside you plugin using java MAP objects.
+You upload your own sequences into the scheduler using the _SequencerAPI_. These sequences can be read from your own *.yml files delivered with your plugin, or you build the sequence on-the-fly inside you plugin using java _map_ objects.
 Then you can use the SequencerAPI to start your sequences or handover a security token to other plugins so they can start your sequences.
 This is the most common way the LibSequence is designed to use for.
 
@@ -57,9 +65,12 @@ You can build you own Java objects which inherits the LibSequence objects to ext
 Furthermore there are many places in the LibSequence where you can hook in and register your own handlers to extend different part of the LibSequence.
 
 ### Custom Actions
-You can define you own actions and provide them for use by other plugins. Actions can be public (thay can be used in any sequence) or using an access control (to make them private).
+You can define you own actions and provide them for use by other plugins. Actions can be public (they can be used in any sequence) or using an access control (to make them private).
 
-### Custom Cheks
+### Custom Includes
+Some actions act on more than one player (e.g. sending a message). With includes you can build the set of players the action should applied to.
+
+### Custom Checks
 Checks are performed by the out-of-the-box "check" action. You can add additional checks the "check"-action can test for.
 
 ### Custom Placeholder Resolver
