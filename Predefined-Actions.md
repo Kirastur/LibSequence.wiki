@@ -22,14 +22,16 @@ This action checks if the sender fulfills the given **rules**. If not, the seque
 
 There are different checks-rules avail:
 
-* check_condition: Checks if value "yes" or "true", or if numeric >= 1.0
+* check_condition: Checks if value is "yes" or "true", or if numeric >= 1.0
 * check_sendertype: Can be "player" or "console"
 * check_operator: If set to "yes" the sender/initiator must be OP
 * check_permission: The sender/initiator must have the given permission
-* check_region: The sender/initiator must stay inside the given worldGuard region
-* check_list: The player sender/initiator must be included in the given value. Multiple players are sperated by ", "
+* check_region: The sender/initiator must stay inside the given WorldGuard region
+* check_list: The player sender/initiator must be included in the given value. Multiple player-names are sperated by ", "
 
 The "check" action is also is very usefull in conjunction with PlaceholderAPI "Math" and "CheckIitem" placeholders.
+
+You can use "-" and "!" as operators. Please see [[Checks]] for more informations about the possible check-rules and their options.
 
 
 ### command
