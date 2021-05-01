@@ -11,7 +11,7 @@ If you want to develope a custom action, you must be aware that the action itsel
 
 	public String resolvePlaceholder(String messageText)
 
-# Devloping you own placeholders-resolver
+# Developing you own placeholders-resolver
 
 You can add additional resolvers by using the following API-Command:
 
