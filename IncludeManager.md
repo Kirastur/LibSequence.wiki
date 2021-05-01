@@ -14,3 +14,14 @@ With the SequencerAPI you can register additional include-rules which can be use
 ### registerInclude
     public LibSequenceIncludeResult registerInclude(String includeName, LibSequenceInclude include)
 Register a new include
+
+# LibSequenceInclude Object
+The LibSequenceInclude is an abstract interface which defines an include-rule. You must implement the following functions:
+
+### performInclude
+    public LibSequenceIncludeResult performInclude(String includeName, String valueText, boolean inverseSearch, LibSequenceRunningSequence runningSequence)
+Perfoms an include. The includeName is given because the object itself is not aware of the name he is registered with. The "valueText" is the string which shoud be used to determine the playerlist.
+The inverseSearch is directly derived from the "!" Inverse-Operator in the attribute value, so you do not need to parese your valueText for it. Is is in the response of the action to build the correct inverse list if needed.
+
+The exclude-operatror "-" is fully managed by the IncludeManager so your custom action-rule do not need to care about it.
+
