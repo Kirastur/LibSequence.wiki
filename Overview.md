@@ -43,7 +43,7 @@ You can use the _command_ „/libsequence“ to start a sequence. The command ca
 
 ### 2. Use API with local sequences
 You define your sequence in the LibSequence config.yml.
-Then you use the LibSequence _ControlAPI_ to start a sequence. The ControlAPI is a simple high-level Interface to start and stop predefined sequences.
+Then you use the LibSequence _ControlAPI_ to start a sequence. The ControlAPI is a simple high-level interface to start and stop predefined sequences.
 
 ### 3. Use API with the shared sequencer
 You load your own sequences into the scheduler using the _SequencerAPI_. These schedules can be read from your own *.yml files delivered with your plugin, or you build the sequence on-the-fly inside you plugin using java MAP objects.
