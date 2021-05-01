@@ -1,4 +1,5 @@
-Some actions (like _notify_ and `title`) act on a list of players, not only ona single player. These actions use "includes" to buildup the player-list.
+# Inculde-rules
+Some actions (like _notify_ and _title_) act on a list of players, not only on a single player. These actions use "includes" to buildup the player-list.
 
 ## include_region
     include_region: <WorldGuard Region Name>
@@ -6,15 +7,17 @@ Add all players which are crurrently staying inside the given WorldGuard region.
 
 ## include_permission
     include_permission: <permission>
-Add all players with the given permission. The check is done using the normal minecraft permission system, so all features of the permission system like OP or permission groups are restpected.
+Add all players with the given permission. The check is done using the normal minecraft permission system, so all features of the permission system like OP or permission groups are respected.
 
 ## include_console
     include_console: <condition>
-If the _condition_ returns true, the server console ("CONSOLE") ist added to the list. You can just say "yes" here, or you can write a more sophisticated _condition_ including placeholders. Please see [[Conditions]] for more information.
+If the _condition_ returns true, the server console ("CONSOLE") ist added to the list.
+
+You can just say "yes" here, or you can write a more sophisticated _condition_ including placeholders. Please see [[Conditions]] for more information.
 
 ## include_operator
     include_operator: <Condition>
-If the _condition_ returns true, all players with OP status are added. OP is testet on both: standard minecraft OP and LuckPerms auto-op ("luckperms.autoop").
+If the _condition_ returns true, all players with OP status are added. OP is tested on both: standard minecraft OP and LuckPerms auto-op ("luckperms.autoop").
 
 For the _condition_ you can just say "yes" here, or you can write a more sophisticated condition including placeholders. Please see [[Conditions]] for more information.
 
@@ -29,8 +32,39 @@ You can just say "yes" here, or you can write a more sophisticated _condition_ i
 This rule cycles through all players and evaluates the condition for EVERY player. If the condition is true for this player, the player is added.
 This include is designed for use with a dynamic condition, e.g. a condition containing placeholders. The condition is true, if the value is "yes" or "true", or if numeric >= 1.0 (after placeholder replacement).
 
+ Please see [[Conditions]] for more information.
+
 ## include_list
     include_list: <List of player-names>
-Include all players from the given list. The player-names must be separated by ", ". If the list is empty after plaxeholder-replacement, n player is added by this rule.
+Include all players from the given list. The player-names must be separated by ", ". If the list is empty after placeholder-replacement, no player is added by this rule.
 
 ## include_all
+    include_all: <Condition>
+if the Condition is true (e.g. "set to "yes"), all players are added. This is usefull, if you want to substract specific players using the "-" operator
+
+# Operators
+## Exclude: "-"
+This operator excludes the player given by this rule from the include-list.
+
+    include_all: yes
+    include_region: "-ragnarok"
+In this example, all players are added to the list and then all players staying inside the region are removed, so as result only players outside the region are taken.
+The order of the rules is not relevant, an exclude takes always precedence over any other include. 
+
+## Inverse: "!"
+This operator inverts the content of the rule.
+
+    include_permission: "!ragnarök.acolyte"
+In this example, all players, who dor NOT have the "ragnarök.acolyte" permission, are added.
+
+# Example
+    include_permission: "ragnarök.acolyte"
+    include_region: "-!ragnarok"
+As a result: only players who have the "ragnarök.acolyte" permission AND stay inside the ragnarok-region are taken (because players not in the ragnarok-region are excluded).
+
+# Hints
+1. If the config parser has problems with "-" or "!", you can enclose the complete value-string in quotation marks "".
+2. If you use both operators, the "-" must be the first one.
+3. If you use opratros together with a list, the whole list is affected. You cannot invert or exclude individual list-elements.
+
+
