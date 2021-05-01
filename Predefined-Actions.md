@@ -23,7 +23,7 @@ This action checks if the sender fulfills the given **rules**. If not, the seque
 There are different checks-rules avail:
 
 * check_condition: Checks if value is "yes" or "true", or if numeric >= 1.0
-* check_sendertype: Can be "player" or "console"
+* check_sendertype: "player" or "console". Check if initiator (after chain resolving) is of this type. 
 * check_operator: If set to "yes" the sender/initiator must be OP
 * check_permission: The sender/initiator must have the given permission
 * check_region: The sender/initiator must stay inside the given WorldGuard region
@@ -31,7 +31,7 @@ There are different checks-rules avail:
 
 The "check" action is also is very usefull in conjunction with PlaceholderAPI "Math" and "CheckIitem" placeholders.
 
-You can use "-" and "!" as operators. Please see [[Checks]] for more informations about the possible check-rules and their options.
+You can use "-" as operator to invert a rule. Please see [[Checks]] for more informations about the possible check-rules and their options.
 
 
 ### command
@@ -40,9 +40,9 @@ Executes a given minecraft command.
     command: <Minecraft command which sould be executed without leading "/" >
     sender: console|initiator
 
-The command itself must be set in the "command"-attribute. You can disable the "command" action in the config.
+The command itself must be set in the **command**-attribute. You can disable the "command" action in the config.
 
-Normally the command is executed as server console. But you can select that the command should be executed in the context of the initiator (the player who triggered the sequence start). For this, set the optional attribute "sender" to "intiator". Other value for the "sender"-attribute is "console" (which is the same as you are obmitting the "sender"-attribute).
+Normally the command is executed as server console. But you can select that the command should be executed in the context of the initiator (the player who triggered the sequence start). For this, set the optional attribute **sender** to "intiator". Other value for **sender** is "console" (which is the same as you obmit the "sender"-attribute).
 Chained interactions (e.g. Player => Button => CommandBlock => Sequence) are resolved automatically to get the "real" initiator.
 
 ### info
