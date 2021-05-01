@@ -2,6 +2,8 @@ The ChainManager treats the resolvement of chained interactions. For this it man
 
 You can add additional resolvers by using the following API-Command:
 
-### `	public void registerChain(LibSequenceChain chain)`
+### registerChain
+    public void registerChain(LibSequenceChain chain)
 This function registers a new chain resolver. 
+
 Defining new resolvers is not covered by this documnetation. Please see the source-code at Github.
