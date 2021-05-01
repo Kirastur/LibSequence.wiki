@@ -27,7 +27,7 @@ There are different checks-rules avail:
 * check_operator: If set to "yes" the sender/initiator must be OP
 * check_permission: The sender/initiator must have the given permission
 * check_region: The sender/initiator must stay inside the given WorldGuard region
-* check_list: The player sender/initiator must be included in the given value. Multiple player-names are sperated by ", "
+* check_list: The player sender/initiator must be included in the given player-name enummeration. Multiple player-names are sperated by ", "
 
 The "check" action is also is very usefull in conjunction with PlaceholderAPI "Math" and "CheckIitem" placeholders.
 
