@@ -23,3 +23,5 @@ The LibSequenceCheck is an abstract interface which defines a check-rule. You mu
 Perfoms a check. The checkName is given because the object itself is not aware of the name he is registered with. The "valueText" is the string to test.
 
 If the check fails, the function shoud use "LSCERR_FALSE" in the result-object to declare this is a regular check-fail and not an error.
+
+The inverse operatror "!" is fully managed by the checkManager so your custom check-rule does not need to care about it.
