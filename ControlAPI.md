@@ -1,4 +1,4 @@
-The ControlAPI is a another way to execute the sequences defined in the LibSequence's config.yml. It does much the same as the commands described in the chapter before.
+The ControlAPI is a another way to execute the sequences defined in the LibSequence's config.yml. It does much the same as the commands described in the [[Commands and Permissions]] section.
 
 # Getting the ControlAPI object
 Before you can use the ControlAPI, you must fetch the ControlAPI-Object first.
@@ -32,7 +32,7 @@ The optional _runOptions_ can contain:
 * Singleton Flag
 * Action authorization keys
 
-For more information about the runOption, please see the _SequencerAPI_.
+For more information about the runOption, please see the SequencerAPI [[runOptions]].
 
 ### cancel
     public LibSequenceRunResult cancel(String sequenceName)
