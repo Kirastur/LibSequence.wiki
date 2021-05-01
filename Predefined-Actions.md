@@ -1,11 +1,18 @@
-The plugins are able to define their own actions. The folling action are out-of-the box available in LibSequence:
+The plugins using LibSequence are able to define their own actions. LibSequence comes together with a set of out-of-the box actions:
 
 ### broadcast
 Sends a broadcast to all players.
 
     message: <Message-Text sent as broadcast to all players>
+    permission: <Minecraft-permission, e.g. ragnarök.notify>
 
-Placeholders are resolved automatically. You can use the "§" char to select a color.
+The **message** attribute is mandantory. Here you define the message which should be broadcasted to the players. Placeholders are resolved automatically. You can use the "§" char to select a color.
+
+Normally the broadcast is sent to all palyers. But you can limit the broadcast by defining the optional **permission** attribute. Then the boadcast is only sent to players having this permission.
+
+Attention: _Broadcast_ is a standard minecraft-feature, so _localized messages_ and _includes_ are not working here. Please use the _notify_-action is you need more control over the message you would send.
+
+
 
 ### check
 Check if the sender fullfills the given conditions. If not, the sequence stops at this point. You can set one ore more check-rules. If more than one ist set, the player must fullfill **all** of them.
