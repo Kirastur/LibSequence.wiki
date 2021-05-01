@@ -1,3 +1,4 @@
+# Check-rules
 Checks are done by the predefined "check" action. The "check" action tests, if the CommandSender (player) fulfills all of the given checks. If yes, the sequence will continue as normal. If not, the sequence prints out a deny-message to the CommandSender and terminates the sequence here.
 
 ## check_region
@@ -25,3 +26,11 @@ If you want the sequence should stop if there are less than 10 players on the se
 Please frame the value with quotation marks "". You must load the appropriate PlaceholderAPI modules for the examples to get work.
 
 **Important:** You can't have more checks of the same type in the same "check"-action. Please use two "check"-actions instead.
+
+# Operators
+## Inverse: "!"
+This operator inverts the content of the rule.
+
+    check_permission: "!ragnarök.acolyte"
+
+In this example, the check is successfull if the player does NOT have the "ragnarök.acolyte" permission.
