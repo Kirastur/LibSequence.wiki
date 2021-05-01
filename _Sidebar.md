@@ -19,6 +19,7 @@
 > * [[ActionManager]]
 > * [[PlaceholderManager]]
 > * [[CheckManager]]
+> * [[IncludeManager]]
 > * [[ChainManager]]
 > * [[IntegrationManager]]
 > * [[Orchestrator]]
