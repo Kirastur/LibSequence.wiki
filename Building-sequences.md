@@ -49,7 +49,7 @@ In ths example we have two steps: The first "message" is brodcasted just after t
 
 # Multiple Sequences ("section")
 
-Every sequence have a name. So you can handle more than one sequence. If you use the local sheduler, the sequences have to be defined in the LibSequence config.yml. You must place the sequences in the predefined section „sequences“ there.
+Every sequence has a name. So you can handle more than one sequence. If you use the local sheduler, the sequences have to be defined in the LibSequence config.yml. You must place the sequences in the predefined section „sequences“ there.
 
     sequences:
 
