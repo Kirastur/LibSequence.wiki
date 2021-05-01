@@ -49,31 +49,39 @@ Reload all sequences from the LibSequence's config.yml. Currently running sequen
 # class LibSequenceRunResult
 This object is the return if you try to start or cancel a sequence. It contains a link to the running sequence instance, or an error-code and error-string if the sequence could not be started.
 
-### `public final LibSequenceRunningSequence newSequence`
+### newSequence
+    public final LibSequenceRunningSequence newSequence
 This is the link to running instance of a sequence. It is safe to discard the RunResult-object because the LibSequence maintains an internal list of all running sequences.
 
-### `public final String sequenceName`
+### sequenceName
+    public final String sequenceName
 This string contains the name of the sequence.
 
-### `public final LibSequenceRunErrors errorCode`
-This Enum contains the error or "LSRERR_OK" if all is OK. Please see _LibSequenceRunErrors_ or the _SequencerAPI_ for more information.
+### errorCode
+    public final LibSequenceRunErrors errorCode
+This Enum contains the error or "LSRERR_OK" if all is OK. Please see [[Error Handling]] for more information.
 
-### `public LibSequenceResult getSubResult()`
+### getSubResult
+    public LibSequenceResult getSubResult()
 This object contains more infos about the syntax error if the start is rejected due to a configuration error. Please see the _SequencerAPI_ for more information.
 
-### `public boolean hasError()`
+### hasError
+    public boolean hasError()
 True if the operation (start or cancel) has delivered an error. You can see query the _errorCode_ or _toString()_ for more information.
 
-### `public String getLabel()`
+### getLabel
+    public String getLabel()
 Gives a short name of the error.
 
-### `public String toString()`
+### toString
+    public String toString()
 Delivers a long textual message of the current error. This string also includes the error-text of the sub-error if avail.
 
 # LibSequenceRunningSequence
 This object is a handle to a running sequence instance. Please see the _SequencerAPI_ for more information. The documentation here is only an excerpt.
 
-### `public void cancel()`
+### cancel()
+    public void cancel()
 Cancels the current sequence instance. Other running sequences with the same name are not affected.
 
 # Output and errors
