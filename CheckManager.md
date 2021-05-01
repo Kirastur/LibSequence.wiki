@@ -1,5 +1,5 @@
 # Overview
-The CheckManager handles the different check-rules you can use e.g. in the "check"-action. Plese see the chapter about [[Checks]] to get a list the out-of-the-box check-rules delivered together with the Libsequence.
+The CheckManager handles the different check-rules you can use e.g. in the "check"-action. Plese see the chapter about [[Checks]] to get a list the out-of-the-box check-rules delivered together with the LibSequence.
 
 # Using checks in custom actions
 If you want to develope a custom action which uses checks, you can simply ask the _runningSequence_ to do it for you. This object handles all check-rules at once, so you do not need to care about which individual check-rules are defined in the current step. 
