@@ -10,6 +10,7 @@
 > * [[Checks]]
 > * [[Includes]]
 > * [[Chains]]
+> * [[Conditions]]
 * [[ControlAPI]]
 * [[SequencerAPI]]
 > * [[Callback]]
