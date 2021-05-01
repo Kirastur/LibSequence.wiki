@@ -1,7 +1,24 @@
 # Step
-A step is an unordered collection of name/value-pairs. The valid and required names are definded by the action.
+A step is an unordered collection of name/value-pairs, called **attributes**. 
 
-## Predefined Names
+## Examples
+
+    action: broadcast
+    message: Hello
+    wait-after-action: 5
+
+The action here is „broadcast“. An _action_ defines what should happens in ths step. "broadcast" is one of the build-in actions, it simply sends a message to all players using the standard minecraft broadcast function.
+
+This action needs additional information: The text which should be broadcasted to the players.
+So this action requires an additional attribute containing the message which should be sent.
+This additional attribute has a fixed name „message“. Other actions can use other attribte names. The attributes needed for an action are described in the documentation for this specific action.
+
+After the message is sent via brodacst, the sequence wait 5 seconds before going to the next step.
+
+The order of the attributes in the step is not relevant. But it's a good design to place the „action“ attribute on top, the „wait-after-action“ attribute on the botton and the action-specific attributes between them.
+
+## Predefined Attribute Names
+The valid and required attributes are definded by the action. Some attributes are predifined by LibSequence itself.
 
 ### action
 This name defines the action which should be executed when the sequence reaches this step.
@@ -14,23 +31,6 @@ Multiple check definitions used by "check" actions.
 
 ### include_*
 Multiple rules which players should be included in message-sending, e.g. in "notify" and "title".
-
-## Examples
-Let's have an example:
-
-    action: broadcast
-    message: Hello
-    wait-after-action: 5
-
-The action here is „broadcast“. This is one of the build-in actions. It simply sends a message to all players using the standard minecraft broadcast function.
-
-This action needs additional information: The text which should be broadcasted to the players.
-So this action needs a additional attribute containing the message which should be sent.
-This additional attribute has a fixed name „message“. Other action can have other attribte names. The attributes needed for an action are described in the documentation for this specific action.
-
-After the message is sent via brodacst, the sequence wait 5 seconds before going to the next step.
-
-The order of the attributes in the step are not relevant. But is a good design to place the „action“ attribute on top, the „wait-after-action“ attribute on the botton and the action-specific attributes between them.
 
 # Sequence of steps
 
