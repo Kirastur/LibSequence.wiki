@@ -61,7 +61,7 @@ This is the most common way the LibSequence is designed to use for.
 ### 4.  Use private sequencers (no API needed)
 You can build you own Java objects which inherits the LibSequence objects to extend the LibSequence functionallity. You use the methods defined in the objects to load and execute sequences.
 
-## Enhancing functionality
+## Extending functionality
 Furthermore there are many places in the LibSequence where you can hook in and register your own handlers to extend different part of the LibSequence.
 
 ### Custom Actions
