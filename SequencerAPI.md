@@ -34,6 +34,9 @@ The sequencer is build on top of subsystems, called "managers"
 * The [[ActionManager]] handles the registration ad execution of actions (which are part of a sequence step)
 * The [[PlaceholderManager]] handles the replacement of placeholders in attributes.
 * The [[ChainManager]] traces interactions to resolve chained interactions (e.g. Player => Button = > CommandBlock => Sequence)
+* The [[CheckManager]] aggregates all kind of checks (region, permission, etc.)
+* The [[IncludeManager]] creates a playerlist for actions which affects more than one player
+* The [[ConditionManager]] is a simple way to make a boolean decision based on a string input
 * The [[IntegrationManager]] handles the link to other plugins (Worldguard, PlaceholerAPI)
 
 
