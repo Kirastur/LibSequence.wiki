@@ -27,5 +27,6 @@
 > * [[runOptions]]
 > * [[Error Handling]]
 * [[Private Sequencers]]
+* [[Custom Actions]]
 * [[Java Example]]
 * [[Final Remarks]]
