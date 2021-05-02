@@ -44,5 +44,25 @@ This is only a notification that a running sequence has been cancelled. This fun
 This is only a notification that a running sequence has been finished. This function is called regardless if the sequence contains you custom action or not. In most cases you can simply return here.
 
 We can guarantee that you receive either an onCancel or onFinish for every running sequence.
+
+# Accessing attributes
+As you remember, the name/value pairs associated with the sequence-sep are called _attributes_. Most actions need some attributes to do their work, e.g. a broadcast-action needs the messagetext it should send to all players. In the _doExecute_ funtion you get the _configStep_-object which contains all information about the current step. You can use the following functions to query the step:
+
+### getValue
+    public String getValue(String keyName)
+Queries an attribute value by the given name. If the attribute does not exists, the return is _null_.
+
+### getValueLocalized
+    public String getValueLocalized(String keyName, String locale)
+Queries an attribute value by the given name. We have implemented a [[Multilanguage]] feature, so you can define a messagetext in different languages. The _locale_ can be taken from the player's object. Here an example:
+
+    Player player = (Player)runOptions.getInitiator();
+    messageText = configStep.getValueLocalized("message", player.getLocale());
+
+If no localized attribute is found, the normal attribute is taken. If this does also not exists, this function returns _null_.
+
+### getKeys
+    public Set<String> getKeys()
+Returns a list with all attribute keys contained in the step.
     
     
