@@ -20,6 +20,7 @@
 > * [[PlaceholderManager]]
 > * [[CheckManager]]
 > * [[IncludeManager]]
+> * [[ConditionManager]]
 > * [[ChainManager]]
 > * [[IntegrationManager]]
 > * [[Orchestrator]]
