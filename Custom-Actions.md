@@ -103,3 +103,9 @@ Create an [[Includes]]-list using the [[IncludeManager]].
 ### cancel
     public void cancel()
 Cancel the current sequence.
+
+# Accessing runOptions
+The runOptions can be accessed using _runningSequence.getRunOptions()_. Please see the dedicated [[runOptions]] chapter for more information about this object.
+
+# Result (Return values)
+The results you must return are described in s separate chapter [[Error Handling]].
