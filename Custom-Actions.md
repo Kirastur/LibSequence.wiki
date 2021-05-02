@@ -64,5 +64,21 @@ If no localized attribute is found, the normal attribute is taken. If this does 
 ### getKeys
     public Set<String> getKeys()
 Returns a list with all attribute keys contained in the step.
+
+# Accessing the running sequence
+The runningSequence object act as an interface between your action and the LibSequence backend. You can use the following functions to access spefiec services provided by LibSequence:
+
+### getName
+public String getName()
+
+public int getStepNr()
+public LibSequenceRunOptions getRunOptions()
+public Plugin getPlugin()
+public String resolvePlaceholder(String messageText)
+public boolean resolveCondition(String conditionText)
+public LibSequenceCheckResult performChecks(LibSequenceConfigStep configStep)
+public LibSequenceIncludeResult performIncludes(LibSequenceConfigStep configStep)
+public void cancel()
+
     
     
