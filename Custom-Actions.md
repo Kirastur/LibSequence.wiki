@@ -69,16 +69,37 @@ Returns a list with all attribute keys contained in the step.
 The runningSequence object act as an interface between your action and the LibSequence backend. You can use the following functions to access spefiec services provided by LibSequence:
 
 ### getName
-public String getName()
+    public String getName()
+Get the sequence name.
 
-public int getStepNr()
-public LibSequenceRunOptions getRunOptions()
-public Plugin getPlugin()
-public String resolvePlaceholder(String messageText)
-public boolean resolveCondition(String conditionText)
-public LibSequenceCheckResult performChecks(LibSequenceConfigStep configStep)
-public LibSequenceIncludeResult performIncludes(LibSequenceConfigStep configStep)
-public void cancel()
+### getStepNr
+    public int getStepNr()
+Get the step number you are currently in.
 
-    
-    
+### getRunOptions
+    public LibSequenceRunOptions getRunOptions()
+Get the [[runOptions]] for the runnung sequence.
+
+### getPlugin
+    public Plugin getPlugin()
+Get the micecraft plugin for the running sequence. The plugin is taken from the [[Callback]]-object of the sequence-starter.
+
+### resolvePlaceholder
+    public String resolvePlaceholder(String messageText)
+Use the [[PlaceholderManager]] th resplve [[Placeholders]].
+
+### resolveCondition
+    public boolean resolveCondition(String conditionText)
+Resolve [[Conditions]] using the [[ConditionManager]].
+
+### performChecks
+    public LibSequenceCheckResult performChecks(LibSequenceConfigStep configStep)
+Perform [[Checks]] using the [[CheckManager]].
+
+### performIncludes
+    public LibSequenceIncludeResult performIncludes(LibSequenceConfigStep configStep)
+Create an [[Includes]]-list using the [[IncludeManager]].
+
+### cancel
+    public void cancel()
+Cancel the current sequence.
