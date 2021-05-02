@@ -1,0 +1,48 @@
+Overview
+Custom Actions are the mostly used way to extend the functionallity of LibSequence. 
+
+Each step in a sequence is associated with an action. On the other way, if an action is executed it has exact one seuqence-step where he can collect the attribues from.
+
+Creating you own action
+You have to write an object which implements _LibSequenceAction_. Then you must implement the following functions:
+
+### checkSyntax
+    public LibSequenceActionResult checkSyntax(LibSequenceConfigStep configStep)
+A syntax check is alway done when the sequence is loaded or reloaded from config, an before every sequence-start. A sequence can only start if if syntax check for all steps results TRUE.
+
+So in the simpliest way you can just return TRUE here if your action has no specific syntax requirements.
+
+### isAuthorized
+    public boolean isAuthorized(LibSequenceRunOptions runOptions, LibSequenceConfigStep configStep)
+We think you normally write a public action, which means every one can use your custom action in their sequences. In this case the action is authorizied for all access and you can simply return TRUE here.
+
+If you want to limit your action, you can implement a check here. For example, your Plugin creates an UUID _using UUID.randomUUID().toString()_ and store this UUID in your action object.
+
+If your plugin wants to start a sequence including a protected action, it uses _addAuthorizationKey(String newKey)_ to attach the UUID to the [[runOptions]].
+
+Now you can implement the isAuthorized in this way that it tests if the given [[runOptions]] contains the UUID. 
+
+    @Override
+    public boolean isAuthorized(LibSequenceRunOptions runOptions, LibSequenceConfigStep configStep) {
+        return runOptions.verifyAuthorizationKey(ragnarokSequence.getAuthorizationKeyShutdown());
+    }
+	
+### doExecute
+    public LibSequenceActionResult doExecute(LibSequenceRunningSequence sequence, LibSequenceConfigStep configStep)
+After all checks are done, this is the function you must implement to execute the action.
+
+### onInit
+    public void onInit(LibSequenceRunningSequence sequence)
+This is only a notification that a new sequence has started. This function is called regardless if the newly started sequence contains you custom action or not. In most cases you can simply return here.
+
+### onCancel
+    public void onCancel(LibSequenceRunningSequence sequence)
+This is only a notification that a running sequence has been cancelled. This function is called regardless if the sequence contains you custom action or not. In most cases you can simply return here.
+
+### onFinish
+    public void onFinish(LibSequenceRunningSequence sequence)
+This is only a notification that a running sequence has been finished. This function is called regardless if the sequence contains you custom action or not. In most cases you can simply return here.
+
+We can guarantee that you receive either an onCancel or onFinish for every running sequence.
+    
+    
