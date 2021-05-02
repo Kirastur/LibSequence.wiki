@@ -1,14 +1,14 @@
-Overview
+# Overview
 Custom Actions are the mostly used way to extend the functionallity of LibSequence. 
 
 Each step in a sequence is associated with an action. On the other way, if an action is executed it has exact one seuqence-step where he can collect the attribues from.
 
-Creating you own action
+# Creating you own action
 You have to write an object which implements _LibSequenceAction_. Then you must implement the following functions:
 
 ### checkSyntax
     public LibSequenceActionResult checkSyntax(LibSequenceConfigStep configStep)
-A syntax check is alway done when the sequence is loaded or reloaded from config, an before every sequence-start. A sequence can only start if if syntax check for all steps results TRUE.
+A syntax check is alway done when the sequence is loaded or reloaded from config, an before every sequence-start. A sequence can only start if the syntax check for all steps results TRUE.
 
 So in the simpliest way you can just return TRUE here if your action has no specific syntax requirements.
 
@@ -16,15 +16,15 @@ So in the simpliest way you can just return TRUE here if your action has no spec
     public boolean isAuthorized(LibSequenceRunOptions runOptions, LibSequenceConfigStep configStep)
 We think you normally write a public action, which means every one can use your custom action in their sequences. In this case the action is authorizied for all access and you can simply return TRUE here.
 
-If you want to limit your action, you can implement a check here. For example, your Plugin creates an UUID _using UUID.randomUUID().toString()_ and store this UUID in your action object.
+If you want to limit your action, you can implement a verification here. For example, your Plugin creates an UUID _using UUID.randomUUID().toString()_ and store this UUID in your action object.
 
 If your plugin wants to start a sequence including a protected action, it uses _addAuthorizationKey(String newKey)_ to attach the UUID to the [[runOptions]].
 
-Now you can implement the isAuthorized in this way that it tests if the given [[runOptions]] contains the UUID. 
+Now you can implement the isAuthorized in that way that it tests if the given [[runOptions]] contains the UUID. The [[runOptions]] has implemented a function _verifyAuthorizationKey(String keyToCheck)_ to perform this check for you.Here an example:
 
     @Override
     public boolean isAuthorized(LibSequenceRunOptions runOptions, LibSequenceConfigStep configStep) {
-        return runOptions.verifyAuthorizationKey(ragnarokSequence.getAuthorizationKeyShutdown());
+        return runOptions.verifyAuthorizationKey(myUUID);
     }
 	
 ### doExecute
