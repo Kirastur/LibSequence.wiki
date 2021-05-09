@@ -29,7 +29,7 @@
 * [[runOptions]]
 * [[Error Handling]]
 * [[Advanced Topics]]
-> * [[Private Sequencers]]
 > * [[Custom Actions]]
+> * [[Private Sequencers]]
 * [[Java Example]]
 * [[Final Remarks]]
