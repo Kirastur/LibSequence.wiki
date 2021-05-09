@@ -56,6 +56,8 @@ To help you with developing your own action, we have created a very generic impl
 * validateAuthorization => use key-based authorization (see below)
 * getRequiredAttributes, getOptionalAttributes => empty string list (no attributes)
 
+you should overwrite the default functions if you want to cusomize them.
+
 # Key-based authorization
 To proteced your custom action, you can lock them with a key. Normally this key is created by your plugin using _UUID.randomUUID().toString()_ 
 
