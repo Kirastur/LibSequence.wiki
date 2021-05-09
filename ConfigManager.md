@@ -6,22 +6,30 @@ This is the first API call you must perform. It creates a new section inside the
 
 If this function is called again with the same callback, it simply reloads the section. As a result, the current set of sequences is thrown away and a _createConfigSection_ is called to load the new sequences. Currently running sequences are still using the old config and will not get interrupted.
 
+An exception is thrown if the new sequence definitions could not be loaded, e.g. if they contain a syntax error.
+
 ### removeSection
     public void removeSection(LibSequenceCallback callback) throws LibSequenceConfigException
 This removes the section from ConfigManager. All sequences of this sections become invalid. This is only used if your 3rd-party-plugin wants to perform a manual cleanup.
 
+An exception is thrown if the section could not be removed, e.g. if it does not exists.
+
 ### getSecurityToken
     public String getSecurityToken (LibSequenceCallback callback, String sequenceName) throws LibSequenceConfigException
 With this function you can request a security token. Then you can handover this token to another plugin. With this SecurityToken that plugin can start the sequence even if he has no knowledge about the callback-object.
+
+An exception is thrown if the sequence with the given name does not exists in your section. This can happens if the sequence is not loaded due to a syntax error.
 
 ### hasForeignSequence
     public boolean hasForeignSequence(String securityToken)
 This simply validates if a given security token is valid, this means if it fits to one sequence, regardles of the sequence owner or the section where it is contained in.
 
 ### hasOwnSequence
-    public boolean hasOwnSequence(LibSequenceCallback callback, String sequenceName) throws LibSequenceConfigException
+    public boolean hasOwnSequence(LibSequenceCallback callback, String sequenceName)
 Checks if the section contains a sequence with the given name. Please remember: Sequences with syntax error or which are not executable for any reason are not listed anywhere, so this is a valid mechanism to check if a session was loaded properly before using it.
 
 ### getSequenceNames
-    public Set<String> getSequenceNames(LibSequenceCallback callback)
+    public Set<String> getSequenceNames(LibSequenceCallback callback) throws LibSequenceConfigException
 Returns a list of all valid sequences contained in the section.
+
+An exception is thrown if you not have successfully loaded the sequences before.
