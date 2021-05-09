@@ -52,7 +52,7 @@ Reload all sequences from the LibSequence's config.yml. Currently running sequen
 An exception is thrown if the new sequence definitions could not be loaded, e.g. if they contain a syntax error.
 
 # LibSequenceRunningSequence
-This object is a handle to a running sequence instance. Please see the _SequencerAPI_ for more information. The documentation here is only an excerpt.
+This object is a handle to a running sequence instance. Please see the [[Custom Actions]] for more information. The documentation here is only an excerpt.
 
 ### cancel()
     public void cancel()
