@@ -36,3 +36,29 @@ Perfoms a check. The checkName is given because the object itself is not aware o
 If the check fails, the function shoud return a String describing the fail. If the check is OK, a NULL or an empty string must returned.
 
 The inverse operatror "!" is fully managed by the checkManager so your custom check-rule does not need to care about it.
+
+# Exception
+If something unexpected happens during a check, a **LibSequenceCheckException** is thrown. You can throw an exception in one of the following ways:
+
+    public LibSequenceCheckException(String contextName, LibSequenceCheckErrors errorCode, String errorDetailText)
+    public LibSequenceCheckException(String contextName, LibSequenceException cause)
+    public LibSequenceCheckException(String contextName, LibSequenceCheckErrors errorCode, String errorDetailText, Throwable cause)
+
+The _contextName_ is the Name of the check (checkName), the errorCode is one of the enum below.
+
+# Error Codes
+The following errorCodes are defined:
+
+* LSKERR_JAVA_EXCEPTION (LibSequenceException.JAVA_EXCEPTION)
+* LSKERR_USER_DEFINED_ERROR ("User defined error")
+* LSKERR_CHECK_NOT_FOUND ("Check not found")
+* LSKERR_CHECK_ALREADY_EXISTS ("Check already exists")
+* LSKERR_SYNTAX_ERROR ("Syntax error")
+* LSKERR_NO_INITIATOR ("No initiator given")
+* LSKERR_NOT_A_PLAYER ("Initiator must be a player")
+* LSKERR_VALUE_MISSING ("Value is missing")
+* LSKERR_NOT_NUMERIC ("Value is not numeric")
+
+
+
+
