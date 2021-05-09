@@ -26,6 +26,8 @@ All of these functions are described in the chapter about the [[ActionManager]].
 ## onInit, onCancel, onFinish
 This is only a notification that a new sequence has started, cancelled or finished. These functions is called regardless if the newly started sequence contains you custom action or not. In most cases you can simply return here.
 
+We can guarantee that you receive either an onCancel or onFinish for every running sequence.
+
 ### skipAttributeVerification
 It's best to return FALSE here, so you cou can get the advantage of the automatic Syntax Validator
 
@@ -45,46 +47,33 @@ As long as your custom action is usable for everyone, you can saftely return her
 ### execute
 After all checks are done, this is the function you must implement to execute the action.
 
+# Generic implementation
+To help you with developing your own action, we have created a very generic implementation of the Action interface **LibSequenceActionGeneric** with most of the parameters set to default values:
+
+* onInit, onCancel, onFinish => simply ignore it and return
+* skipAttributeVerification, hasInclude, hasCheck => false
+* validateSyntax => simply return (no custom validations)
+* validateAuthorization => use key-based authorization (see below)
+* getRequiredAttributes, getOptionalAttributes => empty string list (no attributes)
+
+# Key-based authorization
+To proteced your custom action, you can lock them with a key. Normally this key is created by your plugin using _UUID.randomUUID().toString()_ 
+
+If you use the ActionGeneric template, you set the key during action creation:
+
+    protected LibSequenceActionGeneric(String authorizationKey)
+
+Lateron, if you want to start a sequence containing a private (locked) action, you place a copy of this authorization sting into the _runOption_-object by using _addAuthorizationKey(String newKey)_.
+
+If now someone tries to start the sequence and has not placed the propper authentication key in hin runOption-object, the start is denies with a LSRERR_ACTION_AUTH_FAILED LibSequencerunException.
+
+The runOptopns can store more than one authorization key, so a sequence can  have mor ethan one locked action with different authorization key each.
+
+If you obmit the auhorizationLey during action creation or set it to "", the action is public.
 
 
-### checkSyntax
-    public LibSequenceActionResult checkSyntax(LibSequenceConfigStep configStep)
-A syntax check is alway done when the sequence is loaded or reloaded from config, an before every sequence-start. A sequence can only start if the syntax check for all steps results TRUE.
 
-So in the simpliest way you can just return TRUE here if your action has no specific syntax requirements.
 
-### isAuthorized
-    public boolean isAuthorized(LibSequenceRunOptions runOptions, LibSequenceConfigStep configStep)
-We think you normally write a public action, which means every one can use your custom action in their sequences. In this case the action is authorizied for all access and you can simply return TRUE here.
-
-If you want to limit your action, you can implement a verification here. For example, your Plugin creates an UUID _using UUID.randomUUID().toString()_ and store this UUID in your action object.
-
-If your plugin wants to start a sequence including a protected action, it uses _addAuthorizationKey(String newKey)_ to attach the UUID to the [[runOptions]].
-
-Now you can implement the isAuthorized in that way that it tests if the given [[runOptions]] contains the UUID. The [[runOptions]] has implemented a function _verifyAuthorizationKey(String keyToCheck)_ to perform this check for you.Here an example:
-
-    @Override
-    public boolean isAuthorized(LibSequenceRunOptions runOptions, LibSequenceConfigStep configStep) {
-        return runOptions.verifyAuthorizationKey(myUUID);
-    }
-	
-### doExecute
-    public LibSequenceActionResult doExecute(LibSequenceRunningSequence sequence, LibSequenceConfigStep configStep)
-After all checks are done, this is the function you must implement to execute the action.
-
-### onInit
-    public void onInit(LibSequenceRunningSequence sequence)
-This is only a notification that a new sequence has started. This function is called regardless if the newly started sequence contains you custom action or not. In most cases you can simply return here.
-
-### onCancel
-    public void onCancel(LibSequenceRunningSequence sequence)
-This is only a notification that a running sequence has been cancelled. This function is called regardless if the sequence contains you custom action or not. In most cases you can simply return here.
-
-### onFinish
-    public void onFinish(LibSequenceRunningSequence sequence)
-This is only a notification that a running sequence has been finished. This function is called regardless if the sequence contains you custom action or not. In most cases you can simply return here.
-
-We can guarantee that you receive either an onCancel or onFinish for every running sequence.
 
 # Accessing attributes
 As you remember, the name/value pairs associated with the sequence-sep are called _attributes_. Most actions need some attributes to do their work, e.g. a broadcast-action needs the messagetext it should send to all players. In the _doExecute_ funtion you get the _configStep_-object which contains all information about the current step. You can use the following functions to query the step:
