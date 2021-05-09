@@ -8,7 +8,7 @@ If you want to develope a custom action which uses checks, you can simply ask th
 
 The default "check"-action performs its test in exact this way.
 
-Don't forget to answer "hasInclude()" with TRUE in you action-object
+Don't forget to answer "hasCheck()" with TRUE in your action-object, so the Syntax Validator can respect this.
 
 # Developing your own check-rules
 With the SequencerAPI you can register additional check-rules which can be used e.g. in the "check"-action.
