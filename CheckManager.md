@@ -8,20 +8,30 @@ If you want to develope a custom action which uses checks, you can simply ask th
 
 The default "check"-action performs its test in exact this way.
 
+Don't forget to answer "hasInclude()" with TRUE in you action-object
+
 # Developing your own check-rules
 With the SequencerAPI you can register additional check-rules which can be used e.g. in the "check"-action.
 
 ### registerCheck
     public LibSequenceCheckResult registerCheck(String checkName, LibSequenceCheck check)
+       throws LibSequenceCheckException
 Registers a new check.
+
+Evety checkName must start with "check_". If this is not fulfilled, an Exception is thrown during registration.
 
 # LibSequenceCheck Object
 The LibSequenceCheck is an abstract interface which defines a check-rule. You must implement the following functions:
 
 ### performCheck
-    public LibSequenceCheckResult performCheck (String checkName, String valueText, Plugin plugin, LibSequenceRunOptions runOptions)
+    public String performCheck(
+                        String checkName,
+                        String valueText,
+                        Plugin plugin,
+                        LibSequenceRunOptions runOptions)
+                    throws LibSequenceException
 Perfoms a check. The checkName is given because the object itself is not aware of the name he is registered with. The "valueText" is the string to test.
 
-If the check fails, the function shoud use "LSCERR_FALSE" in the result-object to declare this is a regular check-fail and not an error.
+If the check fails, the function shoud return a String describing the fail. If the check is OK, a NULL or an empty string must returned.
 
 The inverse operatror "!" is fully managed by the checkManager so your custom check-rule does not need to care about it.
