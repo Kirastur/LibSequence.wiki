@@ -5,7 +5,7 @@ The Callback-object is needed in circumstances where the LibSequences must reque
 The Callback is designed as an abstract interface. You need to implement the following procedures:
 
 ### createConfigSection
-    public LibSequenceConfigSection createConfigSection (LibSequenceActionValidator actionValidator)
+    public LibSequenceConfigSection createConfigSection (LibSequenceActionValidator actionValidator) throws LibSequenceConfigException
 The LibSequence calls this fuction every time the sequence definition must be read from source. This happens the first time direct afterwards a 3rd-party-plugin creates a new section or commands the LibSequence to reload the sequence definition.
 
 Normally, the load process is under complete control of the 3rd-party-plugin, but we have implemented some helper function e.g. for reading the definitions from a *.yml file or from a nested Java Map object (see below).
@@ -17,8 +17,12 @@ The **actionValidator** is needed during this build process, so the procedure mu
 Normally this function should simply call `task.runTaskLater(plugin, wait)`. This is needed because the LibSecquence is not aware of the _Plugin_ object.
 
 ### onExecutionError
-    public void onExecutionError (LibSequenceRunningSequence secuence, LibSequenceActionResult actionError)
+    public void onExecutionError (LibSequenceRunningSequence secuence, LibSequenceRunException e)
 The LibSequence Plugin does not write itself any warnings or errors to console output or other destinations. Instead the LibSequence calls this callback procedure. Then the 3rd-party-plugin is responsible for handling the error, e.g. printing a message to the console.
+
+### onCheckFailed
+    public void onCheckFailed(LibSequenceRunningSequence sequence, String checkName, String failMessage)
+Every time an action performs a "check" which fails, this function is called. In a production environment you can discard the info, but for testing it is sometimes helpful to know why a check has failed. 
 
 ### debugSequenceStarted
     public void debugSequenceStarted(LibSequenceRunningSequence sequence)
@@ -39,11 +43,11 @@ This is a notification message which is called every time a running sequence has
 _It is quaranteed that you receive either a Cancelled or Finished callback at the end of every sqeuence._
 
 # Generic implementation
-To help you with handling the callback, we have created a very generic implementation of the Callback interface. In most circumstances you can use it without any modifications. But you can inherited it any add your own business logic if you want.
+To help you with handling the callback, we have created a very generic implementation of the Callback interface. In most circumstances you can use it without any modifications. But you can inherited it and add your own business logic if you want.
 
 ### LibSequenceCallbackGeneric
     public LibSequenceCallbackGeneric(Plugin plugin, boolean enableConsoleNotifications)
-This is the constructor for the callback-object. The Generic callback has an integrated mechanism to printout all messages received through the debugSequence... fuctions to the server-console. During creation you can enable or disable this feature.
+This is the constructor for the callback-object. The Generic callback has an integrated mechanism to printout all info-messages received through the debugSequence... fuctions to the server-console. During creation you can enable or disable this feature.
 
 ### getSectionIdentifier
     protected String getSectionIdentifier()
@@ -54,20 +58,16 @@ Get the name in the config-file where the sequences are defined in. Per default,
 This defines the bukkit configuraton-file section where the sequences should be read from. If not overwritten it uses the 3rd-party-plugin's config.yml file and searches there for a section which names is given from _getSectionIdentifier_.
 
 ### createConfigSection
-    public LibSequenceConfigSection createConfigSection (LibSequenceActionValidator actionValidator)
+    public LibSequenceConfigSection createConfigSection (LibSequenceActionValidator actionValidator) throws LibSequenceConfigException
 This simply creates the ConfigSection by reading it from a *.yml configuration file. The file source is defined in _getConfigurationSection_.
 
-### printCheckFailed
-    public void printCheckFailed(String messageText)
-Print a notification when a check-step returns a FALSE.
-
-### printError
-    public void printError(String errorText)
-Print a warning when an error occurs during sequence execution.
+### onCheckFailed
+    public void onCheckFailed(LibSequenceRunningSequence sequence, String checkName, String failMessage)
+Print a debug notification to console when a check fails. (only if debug is enabled)
 
 ### onExecutionError
-    public void onExecutionError (LibSequenceRunningSequence secuence, LibSequenceActionResult actionError)
-Detects if the error is a check-fail and call "printCheckFailed", or "printError" if not.
+    public void onExecutionError(LibSequenceRunningSequence secuence, LibSequenceRunException e)
+Print a warning to console when an error occurs during sequence execution.
 
 ### scheduleTask
     public BukkitTask scheduleTask (BukkitRunnable task, Integer wait)
