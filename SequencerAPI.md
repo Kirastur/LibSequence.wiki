@@ -7,7 +7,7 @@ Normally only one instance of the sequencer is running - this is the so called _
 
 # Sections
 A section is a set of sequences delivered by a single source. Normally every plugin which delivers sequences is a "source". But you can split up your plugin to be seen as more than one source.
-All sequences of a section has the same "owner". Only the owner can start, cancel or modify a sequence. The owner can create a "token" for the sequence and give this token to other plugins, so they are able to start the sequence even if they are not the owner.
+All sequences of a section have the same "owner". Only the owner can start, cancel or modify a sequence. The owner can create a "token" for the sequence and give this token to other plugins, so they are able to start the sequence even if they are not the owner.
 
 # Callback
 Each section is identified by its callback object. The callback-object is responsable for:
