@@ -1,5 +1,5 @@
 # Overview
-The SequencerAPI gives you more control over the sequeces. You can use your own set of sequences and manage them isolated from other plugins. So this is the main way if you want to use sequences as it is desiged for - as a library for your plugin.
+The SequencerAPI gives you more control over the sequeces. You can use your own set of sequences and manage them isolated from other plugins. So this is the main way if you want to use sequences as it is desiged for - as a library for your plugin. Please see [[Java Example]] for some example implementations.
 
 # Shared Sequencer
 The shared sequencer is the core of the library. It's the central point for managing sequences of different plugins.
