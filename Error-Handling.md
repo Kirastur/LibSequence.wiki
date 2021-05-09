@@ -1,3 +1,66 @@
+# Exception
+Every time an error occured, a **LibSequenceException** is thrown. Most Managers define their own child-object from this (e.g. LibSequenceConfigException, LibSequenceRunException etc.). The derivations are described in the chapter of each Manager. Here we will discuss the general functionallity of the LibSequenceException.
+
+# Elements
+Each LibSequenceExceptions carries the following information:
+
+### contextName
+    public String getContextName()
+The contextName is used in different ways for the different managers. The ActionManager stores here the name of the action, while on the other hand the RunManager stores the sequence name and the step number the running sequence is currently in.
+
+### errorName
+    public String getErrorName()
+This contains a textual representation of the error, mostly the text defined together with the errorCode of each Manager.
+
+### errorDetailText
+    public String getErrorDetailText()
+This contains additional information about the error, e.g. the original string which fails to be parsed as an integer.
+
+# Cascaded Exceptions
+It is normal that Exceptions are cascaded. Let's have an example. You define a "check_region", but the region does not exists in WorldGuard. The cascade is now:
+
+RunManager => ActionManager => CheckManager => IntegrationManager
+
+Every manager enrich the exception with his own information about the error, e.g. sequence name and step from the runmanager.
+
+If for example in out demo Ragnarök plugin the region is missing, the complete exception text would be:
+
+    shutdown Step 1: Action error >>> check: Check error >>> check_region: Integration call error >>> WorldGuard: region not found: ragnarok1
+
+# Functions
+You can query every LibSequenceExeptions with the following functions:
+
+### getTitle
+    public String getTitle()
+Gets a generic title for the exception, e.g. "Config error" or "Syntax error".
+
+### getContextName
+    public String getContextName()
+Gets information about the current _context_, e.g. sequence name and step, or action name.
+
+### getErrorName
+    public String getErrorName()
+Gets the text of the error, mostly taken from an errorcode, e.g. "Required attribute is missing".
+
+### getErrorDetailText
+    public String getErrorDetailText()
+Gets the additional information about the error.
+
+### getMessageCascade
+    public String getMessageCascade()
+This function returns a string containing all information from the exception and the child exception (cause), like the example above.
+
+### hasJavaException
+    public boolean hasJavaException()
+This is true, if the root cause oh the exeption is a Java-Exception. It is false if the complete cascade only contains other LibSequenceException elements.
+
+
+
+## 
+
+
+
+
 # API
 API function calls often returns a "Result"-Object. This is an implementation of the result-interface. Results can be cascaded, which means, every result-object can include another result-object as "subResult", e.g.
 
