@@ -22,7 +22,8 @@ Check if a sequence with a given name is known and executable by the LibSequence
 Check if the given player has the permission to execute the given sequence. The needed permission is "libsequence.sequence._sequencename_".
 
 ### execute
-    public LibSequenceRunningSequence execute(String sequenceName, LibSequenceRunOptions runOptions) throws LibSequenceRunException
+    public LibSequenceRunningSequence execute(String sequenceName, LibSequenceRunOptions runOptions)
+       throws LibSequenceRunException
 Executes the sequence with the given name. You can run a sequence more than once at the same time.
 The return is the instance of the sequence you have just started.
 
