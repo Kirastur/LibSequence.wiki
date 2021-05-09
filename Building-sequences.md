@@ -34,7 +34,7 @@ Multiple rules which players should be included in message-sending, e.g. in "not
 
 # Sequence of steps
 
-The steps mentioned above are now connected to a sequence using an incrementing number. The steps are executed in the given order. If a step-number is missing, the sequence stopps at this point. Every sequence starts at step 1.
+The steps mentioned above are now connected to a sequence using an incrementing number. The steps are executed in the given order. Every sequence starts at step 1.
 
     1:
         action: broadcast
