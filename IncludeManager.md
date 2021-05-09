@@ -15,7 +15,7 @@ Don't forget to answer "hasInclude()" with TRUE in your action-object, so the Sy
 With the SequencerAPI you can register additional include-rules which can be used e.g. in the "notify"-action.
 
 ### registerInclude
-    public void registerInclude(String includeName, LibSequenceInclude include) throws LibSequenceIncludeException {
+    public void registerInclude(String includeName, LibSequenceInclude include) throws LibSequenceIncludeException
 Register a new include.
 
 Every includeName must start with "include_". If this is not fulfilled, an Exception is thrown during registration.
