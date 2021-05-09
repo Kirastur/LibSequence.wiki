@@ -67,34 +67,30 @@ If you use the ActionGeneric template, you set the key during action creation:
 
 Lateron, if you want to start a sequence containing a private (locked) action, you place a copy of this authorization sting into the _runOption_-object by using _addAuthorizationKey(String newKey)_.
 
-If now someone tries to start the sequence and has not placed the propper authentication key in hin runOption-object, the start is denies with a LSRERR_ACTION_AUTH_FAILED LibSequencerunException.
+If now someone tries to start the sequence and has not placed the propper authentication key in his runOption-object, the start is denied with a LSRERR_ACTION_AUTH_FAILED LibSequenceRunException.
 
-The runOptopns can store more than one authorization key, so a sequence can  have more than one locked action with different authorization key each.
+The runOptopns can store more than one authorization key, so a sequence can have more than one locked action with different authorization key each.
 
-If you obmit the auhorizationLey during action creation or set it to "", the action is public.
-
-
-
-
+If you obmit the auhorizationKey during action creation or set it to "", the action is public.
 
 # Accessing attributes
-As you remember, the name/value pairs associated with the sequence-sep are called _attributes_. Most actions need some attributes to do their work, e.g. a broadcast-action needs the messagetext it should send to all players. In the _doExecute_ funtion you get the _configStep_-object which contains all information about the current step. You can use the following functions to query the step:
+As you remember, the name/value pairs associated with the sequence-sep are called _attributes_. Most actions need some attributes to do their work, e.g. a broadcast-action needs the messagetext it should send to all players. In the _execute_ funtion you get the _configStep_-object which contains all information about the current step. You can use the following functions to query the step:
 
-### getValue
-    public String getValue(String keyName)
+### findValue
+    public String findValue(String keyName)
 Queries an attribute value by the given name. If the attribute does not exists, the return is _null_.
 
-### getValueLocalized
-    public String getValueLocalized(String keyName, String locale)
+### findValueLocalized
+    public String findValueLocalized(String keyName, String locale)
 Queries an attribute value by the given name. We have implemented a [[Multilanguage]] feature, so you can define a messagetext in different languages. The _locale_ can be taken from the player's object. Here an example:
 
     Player player = (Player)runOptions.getInitiator();
-    messageText = configStep.getValueLocalized("message", player.getLocale());
+    messageText = configStep.findValueLocalized("message", player.getLocale());
 
 If no localized attribute is found, the normal attribute is taken. If this does also not exists, this function returns _null_.
 
-### getKeys
-    public Set<String> getKeys()
+### getAttributeKeys
+    public Set<String> getAttributeKeys()
 Returns a list with all attribute keys contained in the step.
 
 # Accessing the running sequence
@@ -117,7 +113,7 @@ Get the [[runOptions]] for the runnung sequence.
 Get the micecraft plugin for the running sequence. The plugin is taken from the [[Callback]]-object of the sequence-starter.
 
 ### resolvePlaceholder
-    public String resolvePlaceholder(String messageText)
+    public String resolvePlaceholder(String messageText) throws LibSequencePlaceholderException
 Use the [[PlaceholderManager]] th resplve [[Placeholders]].
 
 ### resolveCondition
@@ -125,11 +121,11 @@ Use the [[PlaceholderManager]] th resplve [[Placeholders]].
 Resolve [[Conditions]] using the [[ConditionManager]].
 
 ### performChecks
-    public LibSequenceCheckResult performChecks(LibSequenceConfigStep configStep)
+    public booelan performChecks(LibSequenceConfigStep configStep) throws LibSequenceCheckException
 Perform [[Checks]] using the [[CheckManager]].
 
 ### performIncludes
-    public LibSequenceIncludeResult performIncludes(LibSequenceConfigStep configStep)
+    public Set<CommandSender> performIncludes(LibSequenceConfigStep configStep) throws LibSequenceIncludeException
 Create an [[Includes]]-list using the [[IncludeManager]].
 
 ### cancel
@@ -139,5 +135,6 @@ Cancel the current sequence.
 # Accessing runOptions
 The runOptions can be accessed using _runningSequence.getRunOptions()_. Please see the dedicated [[runOptions]] chapter for more information about this object.
 
-# Result (Return values)
-The results you must return are described in s separate chapter [[Error Handling]].
+# Exceptions
+You shoud throw a LibSequenceActionException if your action cannot procees as usual.
+The exceptions are described in s separate chapter [[Error Handling]].
