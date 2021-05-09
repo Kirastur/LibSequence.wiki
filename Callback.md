@@ -59,7 +59,8 @@ Get the section name in the config-file where the sequences are defined in. Per 
 This defines the bukkit configuraton-file section where the sequences should be read from. If not overwritten it uses the 3rd-party-plugin's config.yml file and searches there for a section which name is given from _getSectionIdentifier_.
 
 ### createConfigSection
-    public LibSequenceConfigSection createConfigSection (LibSequenceActionValidator actionValidator) throws LibSequenceConfigException
+    public LibSequenceConfigSection createConfigSection (LibSequenceActionValidator actionValidator)
+       throws LibSequenceConfigException
 This simply creates the ConfigSection by reading it from a *.yml configuration file. The file source is defined in _getConfigurationSection_.
 
 ### onCheckFailed
