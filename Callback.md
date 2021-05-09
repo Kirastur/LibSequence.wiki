@@ -63,6 +63,8 @@ This defines the bukkit configuraton-file section where the sequences should be 
        throws LibSequenceConfigException
 This simply creates the ConfigSection by reading it from a *.yml configuration file. The file source is defined in _getConfigurationSection_.
 
+You do not need to handle the exception, this is done by LibSequence itself.
+
 ### onCheckFailed
     public void onCheckFailed(LibSequenceRunningSequence sequence, String checkName, String failMessage)
 Print a debug notification to console when a check fails (only if `enableConsoleNotifications` is set to true).
