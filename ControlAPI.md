@@ -59,4 +59,6 @@ This object is a handle to a running sequence instance. Please see the [[Custom 
 Cancels the current sequence instance. Other running sequences with the same name are not affected.
 
 # Output and errors
-All errors, debug messages etc. are printed in the context of the LibSequence plugin.
+All errors, debug messages etc. are printed in the context of the LibSequence plugin. Please see [[Error Handling]] for more information about the exceptions.
+
+Pest practice is to printout the exception-message using _LibSequenceException_.getMessageCascade()
