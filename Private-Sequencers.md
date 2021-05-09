@@ -52,6 +52,6 @@ Please see the source code for more information about the used objects.
 # Disposing a private Sequencer
 You can dispose a sequencer only if the following conditions are fullfilled:
 
-* The OPTION_ENABLE_CHAIN_EVENTS was disabled durimng creation
+* The OPTION_ENABLE_CHAIN_EVENTS was disabled during creation
 * All sections are unregistered
 
