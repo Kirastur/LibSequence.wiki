@@ -1,4 +1,6 @@
-This chapter describes the procedures insde the SequencerAPI witch are communicating with the LibSequence's ConfigManager
+This chapter describes the procedures insde the SequencerAPI witch are communicating with the LibSequence's ConfigManager.
+
+# SequencerAPI
 
 ### loadSection
     public void loadSection(LibSequenceCallback callback) throws LibSequenceConfigException
@@ -33,3 +35,29 @@ Checks if the section contains a sequence with the given name. Please remember: 
 Returns a list of all valid sequences contained in the section.
 
 An exception is thrown if you not have successfully loaded the sequences before.
+
+# Exception
+A _LibSequenceConfigException_ contails the following information:
+
+* String sequenceName
+* int stepNr
+* LibSequenceConfigErrors errorCode
+
+and also the properites inherited from LibSequenceException (errorDetailText, cause). The LibSequenceException "contextName" is automatically build from _sequenceName_ and _stepNr_.
+
+# Error Codes
+The following errorCodes are defined:
+
+* LSCERR_JAVA_EXCEPTION (LibSequenceException.JAVA_EXCEPTION)
+* LSCERR_USER_DEFINED_ERROR ("User defined error")
+* LSCERR_ACTION ("Error within action")
+* LSCERR_KEY_SYNTAX_ERROR ("Syntax error in key")
+* LSCERR_MISSING_ACTION ("Action is missing or empty")
+* LSCERR_WAIT_NOT_NUMERIC ("Wait is not numeric or not in range")
+* LSCERR_STEP_ENUM ("Error in step enumeration")
+* LSCERR_SEQUENCE ("Cannot identify sequence")
+* LSCERR_SECTION_NOT_FOUND ("Section not found")
+* LSCERR_SECTION_ALREADY_EXISTS ("Section already exists")
+* LSCERR_NO_CONFIGFILE ("Section not found in configfile")
+* LSCERR_SECTION_GENERATION_ERROR ("Cannot get section generation data")
+* LSCERR_NOT_AUTHORIZED ("Unauthorized access")
