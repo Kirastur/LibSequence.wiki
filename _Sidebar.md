@@ -31,5 +31,6 @@
 * [[Advanced Topics]]
 > * [[Custom Actions]]
 > * [[Private Sequencers]]
+> * [[Naming Rules]]
 * [[Java Example]]
 * [[Final Remarks]]
