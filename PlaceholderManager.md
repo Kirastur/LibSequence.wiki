@@ -19,3 +19,11 @@ You can add additional resolvers by using the following API-Command:
     public void registerPlaceholder(LibSequencePlaceholder placeholder)
 This function registers a new placeholder resolver. 
 Defining new resolvers is not covered by this documnetation. Please see the source-code at Github.
+
+# Exception
+If something unexpected happens during placeholder replacement, a _LibSequencePlaceholderException_ is thrown. It contails the following information:
+
+* String playerName
+* String messageText
+
+and also the properites inherited from LibSequenceException (errorDetailText, cause). The LibSequenceException "errorDetailText" is automatically build from _playerName_ and _messageText_. The LibSequenceException "contextName" is here used as the name of the placeholder-resolver.
