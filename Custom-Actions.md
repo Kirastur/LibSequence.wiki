@@ -137,4 +137,4 @@ The runOptions can be accessed using _runningSequence.getRunOptions()_. Please s
 
 # Exceptions
 You shoud throw a LibSequenceActionException if your action cannot procees as usual.
-The exceptions are described in s separate chapter [[Error Handling]].
+The exceptions are described in a separate chapter [[Error Handling]].
