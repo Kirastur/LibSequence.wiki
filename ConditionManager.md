@@ -9,4 +9,4 @@ So you need a way to parse a String (attribute value) to a boolean. You can simp
     public boolean resolveCondition(String conditionText)
 
 # Developing your own condition-rules
-The conditions are hard coded in LibSequence. You cannot modify the behaviour of the Condition.
+The conditions are hard coded in LibSequence. You cannot modify the behaviour of the Conditions.
