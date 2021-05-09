@@ -69,7 +69,7 @@ Lateron, if you want to start a sequence containing a private (locked) action, y
 
 If now someone tries to start the sequence and has not placed the propper authentication key in hin runOption-object, the start is denies with a LSRERR_ACTION_AUTH_FAILED LibSequencerunException.
 
-The runOptopns can store more than one authorization key, so a sequence can  have mor ethan one locked action with different authorization key each.
+The runOptopns can store more than one authorization key, so a sequence can  have more than one locked action with different authorization key each.
 
 If you obmit the auhorizationLey during action creation or set it to "", the action is public.
 
