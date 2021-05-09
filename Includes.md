@@ -67,5 +67,6 @@ As a result: only players who have the "ragnarök.acolyte" permission AND stay i
 2. If you use both operators, the "-" must be the first one.
 3. If you use operators together with a list, the whole list is affected. You cannot invert or exclude individual list-elements.
 4. You can't have more includes of the same type in the same action. Please use two actions instead.
+5. Even a player is included by more than one includes, he is handled only once.
 
 
