@@ -1,17 +1,17 @@
 This chapter describes the procedures insde the SequencerAPI witch are communicating with the LibSequence's ConfigManager
 
 ### loadSection
-    public LibSequenceConfigResult loadSection(LibSequenceCallback callback)
+    public void loadSection(LibSequenceCallback callback) throws LibSequenceConfigException
 This is the first API call you must perform. It creates a new section inside the ConfigManager. As a result, the callback procedure _createConfigSection_ is called so to the sequences get loaded for the first time.
 
 If this function is called again with the same callback, it simply reloads the section. As a result, the current set of sequences is thrown away and a _createConfigSection_ is called to load the new sequences. Currently running sequences are still using the old config and will not get interrupted.
 
 ### removeSection
-    public LibSequenceConfigResult removeSection(LibSequenceCallback callback)
+    public void removeSection(LibSequenceCallback callback) throws LibSequenceConfigException
 This removes the section from ConfigManager. All sequences of this sections become invalid. This is only used if your 3rd-party-plugin wants to perform a manual cleanup.
 
 ### getSecurityToken
-    public String getSecurityToken (LibSequenceCallback callback, String sequenceName)
+    public String getSecurityToken (LibSequenceCallback callback, String sequenceName) throws LibSequenceConfigException
 With this function you can request a security token. Then you can handover this token to another plugin. With this SecurityToken that plugin can start the sequence even if he has no knowledge about the callback-object.
 
 ### hasForeignSequence
@@ -19,7 +19,7 @@ With this function you can request a security token. Then you can handover this 
 This simply validates if a given security token is valid, this means if it fits to one sequence, regardles of the sequence owner or the section where it is contained in.
 
 ### hasOwnSequence
-    public boolean hasOwnSequence(LibSequenceCallback callback, String sequenceName)
+    public boolean hasOwnSequence(LibSequenceCallback callback, String sequenceName) throws LibSequenceConfigException
 Checks if the section contains a sequence with the given name. Please remember: Sequences with syntax error or which are not executable for any reason are not listed anywhere, so this is a valid mechanism to check if a session was loaded properly before using it.
 
 ### getSequenceNames
