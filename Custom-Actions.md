@@ -39,7 +39,7 @@ Here you should return all of the attributes you are using.
 Then you can rely during execution that all required attributes are present, and no wrong or mistyped attribute has sneaked in.
 
 ### validateSyntax
-If you do not have any individual checks which should be performed on load, you can saftely return here. Otherwise if your individual validation fails, you must throw a LibSequenceAction Exception.
+If you do not have any individual checks which should be performed on load, you can saftely return here. Otherwise if your individual validation fails, you must throw a LibSequenceActionException.
 
 ### validateAuthorization
 As long as your custom action is usable for everyone, you can saftely return here. Otherwise you must perform your individual authorization validation here and throw a LibSequenceAction exception on deny. (Please see below for more information).
