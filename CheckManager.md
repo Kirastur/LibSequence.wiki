@@ -19,7 +19,7 @@ With the SequencerAPI you can register additional check-rules which can be used 
     public void registerCheck(String checkName, LibSequenceCheck check) throws LibSequenceCheckException
 Registers a new check.
 
-Every checkName must start with "check_". If this is not fulfilled, an Exception is thrown during registration.
+Every _checkName_ must start with "check_". If this is not fulfilled, an Exception is thrown during registration.
 
 # LibSequenceCheck Object
 The LibSequenceCheck is an abstract interface which defines a check-rule. You must implement the following functions:
