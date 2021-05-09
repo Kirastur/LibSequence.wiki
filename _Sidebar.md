@@ -23,6 +23,7 @@
 > * [[IncludeManager]]
 > * [[ConditionManager]]
 > * [[ChainManager]]
+> * [[SyntaxManager]]
 > * [[IntegrationManager]]
 > * [[Orchestrator]]
 * [[runOptions]]
