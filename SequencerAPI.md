@@ -37,6 +37,10 @@ The sequencer is build on top of subsystems, called "managers"
 * The [[CheckManager]] aggregates all kind of checks (region, permission, etc.)
 * The [[IncludeManager]] creates a playerlist for actions which affects more than one player
 * The [[ConditionManager]] is a simple way to make a boolean decision based on a string input
+* The [[SyntaxManager]] performs the standard syntax validation of newly loaded sequences
 * The [[IntegrationManager]] handles the link to other plugins (Worldguard, PlaceholerAPI)
+
+# Exceptions
+All errors are throws as Exceptions. Please see [[Error Handling]] for more information.
 
 
