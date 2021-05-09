@@ -34,6 +34,8 @@ The optional _runOptions_ can contain:
 
 For more information about the runOption, please see the SequencerAPI [[runOptions]].
 
+An exception is thrown if for some circumstances the sequence could not be started, e.g. if there is no sequence with the given name.
+
 ### cancel
     public LibSequenceRunResult cancel(String sequenceName)
 Cancel all running sequences with the given name. If more than one instance is running at the same time, all of them are cancelled.
@@ -45,6 +47,8 @@ Get a list of all running sequences. For each running instance of a sequence the
 ### reload
     public void reload() throws LibSequenceConfigException
 Reload all sequences from the LibSequence's config.yml. Currently running sequences are not affeced, they are still continuing using the old definitions. The new definitions are only used in subsequent starts.
+
+An exception is thrown if the new sequence definitions could not be loaded, e.g. if they contain a syntax error.
 
 # LibSequenceRunningSequence
 This object is a handle to a running sequence instance. Please see the _SequencerAPI_ for more information. The documentation here is only an excerpt.
