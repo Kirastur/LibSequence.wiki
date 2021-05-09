@@ -63,7 +63,7 @@ This simply creates the ConfigSection by reading it from a *.yml configuration f
 
 ### onCheckFailed
     public void onCheckFailed(LibSequenceRunningSequence sequence, String checkName, String failMessage)
-Print a debug notification to console when a check fails. (only if debug is enabled)
+Print a debug notification to console when a check fails (only if `enableConsoleNotifications` is set to true).
 
 ### onExecutionError
     public void onExecutionError(LibSequenceRunningSequence secuence, LibSequenceRunException e)
