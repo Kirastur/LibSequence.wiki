@@ -114,7 +114,7 @@ Get the micecraft plugin for the running sequence. The plugin is taken from the 
 
 ### resolvePlaceholder
     public String resolvePlaceholder(String messageText) throws LibSequencePlaceholderException
-Use the [[PlaceholderManager]] th resplve [[Placeholders]].
+Use the [[PlaceholderManager]] to resolve [[Placeholders]].
 
 ### resolveCondition
     public boolean resolveCondition(String conditionText)
