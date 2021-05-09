@@ -1,4 +1,6 @@
-This chapter describes the procedures insde the SequencerAPI witch are communicating with the LibSequence's RunManager
+This chapter describes the procedures insde the SequencerAPI witch are communicating with the LibSequence's RunManager.
+
+# SequencerAPI
 
 ### executeForeignSequence
     public LibSequenceRunningSequence executeForeignSequence(
@@ -34,3 +36,25 @@ Cancel all sequences with a given name. For authorization you must provide your 
 ### findRunningSequences
     public Set<LibSequenceRunningSequence> findRunningSequences(LibSequenceCallback callback)
 List all currently running instances of sequences contained in the given section.
+
+# Exception
+A _LibSequenceRunException_ contails the following information:
+
+* String sequenceName
+* int stepNr
+* LibSequenceRunErrors errorCode
+
+and also the properites inherited from LibSequenceException (errorDetailText, cause). The LibSequenceException "contextName" is automatically build from sequenceName and stepNr.
+
+# Error Codes
+The following errorCodes are defined:
+* LSRERR_JAVA_EXCEPTION (LibSequenceException.JAVA_EXCEPTION)
+* LSRERR_USER_DEFINED_ERROR ("User defined error")
+* LSRERR_NOT_FOUND ("Sequence not found")
+* LSRERR_NOT_AUTHORIZED ("Not authorized to run sequence")
+* LSRERR_TOO_MANY ("There are too many sequences running at the same time")
+* LSRERR_CONFIG ("There are errors in the sequence config")
+* LSRERR_NOT_RUNNING ("The requested sequence is not running")
+* LSRERR_SINGLETON_RUNNING ("The singeton sequence is already running")
+* LSRERR_ACTION_AUTH_FAILED ("At least one action is not authorizing us")
+* LSRERR_CHAIN_RESOLVE_FAILED ("Failed resolving chains")
