@@ -1,6 +1,6 @@
-This chapter describes the procedures insde the SequencerAPI witch are communicating with the LibSequence's ActionManager.
+This chapter describes the procedures insde the SequencerAPI witch are communicating with the LibSequence's ActionManager. Please see [[Custom Actions]] for more information about writing you own custom actions.
 
-# API-Calls
+# SequencerAPI
 ### registerAction
     public LibSequenceActionResult registerAction(String actionName, LibSequenceAction action)
        throws LibSequenceActionException
@@ -62,7 +62,7 @@ Normally, an action can be used by all sequences. But sometimes you need to rest
 This method is called when a sequence reaches a step where the action name matches the registred name for this action handler.
 Now the ActionManager expects that the action-object handles the action.
 
-You must throw an exception if there is any error during action execution. The sequence will report this via the callback-object, wait for the "wait-after-action" time and jumpover to the next step. 
+You must throw an exception if there is any error during action execution. The sequence will report this via the callback-object, wait for the "wait-after-action" time and jumpover to the next step.
 
 # Remarks
 
@@ -75,4 +75,30 @@ You must throw an exception if there is any error during action execution. The s
 * The action-object can test for an authorization key by using "verifyAccess(LibSequenceCallback callbackToCheck)"
 * There is no need for the action-object to call the chain-resolver, because chains are resolved on sequence start
 * It is intended that the action-object does not have access to the complete sequence, the runManager or the sequence owner's callback-object
+
+# Exceptions
+If something unexpected happens during action validation and execution, a LibSequenceActionException is thrown. You can throw an exception in one of the following ways:
+
+    public LibSequenceActionException(String contextName, LibSequenceActionErrors errorCode, String errorDetailText)
+    public LibSequenceActionException(String contextName, LibSequenceException cause)
+    public LibSequenceActionException(String contextName, LibSequenceActionErrors errorCode, String errorDetailText, Throwable cause)
+
+A LibSequenceActionException contails the following information:
+
+* LibSequenceActionErrors errorCode
+
+and also the properites inherited from LibSequenceException (errorDetailText, cause). The LibSequenceException "contextName" is here used as _actionName_.
+
+# Error Codes
+The following errorCodes are defined:
+
+* LSAERR_JAVA_EXCEPTION (LibSequenceException.JAVA_EXCEPTION)
+* LSAERR_USER_DEFINED_ERROR ("User defined error")
+* LSAERR_ACTION_NOT_FOUND ("Action not found")
+* LSAERR_ACTION_ALREADY_EXISTS ("Action already exists")
+* LSAERR_SYNTAX_ERROR ("Syntax error")
+* LSAERR_WRONG_INSTANCE ("Step belongs to another instance")
+* LSAERR_NOT_AUTHORIZED ("Action is not authorizied")
+* LSAERR_UNKNOWN_VALUE ("Unknown value")
+
 
