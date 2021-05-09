@@ -67,7 +67,7 @@ If you use the ActionGeneric template, you set the key during action creation:
 
 Lateron, if you want to start a sequence containing a private (locked) action, you place a copy of this authorization sting into the _runOption_-object by using _addAuthorizationKey(String newKey)_.
 
-If now someone tries to start the sequence and has not placed the propper authentication key in his runOption-object, the start is denied with a LSRERR_ACTION_AUTH_FAILED LibSequenceRunException.
+If now someone tries to start the sequence and has not placed the propper authorization key in his runOption-object, the start is denied with a LSRERR_ACTION_AUTH_FAILED LibSequenceRunException.
 
 The runOptopns can store more than one authorization key, so a sequence can have more than one locked action with different authorization key each.
 
