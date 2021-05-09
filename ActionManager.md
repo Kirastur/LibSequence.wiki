@@ -2,8 +2,10 @@ This chapter describes the procedures insde the SequencerAPI witch are communica
 
 # API-Calls
 ### registerAction
-    public LibSequenceActionResult registerAction(String actionName, LibSequenceAction action)
+    public LibSequenceActionResult registerAction(String actionName, LibSequenceAction action) throws LibSequenceActionException
 Register a new action command. The _actionName_ is the value of the "action" attribute in a sequence step.  the _action_ is the object handling the action. There is no way to remove an action once it was registered.
+
+An exception is thrown if the action could not be registered e.g. because the actionName is already in use.
 
 # LibSequenceAction Object
 The LibSequenceAction is an abstract interface which defines an action. To define your own action, you must implement the following functions:
@@ -22,18 +24,42 @@ This procedure is called every time a sequence is regular finished, regardless i
 
 _It is guaranteed that you receive either a Cancelled or Finished callback at the end of every sqeuence._
 
-### checkSyntax
-    public LibSequenceActionResult checkSyntax(LibSequenceConfigStep configStep)
-The sequences are checked during load. If the ActionManager wants the action to check a specific step, the ActionManager calls this procedure. Now the ActionManager expects that the action-object checks the step-data, e.g. if all needed Attribues are filled out. For Return-Values please see the chapter _Error-Handling_.
+### skipAttributeVerification
+    public boolean skipAttributeVerification()
+The [[SyntaxManager]] performs some basic validations on each step, e.g. for required and optional attributes. If you want to disable this check, return _true_ here. Otherwise use _false_ is you want normal syntax validation.
 
-### isAuthorized
-    public boolean isAuthorized(LibSequenceRunOptions runOptions, LibSequenceConfigStep configStep)
-Normally, an action can be used by all sequences. But sometimes you need to restrict the sequences who can use a specific action, e.g. limit the use of an action to sequences delivered with the action-owner plugin. Before a sequence is executed, the RunManager checks all steps, if the action is allowed to execute. Normally the isAuthorozied would simply return "TRUE", but it could also call e.g. "runOptions.verifyAuthorizationKey" to check if the owner has a key for the action.
+### hasInclude
+    public boolean hasInclude()
+Return _true_ here is your action is using includes, so the SyntaxManager will accept include-attributes here. Otherwise return _false_.
 
-### doExecute
-    public LibSequenceActionResult doExecute(LibSequenceRunningSequence sequence, LibSequenceConfigStep configStep)
+### hasCheck
+    public boolean hasCheck()
+Return _true_ here is your action is using checks, so the SyntaxManager will accept check-attributes here. Otherwise return _false_.
+
+### getRequiredAttributes
+    public Set<String> getRequiredAttributes()
+You should return here a list of required attributes. If one of these attributes is missing in the Sequence Step, the SyntaxManager will handle this as a syntax error.
+
+### getOptionalAttributes
+    public Set<String> getOptionalAttributes()
+You should return here a list of optional attributes. If the Syntax Manager finds an attribute in the Sequence Step which is not requiered and and not optional (and not belogs to include or check), the SyntaxManager will handle this as a syntax error.
+
+### validateSyntax
+    public void validateSyntax(LibSequenceConfigStep configStep) throws LibSequenceException
+The sequences are validated during load. If the ActionManager wants the action to validate a specific step, the ActionManager calls this procedure. Now the ActionManager expects that the action-object do action specific validations. The standard validation process is done before, so you do not need to care about it. You must throw an Exception if the step is invalid.
+
+### validateAuthorization
+    public void validateAuthorization(LibSequenceRunOptions runOptions, LibSequenceConfigStep configStep) throws LibSequenceException
+Normally, an action can be used by all sequences. But sometimes you need to restrict the sequences who can use a specific action, e.g. limit the use of an action to sequences delivered with the action-owner plugin. Before a sequence is executed, the RunManager checks all steps, if the action is allowed to execute. Normally this validation would simply return , but it could also call e.g. "runOptions.verifyAuthorizationKey" to check if the owner has a key for the action. You must throw an exception if the runOptions do not allow the exection of this action here.
+
+**Important:** The difference between validateSyntax and validateAuthorization is that validateSyntax is called on sequence load, and validateAuthorization on sequence start.
+
+### execute
+    public void execute(LibSequenceRunningSequence sequence, LibSequenceConfigStep configStep) throws LibSequenceException;
 This method is called when a sequence reaches a step where the action name matches the registred name for this action handler.
-Now the ActionManager expects that the action-object handles the action. For Return-Values please see the chapter [[Error Handling]].
+Now the ActionManager expects that the action-object handles the action.
+
+You must throw an exception if there is any error during action execution. The sequence will report this via the callback-object, wait for the "wait-after-action" time and jumpover to the next step. 
 
 # Remarks
 
