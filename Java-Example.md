@@ -9,19 +9,24 @@ Copy the complete "sequences" section fom LibSequence's config.yml to your plugi
     // Replace "plugin" with your plugin object
     LibSequenceCallback sqCallback = new LibSequenceCallbackGeneric(plugin);
 
-    // Load the sequence definition
-    LibSequenceConfigResult sqConfigResultAdd = sqSequencer.loadSection(sqCallback);
+    try {
+        // Load the sequence definition
+        sqSequencer.loadSection(sqCallback);
 
-    // Set the Options
-    LibSequenceRunOptions runOptions = new LibSequenceRunOptions();
-    // Add needed options here (or leave it blank)
+        // Set the Options
+        LibSequenceRunOptions runOptions = new LibSequenceRunOptions();
+        // Add needed options here (or leave it blank)
  
-    // Start the sequence
-    LibSequenceRunResult sqRunResult = sqSequencer.executeOwnSequence(sqCallback, "demo", runOptions);
+        // Start the sequence
+        LibSequenceRunningSequence runningSequence = sqSequencer.executeOwnSequence(sqCallback, "demo", runOptions);
 
-    // Unload the sequence definition
-    // It is safe to unload while the sequence is still running
-    LibSequenceConfigResult sqConfigResultRemove = sqSequencer.removeSection(sqCallback);
+        // Unload the sequence definition
+        // It is safe to unload while the sequence is still running
+        sqSequencer.removeSection(sqCallback);
+
+    } catch (LibSequenceException e) {
+        plugin.getLogger().warning(e.getMessageCascade());
+    }
 
 
 ## Ragnarök
