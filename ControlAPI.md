@@ -37,8 +37,8 @@ For more information about the runOption, please see the SequencerAPI [[runOptio
 An exception is thrown if for some circumstances the sequence could not be started, e.g. if there is no sequence with the given name.
 
 ### cancel
-    public LibSequenceRunResult cancel(String sequenceName)
-Cancel all running sequences with the given name. If more than one instance is running at the same time, all of them are cancelled.
+    public int cancel(String sequenceName)
+Cancel all running sequences with the given name. If more than one instance is running at the same time, all of them are cancelled. The return value is the number of sequences cancelled.
 
 ### findRunningSequences
     public Set<LibSequenceRunningSequence> findRunningSequences()
