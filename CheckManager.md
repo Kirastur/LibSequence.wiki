@@ -6,7 +6,7 @@ If you want to develope a custom action which uses checks, you can simply ask th
 
     public boolean performChecks(LibSequenceConfigStep configStep) throws LibSequenceCheckException
 
-A return of TRUE means the check was successfull, a FALSE means a check fail. An exception is thrown if something unexpected happens during the check,
+A return of TRUE means the check was successfull, a FALSE means a check fail. An exception is thrown if something unexpected happens during the check.
 
 The default "check"-action performs its test in exact this way.
 
