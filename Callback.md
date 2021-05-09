@@ -52,7 +52,7 @@ This is the constructor for the callback-object. The Generic callback has an int
 
 ### getSectionIdentifier
     protected String getSectionIdentifier()
-Get the name in the config-file where the sequences are defined in. Per default, this is "sequences".
+Get the section name in the config-file where the sequences are defined in. Per default, this is "sequences".
 
 ### getConfigurationSection
     public ConfigurationSection getConfigurationSection ()
