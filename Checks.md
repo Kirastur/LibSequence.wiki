@@ -53,4 +53,3 @@ In this example, the check is successfull if the player does NOT have the "ragna
 2. If you use operators together with a list, the whole list is affected. You cannot invert individual list-elements.
 3. You can't have more checks of the same type in the same action. Please use two actions instead.
 4. Checks are evaluated as "AND", this means the initiator must fulfill all checks. There is no "OR", if you need this you must write your own custom check rule and register it using the SequencerAPI.
-5. If the checks throw an Exception, the complete sequence is stopped. This is security by design to avoid a sequence running any lateron privileged action without a propper access-check before.
