@@ -47,7 +47,7 @@ You should return here a list of optional attributes. If the Syntax Manager find
 
 ### validateSyntax
     public void validateSyntax(LibSequenceConfigStep configStep) throws LibSequenceException
-The sequences are validated during load. If the ActionManager wants the action to validate a specific step, the ActionManager calls this procedure. Now the ActionManager expects that the action-object do action specific validations. The standard validation process is done before, so you do not need to care about it. You must throw an Exception if the step is invalid.
+The sequences are validated during load. If the ActionManager wants the action to validate a specific step, the ActionManager calls this procedure. Now the ActionManager expects that the action-object do action specific validations. The standard validation process performed by the [[SyntaxManager]] is done before, so you do not need to care about it. You must throw an Exception if the step is invalid.
 
 In most circumstances you will just return here.
 
