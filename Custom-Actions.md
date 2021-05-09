@@ -6,6 +6,47 @@ Each step in a sequence is associated with an action. On the other way, if an ac
 # Creating you own action
 You have to write an object which implements _LibSequenceAction_. Then you must implement the following functions:
 
+    public void onInit(LibSequenceRunningSequence sequence);
+    public void onCancel(LibSequenceRunningSequence sequence);
+    public void onFinish(LibSequenceRunningSequence sequence);
+    
+    public boolean skipAttributeVerification();
+    public boolean hasInclude();
+    public boolean hasCheck();
+    public Set<String> getRequiredAttributes();
+    public Set<String> getOptionalAttributes();
+    
+    public void validateSyntax(LibSequenceConfigStep configStep) throws LibSequenceException;
+    public void validateAuthorization(LibSequenceRunOptions runOptions, LibSequenceConfigStep configStep) throws LibSequenceException;
+    
+    public void execute(LibSequenceRunningSequence sequence, LibSequenceConfigStep configStep) throws LibSequenceException;
+
+All of these functions are described in the chapter about the [[ActionManager]].
+
+## onInit, onCancel, onFinish
+This is only a notification that a new sequence has started, cancelled or finished. These functions is called regardless if the newly started sequence contains you custom action or not. In most cases you can simply return here.
+
+### skipAttributeVerification
+It's best to return FALSE here, so you cou can get the advantage of the automatic Syntax Validator
+
+### hasInclude, hasCheck
+As long as you do not use IncludeManager resp. CheckManager functionallity, you should return FALSE here. If you return TRUE you inform the SyntaxValidator that he should accept attributes reported by the IncludeManager resp. CheckManager ("include_*" resp "check_*").
+
+### getRequiredAttributes, getOptionalAttributes
+Here you should return all of the attributes you are using.
+Then you can rely during execution that all required attributes are present, and no wrong or mistyped attribute has sneaked in.
+
+### validateSyntax
+If you do not have any individual checks which should be performed on load, you can saftely return here. Otherwise if your individual validation fails, you must throw a LibSequenceAction Exception.
+
+### validateAuthorization
+As long as your custom action is usable for everyone, you can saftely return here. Otherwise you must perform your individual authorization validation here and throw a LibSequenceAction exception on deny. (Please see below for more information).
+
+### execute
+After all checks are done, this is the function you must implement to execute the action.
+
+
+
 ### checkSyntax
     public LibSequenceActionResult checkSyntax(LibSequenceConfigStep configStep)
 A syntax check is alway done when the sequence is loaded or reloaded from config, an before every sequence-start. A sequence can only start if the syntax check for all steps results TRUE.
