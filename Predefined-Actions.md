@@ -55,6 +55,9 @@ The text given as **message** is sent to the server-console. On most servers you
 
 The **level** is optional and defines if the text should be sent as "INFO" or "WARN". If obmitted, "INFO" is used.
 
+## none
+Simply do nothing. This action can be used to comment out a specific step (e.g. for testing), because for this action the syntax check is disabled.
+
 ## notify
 Sends a message to a given list of players. Every player which is included in **at least one** of the includes will get the message.
 
