@@ -11,3 +11,20 @@ Some actions use customizable filter, called **rules**, e.g. _check_ or _include
 
 A **condition** is a way to cast a string to a boolean to detect if a calculated value should be handled as a positive result.
 
+# Example
+    sequences:
+    
+       demo:
+          1:
+             action: notify
+             message: Sequence is started by %PLAYER%
+             message_de_de: Spieler %PLAYER% hat die Sequence gestartet
+             include_operator: yes
+             include_console: yes
+          2:
+             action: broadcast
+             message: First notification
+             wait-after-action: 10
+          3:
+             action: broadcast
+             message: Second notification 10 Seconds later
