@@ -18,7 +18,7 @@ With the SequencerAPI you can register additional include-rules which can be use
     public void registerInclude(String includeName, LibSequenceInclude include) throws LibSequenceIncludeException
 Register a new include.
 
-Every includeName must start with "include_". If this is not fulfilled, an Exception is thrown during registration.
+Every _includeName_ must start with "include_". If this is not fulfilled, an Exception is thrown during registration.
 
 # LibSequenceInclude Object
 The LibSequenceInclude is an abstract interface which defines an include-rule. You must implement the following functions:
