@@ -6,4 +6,6 @@ You can add additional resolvers by using the following API-Command:
     public void registerChain(LibSequenceChain chain)
 This function registers a new chain resolver. 
 
-Defining new resolvers is not covered by this documnetation. Please see the source-code at Github.
+This Manager has no errorCodes an no individial Exception.
+
+Defining new resolvers is not covered by this documentation. Please see the source-code at Github.
