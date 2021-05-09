@@ -30,6 +30,7 @@ Then you create your own orchestrator by inherit and overwrite the creators for 
     protected LibSequenceConditionManager createConditionManager()
     protected LibSequenceCheckManager createCheckManager()
     protected LibSequenceIncludeManager createIncludeManager()
+    protected LibSequenceSyntaxManager createSyntaxManager()
     protected LibSequenceActionManager createActionManager()
     protected LibSequenceConfigManager createConfigManager()
     protected LibSequenceChainManager createChainManager()
