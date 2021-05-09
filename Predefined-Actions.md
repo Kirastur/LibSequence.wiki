@@ -53,7 +53,7 @@ Sends a info-message to the server-console (like _plugin.getLogger().info_)
 
 The text given as **message** is sent to the server-console. On most servers you cannot use text-colors here. 
 
-The **level** is optional and defines if the text should be sent as "INFO" or "WARN". If obmitted, "INFO" is used.
+The **level** is optional and defines if the text should be sent as "INFO" or "WARN". If obmitted, "info" is used.
 
 ## none
 Simply do nothing. This action can be used to comment out a specific step (e.g. for testing), because for this action the syntax check is disabled.
