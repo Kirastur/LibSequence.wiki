@@ -1,7 +1,7 @@
 # Overview
 Custom Actions are the mostly used way to extend the functionallity of LibSequence. 
 
-Each step in a sequence is associated with an action. On the other way, if an action is executed it has exact one seuqence-step where he can collect the attribues from.
+Each step in a sequence is associated with an action. On the other way, if an action is executed it has exact one sequence-step where he can collect the attribues from.
 
 # Creating you own action
 You have to write an object which implements _LibSequenceAction_. Then you must implement the following functions:
