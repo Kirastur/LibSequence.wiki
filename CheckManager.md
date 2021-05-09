@@ -4,7 +4,9 @@ The CheckManager handles the different check-rules you can use e.g. in the "chec
 # Using checks in custom actions
 If you want to develope a custom action which uses checks, you can simply ask the _runningSequence_ to do it for you. This object handles all check-rules at once, so you do not need to care about which individual check-rules are defined in the current step. 
 
-    public LibSequenceCheckResult performChecks(LibSequenceConfigStep configStep)
+    public boolean performChecks(LibSequenceConfigStep configStep) throws LibSequenceCheckException
+
+A return of TRUE means the check was successfull, a FALSE means a check fail. An exception is thrown if something unexpected happens during the check,
 
 The default "check"-action performs its test in exact this way.
 
@@ -14,8 +16,7 @@ Don't forget to answer "hasCheck()" with TRUE in your action-object, so the Synt
 With the SequencerAPI you can register additional check-rules which can be used e.g. in the "check"-action.
 
 ### registerCheck
-    public LibSequenceCheckResult registerCheck(String checkName, LibSequenceCheck check)
-       throws LibSequenceCheckException
+    public void registerCheck(String checkName, LibSequenceCheck check) throws LibSequenceCheckException
 Registers a new check.
 
 Evety checkName must start with "check_". If this is not fulfilled, an Exception is thrown during registration.
