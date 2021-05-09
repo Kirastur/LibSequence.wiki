@@ -33,6 +33,7 @@ The "check" action is also is very usefull in conjunction with PlaceholderAPI "M
 
 You can use "-" as operator to invert a rule. Every check-rule can be applied ony once. Please see [[Checks]] for more information about the possible check-rules and their options.
 
+If the checks throw an Exception, the complete sequence is stopped. This is security by design to avoid a sequence running any lateron privileged action without a propper access-check before.
 
 ## command
 Executes a given minecraft command.
