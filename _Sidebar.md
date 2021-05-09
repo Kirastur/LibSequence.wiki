@@ -11,6 +11,7 @@
 > * [[Includes]]
 > * [[Conditions]]
 > * [[Chains]]
+> * [[Syntax Validator]]
 * [[ControlAPI]]
 * [[SequencerAPI]]
 > * [[Callback]]
