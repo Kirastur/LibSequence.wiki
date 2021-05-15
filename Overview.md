@@ -40,11 +40,8 @@ An **Action** can be:
 * A Mincecraft command
 * A custom action provied by 3rd party plugins using the LibSequence API
 
-
-
-
 ## How to use
-There are tree ways you can use the LibSequence:
+There are three ways you can use the LibSequence:
 
 ### 1. Use minecraft commands with local sequences
 You define your sequence in the LibSequence config.yml.
