@@ -35,7 +35,7 @@ Each **Step** contains:
 * Optional data needed by the action
 * An optional wait before jumpover to the next step
 
-An **Action** can be
+An **Action** can be:
 * A predefined action delivered together with LibSequence
 * A Mincecraft command
 * A custom action provied by 3rd party plugins using the LibSequence API
