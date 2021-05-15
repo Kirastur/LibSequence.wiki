@@ -32,7 +32,7 @@ If the _condition_ returns true, the initiator ist added to the list. The initia
 
 You can just say "yes" here, or you can write a more sophisticated _condition_ including placeholders. Please see [[Conditions]] for more information.
 
-The inverse operator "!" only inverts the condition, not the player-list.
+The inverse operator "!" only inverts the condition, not the player-list. If the initiator is not set in the runOptions, nothing is added.
 
 ## include_condition
     include_condition: <Condition>
