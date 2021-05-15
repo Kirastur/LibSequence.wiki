@@ -9,6 +9,8 @@ LibSequence is designed to run a sequence of actions with predefined waits betwe
 * Custom checks to abort a sequence if a predefined condition is not fulfilled (e.g. the player is outside a WorldGuard region)
 * A lot of integration hooks, e.g. for custom actions, custom checks, custom chain resolver, custom player sets ...
 * Permission System and Security Token to control sequence execution
+* Integrated Directory to share sequences between plugins
+* Detailed documentations as Github Wiki
 
 ## Example
     demo:
