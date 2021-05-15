@@ -23,7 +23,7 @@ Check if the given CommandSender (player) has the permission to execute the give
 
 ### execute
     public String execute(String sequenceName, CommandSender initiator)
-Execute the sequence with the given name. You can run a sequence more than once at the same time. The CommandSender can be a Player, the Console or simply NULL. The return value is "OK" if the sequence has started successfully or contains the error text, ready for printout. The permissions are not checked here, so you should call _hasPermission_ before.
+Execute the sequence with the given name. You can run a sequence more than once at the same time. The CommandSender can be a Player, the Console or simply NULL. The return value is "OK" if the sequence has started successfully, otherwise it contains the error text, ready for printout. The permissions are not checked here, so you should call _hasPermission_ before.
 
 All errors are returned as string, so we don't expect a java exception here. If you want to use Placeholders, you should use DirectoryAPI or SequencerAPI instead.
 
@@ -33,10 +33,10 @@ Cancel all running sequences with the given name. If more than one instance is r
 
 ### getRunningSequenceNames
     public List<String> getRunningSequenceNames()
-Get a list of all running sequences which are cancelable. If more than one sequence with the same name is running, the sequence is returned only once.
+Get a list of all running sequences which are cancelable. If more than one sequence with the same name is running, the sequence name is returned only once.
 
 ### reload
     public void reload()
 Force the Public Directory to reload all sequences which are reloadble. This normally contains the sequences defined in the LibSequence's config.yml. Currently running sequences are not affeced, they are still continuing using the old definitions. The new definitions are only used in subsequent starts.
 
-The return value is "OK" if the reload performed successfully for all sections,  or contains the error text, ready for printout.
+The return value is "OK" if the reload performed successfully for all sections, otherwiese it contains the error text, ready for printout.
