@@ -3,8 +3,8 @@ The ControlAPI is a simple way to execute the sequences defined in the LibSequen
 # Getting the ControlAPI object
 Before you can use the ControlAPI, you must fetch the ControlAPI-Object first.
 
-    LibSequenceAPI lsAPI=LibSequenceProvider.getAPI();
-    LibSequenceController ControlAPI=lsAPI.getController();
+    LibSequenceAPI lsAPI = LibSequenceProvider.getAPI();
+    LibSequenceController controlAPI = lsAPI.getController();
 
 # Using the ControlAPI
 
@@ -45,7 +45,7 @@ The return value is "OK" if the reload performed successfully for all sections, 
 To o start the demo-sequence, just call:
 
     LibSequenceAPI lsAPI = LibSequenceProvider.getAPI();
-    LibSequenceController ControlAPI = lsAPI.getController();
+    LibSequenceController controlAPI = lsAPI.getController();
     String resultString =  controllAPI.execute("demo", null);
     plugin.getLogger().info(resultString);
 
