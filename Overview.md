@@ -44,24 +44,22 @@ An **Action** can be:
 
 
 ## How to use
-There are four ways you can use the LibSequence:
+There are tree ways you can use the LibSequence:
 
 ### 1. Use minecraft commands with local sequences
 You define your sequence in the LibSequence config.yml.
 The config file can contains more then one sequence, each sequence is identified by its unique name.
 You can use the _command_ „/libsequence“ to start a sequence. The command can be executed by a player, a command block or from console. You can control which player is allowed to execute which sequences by using the normal minecraft permission system.
 
-### 2. Use API with local sequences
-You define your sequence in the LibSequence config.yml.
-Then you use the LibSequence _ControlAPI_ to start a sequence. The ControlAPI is a simple high-level interface to start and stop predefined sequences.
+### 2. Use API to integrate LibSequence in your own plugin
+Depending on the level of integration, we provide 3 different APIs:
 
-### 3. Use API with the shared sequencer
-You upload your own sequences into the scheduler using the _SequencerAPI_. These sequences can be read from your own *.yml files delivered with your plugin, or you build the sequence on-the-fly inside you plugin using java _map_ objects.
-Then you can use the SequencerAPI to start your sequences or handover a security token to other plugins so they can start your sequences.
-This is the most common way the LibSequence is designed to use for.
+* ControllerAPI: Simple High-Level API to startd existing sequences with small effort
+* DirectoryAPI: Register your own sequences in the Directory and execute sequences from the Directory
+* SequencerAPI: Take full advantage of the all featues LibSequence presents using this Medium-Level API
 
-### 4.  Use private sequencers (no API needed)
-You can build you own Java objects which inherits the LibSequence objects to extend the LibSequence functionallity. You use the methods defined in the objects to load and execute sequences.
+### 3.  Use private sequencers (no API needed)
+You can build you own Java objects on top of the LibSequence objects to extend the LibSequence functionallity. You use the methods defined in the objects to load and execute sequences.
 
 ## Extending functionality
 Furthermore there are many places in the LibSequence where you can hook in and register your own handlers to extend different part of the LibSequence.
