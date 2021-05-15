@@ -9,7 +9,9 @@ The action which is taken when a step is reached is called **action**.
 
 Some actions use customizable filter, called **rules**, e.g. _check_ or _include_.
 
-A **condition** is a way to cast a string to a boolean to detect if a calculated value should be handled as a positive result.
+A **condition** is a way to cast a string into a boolean to detect if a calculated value should be handled as a positive result.
+
+Sequences can be published in a **Directory** so other plugins can use them.
 
 # Example
     sequences:
