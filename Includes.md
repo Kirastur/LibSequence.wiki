@@ -41,7 +41,7 @@ This include is designed for use with a dynamic condition, e.g. a condition cont
 
 Please see [[Conditions]] for more information.
 
-The inverse operator "!" acts on every single player while checking if he mets the condition.
+The inverse operator "!" acts on every single player while checking if he meets the condition.
 
 
 ## include_list
