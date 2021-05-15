@@ -50,7 +50,7 @@ Include all players from the given list. The player-names must be separated by "
 
 ## include_all
     include_all: <Condition>
-if the Condition is true (e.g. "set to "yes"), all players are added. This is usefull, if you want to substract specific players using the "-" operator.
+if the Condition is true (e.g. set to "yes"), all players are added. This is usefull, if you want to substract specific players using the "-" operator.
 
 
 # Operators
