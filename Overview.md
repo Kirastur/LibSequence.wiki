@@ -53,7 +53,7 @@ Depending on the level of integration, we provide 3 different APIs:
 
 * **ControllerAPI**: Simple High-Level API to startd existing sequences with small effort
 * **DirectoryAPI**: Register your own sequences in the Directory and execute sequences from the Directory
-* **SequencerAPI**: Take full advantage of the all featues LibSequence presents using this Medium-Level API
+* **SequencerAPI**: Take full advantage of all the featues LibSequence presents using this Medium-Level API
 
 ### 3.  Use private sequencers (no API needed)
 You can build you own Java objects on top of the LibSequence objects to extend the LibSequence functionallity. You use the methods defined in the objects to load and execute sequences.
