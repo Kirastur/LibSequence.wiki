@@ -52,8 +52,13 @@ When you start a new sequence, you receive a _LibSequenceRunningSequence_-Object
     public Set<LibSequenceRunningSequence> findRunningSequences(String sequenceName)
 The owner can define if other plugins can cancel a sequence after the sequence was started (Remember: If the sequence was started by you, you have the LibSequenceRunningSequence-object, so you can alway cancel this sequence). But if you want to cancel sequences started by other plugins, you first must find this object. With findRunningSequences you get a set of LibSequenceRunningSequence objects with all sequences which are currently running and where the owner has allowed others to cancel them.
 
+### cancel
+    public int cancel(String sequenceName) throws LibSequenceDirectoryException
+Cancel all currently running sequences with the given name. The return walue is the number of sequences that are canceled by this acion (and zero if no sequence with this name is running).
 
-public int cancel(String sequenceName) throws LibSequenceDirectoryException {
+An exception is thrown if the given name is unknown or the owner has forbidden the cancellation.
+
+# Publishing my own sequences in the directory
 
 
 
