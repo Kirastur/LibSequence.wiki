@@ -14,5 +14,28 @@ With this flag you give the directory the right to force a reload of your sequen
 
 If this Flag set is set to false, a directory reload-call has no impact on the sequences in your callback-section.
 
+### IncludeAll
+If you publish your sequences to the directory, you can definie if you want to publish all of the sequences in your callback-section, or if your want to register only selected sequences indiviudually.
 
+If this Flag is set to true, during registration and on every reload, a _syncAllMySequences_ is automatically called, so all sequences appearing new in the section are added to the directroy and gone sections are removed.
 
+**Hint**: You must have a valid section before you can register your callback. Sine section creation can fail (e.g. because of a syntax error on one of the sequences), you should call `preregisterSection` first.
+
+# Accessing the directroyOptions-object
+    public boolean canCancel()
+Query the current State of the CanCancel-Flag.
+
+    public void setCanCancel(boolean canCancel)
+Set the new state for the CanCancel-Flag.
+
+    public boolean canReload()
+Query the current State of the CanReload-Flag.
+
+    public void setCanReload(boolean canReload)
+Set the new state for the CanReload-Flag.
+
+    public boolean isIncludeAll()
+Query the current State of the IncludeAll-Flag.
+
+    public void setIncludeAll(boolean includeAll)
+Set the new state for the CanReload-Flag.
