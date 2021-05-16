@@ -1,6 +1,20 @@
-Directories are a simple way to share sequences between plugins. One plugin can publish its sequences in a directroy and share the directory, and another application an select a sequence from the directroy and start it.
+Directories are a simple way to share sequences between plugins. One plugin can publish its sequences in a directroy and share this directory. Another application can select a sequence from the directroy and start it.
 
-There can exists more than one Directroy on the Minecraft server, but one directory has a prominent position: the **Public Directory**. The Public Directory can accessed by the DirectoryAPI from any other plugin, so sequences published in the Public Directory can be used from all plugings. The other directories are private, which means it's the job of the sharing application do define a way how other plugins get their own directory.
+There can exists more than one Directroy on the Minecraft server, but one directory has a prominent position: the **Public Directory**. The Public Directory can accessed by the DirectoryAPI from any other plugin, so sequences published in the Public Directory can be used from all plugings. The other directories are private, which means it's the job of the sharing application to define a way how other plugins get their own directory.
+
+# Prerequisits
+
+Befor you can use the DirectoryAPI, you must create a [[Callback]] object. This object identifies youself resp. your plugin, so the LibSequence knows where it should send error messages to. In most circumstances you can use our generic callback object:
+
+    LibSequenceCallback callback = new LibSequenceCallbackGeneric(plugin);
+
+If you want to start a sequence, you need a [[RunOptions]] object. This object contains additional start-parameters e.g. the initiator. For example if the sequence start is triggered by a _PlayerInteractEvent_, you can create the runOption object as follows:
+
+    LibSequenceRunOptions runOptions = new LibSequenceRunOptions();
+    runOptions.setInitiator = playerInteractEvent.getPlayer();
+
+The runOptions is fully optional, so you can safely use _null_ on any LibSequence funtions requesting this object.
+
 
 # Getting the DirectoryAPI object
 Before you can use the DirectoryAPI, you must fetch the DirectoryAPI-Object first.
@@ -40,7 +54,7 @@ This starts a sequence listed in the directory. You must provide YOUR [[callback
 
 The result is a handle to the running sequence instance. If the sequence is not found or can not start, an exception is thrown.
 
-# Running Sequences
+# Manage running sequences
 After you have started a sequence, you certainly want to manage the sequences currently running on the system.
 
 ### _LibSequenceRunningSequence_.cancel
@@ -50,15 +64,26 @@ When you start a new sequence, you receive a _LibSequenceRunningSequence_-Object
 
 ### findRunningSequences
     public Set<LibSequenceRunningSequence> findRunningSequences(String sequenceName)
-The owner can define if other plugins can cancel a sequence after the sequence was started (Remember: If the sequence was started by you, you have the LibSequenceRunningSequence-object, so you can alway cancel this sequence). But if you want to cancel sequences started by other plugins, you first must find this object. With findRunningSequences you get a set of LibSequenceRunningSequence objects with all sequences which are currently running and where the owner has allowed others to cancel them.
+The owner can define if other plugins can cancel a sequence after the sequence was started (Remember: If the sequence was started by you, you have the LibSequenceRunningSequence-object, so you can alway cancel this sequence). But if you want to cancel sequences started by other plugins, you first must find this object. With findRunningSequences you get a set of LibSequenceRunningSequence objects with all the sequences which are currently running and where the owner has allowed others to cancel them.
 
 ### cancel
     public int cancel(String sequenceName) throws LibSequenceDirectoryException
-Cancel all currently running sequences with the given name. The return walue is the number of sequences that are canceled by this acion (and zero if no sequence with this name is running).
+Cancel all currently running sequences with the given name. The return value is the number of sequences that are canceled by this acion (and zero if no sequence with this name is running).
 
 An exception is thrown if the given name is unknown or the owner has forbidden the cancellation.
 
 # Publishing my own sequences in the directory
+Before you can publish your own sequences, you need to register yorself as a sequence provider. You identifiy yourself by your callback-object
+
+### registerProvider
+    public void registerProvider(LibSequenceCallback callback, LibSequenceDirectoryOptions directoryOptions) throws LibSequenceDirectoryException
+
+
+public void unregisterProvider(LibSequenceCallback callback)
+public boolean hasDirectoryProvider(LibSequenceCallback callback)
+
+
+
 
 
 
