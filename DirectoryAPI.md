@@ -2,7 +2,7 @@ Directories are a simple way to share sequences between plugins. One plugin can 
 
 There can exists more than one Directroy on the Minecraft server, but one directory has a prominent position: the **Public Directory**. The Public Directory can accessed by the DirectoryAPI from any other plugin, so sequences published in the Public Directory can be used from all plugings. The other directories are private, which means it's the job of the sharing application do define a way how other plugins get their own directory.
 
-# Getting the ControlAPI object
+# Getting the DirectoryAPI object
 Before you can use the ControlAPI, you must fetch the ControlAPI-Object first.
 
     LibSequenceAPI lsAPI = LibSequenceProvider.getAPI();
