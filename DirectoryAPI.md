@@ -4,9 +4,14 @@ There can exists more than one Directroy on the Minecraft server, but one direct
 
 # Prerequisits
 
+### Callback
+
 Befor you can use the DirectoryAPI, you must create a [[Callback]] object. This object identifies youself resp. your plugin, so the LibSequence knows where it should send error messages to. In most circumstances you can use our generic callback object:
 
     LibSequenceCallback callback = new LibSequenceCallbackGeneric(plugin);
+
+
+### RunOptions
 
 If you want to start a sequence, you need a [[RunOptions]] object. This object contains additional start-parameters e.g. the initiator. For example if the sequence start is triggered by a _PlayerInteractEvent_, you can create the runOption object as follows:
 
@@ -14,6 +19,14 @@ If you want to start a sequence, you need a [[RunOptions]] object. This object c
     runOptions.setInitiator = playerInteractEvent.getPlayer();
 
 The runOptions is fully optional, so you can safely use _null_ on any LibSequence funtions requesting this object.
+
+
+### DirectoryOptions
+If you want to publish your own sequences in the directroy, you need a directoryOption Objects which defines what permissions are delegated to the directory:
+
+* **setCanCancel(boolean canCancel)**: Allow other plugins to cancel sequences you provide
+* **setCanReload(boolean canReload)**: Allow other plugins to trigger a reload your sequences (e.g. from config.file)
+* **setIncludeAll(boolean includeAll)**: All sequences in the callback section are automatically published, so there is no need for individual registering
 
 
 # Getting the DirectoryAPI object
@@ -73,10 +86,15 @@ Cancel all currently running sequences with the given name. The return value is 
 An exception is thrown if the given name is unknown or the owner has forbidden the cancellation.
 
 # Publishing my own sequences in the directory
-Before you can publish your own sequences, you need to register yorself as a sequence provider. You identifiy yourself by your callback-object
+Before you can publish your own sequences, you need to register yorself as a sequence provider. You identifiy yourself by your callback-object:
 
 ### registerProvider
-    public void registerProvider(LibSequenceCallback callback, LibSequenceDirectoryOptions directoryOptions) throws LibSequenceDirectoryException
+    public void registerProvider(
+                      LibSequenceCallback callback,
+                      LibSequenceDirectoryOptions directoryOptions)
+                   throws LibSequenceDirectoryException
+
+With the directroy op
 
 
 public void unregisterProvider(LibSequenceCallback callback)
