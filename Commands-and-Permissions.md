@@ -1,37 +1,39 @@
 # Commands
-All commands can be executed by using the „/libsequence“ command.
+All commands can be executed by using the `/sequence` commands, which is an alias for `/libsequence`.
 
-### /libsequence start _SequenceName_
+### /sequence start _SequenceName_
 Starts the Sequence with the given name. The sequence must be defined in the LibSequence's config.yml.
 
-### /libsequence stop _SequenceName_
+### /sequence stop _SequenceName_
 Stops all sequences with the given name which are currently running. Does only work for sequences defined in the LibSequence's config.yml.
 
-### /libsequence list
+### /sequence list
 List all sequences defined in the LibSequence's config.yml.
 Only sequences the caller has execute-permission for are listed.
 
-### /libsequence info
+### /sequence info
 List all curently runnung sequences. Only sequences defined in in the LibSequence's config.yml are print out.
 
-### /libsequence reload
+### /sequence reload
 Reload all sequences from the LibSequence's config.yml. 
 Does not affeced sequences loaded by the SequencerAPI. 
+
+
 
 # Permissions
 There are two types of permission: Command-based and sequence-based.
 
 Command-based permissions are needed to execute a specific command. Per default only OP is allowed to execute /libsequence commands
 
-`libsequence.command.start`: Can execute /libsequence start <SequenceName>
+`libsequence.command.start`: Can execute /sequence start <SequenceName>
 
-`libsequence.command.cancel`: Can execute /libsequence cancel <SequenceName>
+`libsequence.command.cancel`: Can execute /sequence cancel <SequenceName>
 
-`libsequence.command.list`: Can execute /libsequence list
+`libsequence.command.list`: Can execute /sequence list
 
-`libsequence.command.info`: Can execute /libsequence info
+`libsequence.command.info`: Can execute /sequence info
 
-`libsequence.command.reload`: Can execute /libsequence reload
+`libsequence.command.reload`: Can execute /sequence reload
 
 `libsequence.command.*`: Can execute all commands
 
@@ -40,4 +42,4 @@ To have access to a specific sequence (e.g. start or cancel a sequence) the paly
 Or you can use `libsequence.sequence.*` to grant the player access to all sequences.
 
 
-The permission system does only check if the start or cancel is called by the /libsequence command. Is does not care if the sequence is started or cancelled by the ControlAPI.
+The permission system does only check if the start or cancel is called by the `/sequence` command. Is does not care if the sequence is started or cancelled by any of the APIs.
