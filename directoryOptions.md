@@ -39,3 +39,29 @@ Query the current State of the IncludeAll-Flag.
 
     public void setIncludeAll(boolean includeAll)
 Set the new state for the CanReload-Flag.
+
+# Example
+If you want all of your sequences are getting published in the Public Directory, you can use the following code:
+
+    LibSequenceAPI lsAPI = LibSequenceProvider.getAPI();
+    LibSequenceDirectory DirectoryAPI = lsAPI.getDirectory();
+
+    LibSequenceCallbackGeneric callback = new LibSequenceCallbackGeneric(plugin);
+
+    LibSequenceDirectoryOptions directoryOptions = new LibSequenceDirectoryOptions();
+    directoryOptions.setCanCancel(true);
+    directoryOptions.setCanReload(true);
+    directoryOptions.setIncludeAll(true);
+    
+    try {
+        directory.registerProvider(callback, directoryOptions);
+        directory.reload();
+    } catch (LibSequenceException e) {
+        plugin.getLogger().warning(e.getMessageCascade());
+    }
+
+This example presupposes that you have defined your sequendes in your plugin's config.yml in a section called "sequences". For a first step you can just copy this section including the demo-sequence from LibSequence's config.yml, and rename the sequences there.
+
+Please remember: Sequences are accessed by name, so ony one sequence with a given name can exists.
+
+To specify other locations, you must modify the [[Callback]].
