@@ -54,4 +54,5 @@ You can dispose a sequencer only if the following conditions are fullfilled:
 
 * The OPTION_ENABLE_CHAIN_EVENTS was disabled during creation
 * All sections are unregistered
+* No directory is refering to this sequencer
 
