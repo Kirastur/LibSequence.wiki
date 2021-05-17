@@ -1,24 +1,27 @@
-All config is done by the config.yml. 
-The plugin does not write data to the config.yml itself, so any changes must be made offline. They take effect only after a restart of the minecraft server.
-Only parameters defined in the „sequences“ section can be reloaded during runtime using the „/libsequence reload“ command.
+All config is done in the **config.yml**. The plugin does not write data to the config.yml itself, so any changes must be made offline. They take effect only after a restart of the minecraft server.
+Only parameters defined in the „sequences“ section can be reloaded during runtime using the `/sequence reload` command.
 
 
 # startup
 
 ### enableCommands: true
-Enables the /libsequence command.
-If the command is disabled, sequences can only be started by the API.
+Enables the `/sequence` command.
+If the option is disabled, sequences can only be started by the API.
 
 ### enableControlAPI: true
 Enables the ControlAPI.
-The ControlAPI is only needed to start local sequences defined in the LibSequence's config.yml.
+The ControlAPI is a simple lightweight method start sequences from the Public Directory.
 Sequences loaded in the Shared Sequencer are managed by the SequencerAPI, not by the ControlAPI.
+
+### enableDirectoryAPI: true
+Enables the DirectoryAPI.
+The DirectoryAPI enables plugins to publish their own sequences in the Public Directory and allow other plugins to execute them.
 
 ### enableSequencerAPI: true
 Enables the SequencerAPI.
 The Sequencer API ist used if you are a plugin developer and are using LibSequence to run your own sequences. You don't need the SequencerAPI if you are instanciating the LibSequencer objects on your own (so called „private sequencers“).
 
-The complete LibSequencer Framework is not startet up if all three options here are disabled. In this case, you can use only private sequencers.
+The complete LibSequencer Framework is not startet up if all four options here are disabled. In this case, you can use only private sequencers.
 
 # Orchestrator
 ### enableCommandAction: true
@@ -31,11 +34,17 @@ Enables the event listener to resove chained interactions.
 ### enableDebugOutput: true
 The LibSequence Sequencer does not have any debug output. All Messages are sent to the callback-interface.
 
-The Controller receives this messages through the _callbackGeneric_, so he has to deal with it.
+The Controller receives this messages through the _callbackExtended_, so he has to deal with it.
 
 If enabled, these messages are printout to the server console. If disabled, these messages are thrown away.
 
-This has only effect on commands and ControllerAPI, not on SequencerAPI.
+This has only effect on commands and ControlAPI.
+
+### publishLocalSequences: true
+If enabled, all sequences defined in the "sequences" section below are automatically published in the Public Directory, so they can be execued by the ControlAPI and the commands.
+
+If disabled, the sequences are still loaded, but not published, so they can only be executed using the SequencerAPI.
+
 
 # sequences
 Here you can define your sequences. You can delete the out-of-the-box „demo“ sequence.
