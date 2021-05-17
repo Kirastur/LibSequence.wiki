@@ -4,7 +4,7 @@ This chapter describes the procedures insde the SequencerAPI witch are communica
 
 ### executeForeignSequence
     public LibSequenceRunningSequence executeForeignSequence(
-                                              LibSequenceCallback callback,
+                                              LibSequenceCallback runnerCallback,
                                               String securityToken,
                                               LibSequenceRunOptions runOptions
                                         ) throws LibSequenceRunException 
@@ -14,7 +14,7 @@ An exception is thrown if the security token does not match to any sequence or t
 
 ### executeOwnSequence
     public LibSequenceRunningSequence executeOwnSequence(
-                                              LibSequenceCallback callback,
+                                              LibSequenceCallback ownerCallback,
                                               String sequenceName,
                                               LibSequenceRunOptions runOptions
                                         ) throws LibSequenceRunException 
@@ -30,12 +30,16 @@ Cancel the given sequence.
 An exception is thrown if the sequence is not running, e.g. if it is already finished. if you want an exceptionless way to cancel the sequence, just call _LibSequenceRunningSequence_.cancel()
 
 ### cancelSequenceByName
-    public int cancelSequenceByName(LibSequenceCallback callback, String sequenceName)
+    public int cancelSequenceByName(LibSequenceCallback runnerCallback, String sequenceName)
 Cancel all sequences with a given name. For authorization you must provide your callback-object. The return value is the number of sequences cancelled.
 
 ### findRunningSequences
-    public Set<LibSequenceRunningSequence> findRunningSequences(LibSequenceCallback callback)
-List all currently running instances of sequences contained in the given section.
+    public Set<LibSequenceRunningSequence> findRunningSequences(LibSequenceCallback runnerCallback)
+List all currently running sequences which where started by the given callback, regardles of the sequence-owner.
+
+### sneakRunningSequencesOwnedByMe
+    public Set<LibSequenceRunningSequence> sneakRunningSequencesOwnedByMe(LibSequenceCallback ownerCallback)
+List all currently running sequnces which are owned by you, regardless who has stared them.
 
 # Exception
 A _LibSequenceRunException_ contails the following information:
