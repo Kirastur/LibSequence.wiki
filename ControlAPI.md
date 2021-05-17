@@ -42,7 +42,7 @@ Force the Public Directory to reload all sequences which are reloadble. This nor
 The return value is "OK" if the reload performed successfully for all sections, otherwiese it contains the error text, ready for printout.
 
 # Example
-To o start the demo-sequence, just call:
+To start the demo-sequence, just call:
 
     LibSequenceAPI lsAPI = LibSequenceProvider.getAPI();
     LibSequenceController controlAPI = lsAPI.getController();
