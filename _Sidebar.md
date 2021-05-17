@@ -13,6 +13,7 @@
 > * [[Chains]]
 > * [[Syntax Validator]]
 * [[ControlAPI]]
+* [[DirectoryAPI]]
 * [[SequencerAPI]]
 > * [[Callback]]
 > * [[ConfigManager]]
