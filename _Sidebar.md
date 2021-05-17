@@ -30,6 +30,7 @@
 * [[Error Handling]]
 * [[Advanced Topics]]
 > * [[Custom Actions]]
+> * [[directoryOptions]]
 > * [[Private Sequencers]]
 > * [[Naming Rules]]
 * [[Java Example]]
