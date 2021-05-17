@@ -10,8 +10,8 @@ If this function is called again with the same callback, it simply reloads the s
 
 An exception is thrown if the new sequence definitions could not be loaded, e.g. if they contain a syntax error.
 
-### removeSection
-    public void removeSection(LibSequenceCallback callback) throws LibSequenceConfigException
+### unregisterSection
+    public void unregisterSection(LibSequenceCallback callback) throws LibSequenceConfigException
 This removes the section from ConfigManager. All sequences of this sections become invalid. This is only used if your 3rd-party-plugin wants to perform a manual cleanup.
 
 An exception is thrown if the section could not be removed, e.g. if it does not exists.
@@ -35,6 +35,10 @@ Checks if the section contains a sequence with the given name. Please remember: 
 Returns a list of all valid sequences contained in the section.
 
 An exception is thrown if you not have successfully loaded the sequences before.
+
+### preregisterSection
+    public void preregisterSection(LibSequenceCallback callback)
+This creates a dummy section without any sequences. If a section does already exists for this callback, nothing is changed. This function is needed in some circumstances if you wan to publish your sequences in a directory.
 
 # Exception
 A _LibSequenceConfigException_ contails the following information:
