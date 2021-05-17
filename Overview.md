@@ -46,7 +46,7 @@ There are three ways you can use the LibSequence:
 ### 1. Use minecraft commands with local sequences
 You define your sequence in the LibSequence config.yml.
 The config file can contains more then one sequence, each sequence is identified by its unique name.
-You can use the _command_ „/libsequence“ to start a sequence. The command can be executed by a player, a command block or from console. You can control which player is allowed to execute which sequences by using the normal minecraft permission system.
+You can use the _command_ `/sequence` to start a sequence. The command can be executed by a player, a command block or from console. You can control which player is allowed to execute which sequences by using the normal minecraft permission system.
 
 ### 2. Use API to integrate LibSequence in your own plugin
 Depending on the level of integration, we provide 3 different APIs:
@@ -77,5 +77,5 @@ You can implement you own method to resolve placeholders, e.g. for calculating s
 If you have a specific need to detect the real initiator (player) of an interaction, you can add your own chain resolver, e.g. if you have a complicated redstone logic.
 
 ## Your first step
-Together with the plugin default config you receive an example sequence called "demo". Simple run "/libsequence start demo" from the console. If this command should be executed by a player, you must give him the permissions "libsequence.command.start" and "libsequence.sequence.demo" first.
+Together with the plugin default config you receive an example sequence called "demo". Simple run `/sequence start demo` from the console. If this command should be executed by a player, you must give him the permissions "libsequence.command.start" and "libsequence.sequence.demo" first.
 
