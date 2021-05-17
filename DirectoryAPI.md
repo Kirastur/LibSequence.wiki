@@ -137,8 +137,23 @@ Loads or Reloads the section from all callbacks (providers) where the [[director
 
 An exception is thrown if any of the section-reloads detect a failure (e.g. a syntax error in sequence definition).
 
+# Example
+If you want to start the demo sequence using the DirectoryAPI, you can use the following code:
 
+    LibSequenceAPI lsAPI = LibSequenceProvider.getAPI();
+    LibSequenceDirectory DirectoryAPI = lsAPI.getDirectory();
+    
+    LibSequenceCallbackGeneric callback = new LibSequenceCallbackGeneric(plugin);
 
+    LibSequenceRunOptions runOptions = new LibSequenceRunOptions();
+    runOptions.setInitiator(commandSender);
+    
+    try {
+        execute("demo", runOptions, callback);
+    } catch (LibSequenceException e) {
+        plugin.getLogger().warning(e.getMessageCascade());
+    }
 
+The _plugin_ is a minecraft Plugin-object. The [[runOptions]] is optional, also the _commandSender_, which  e.g. can be retrieved from a minecraft command _onExecure_ to an _onPlayerInteract_-Event.
 
-
+Another example showing how to publish your own events is included in the [[directoryOptions]] documentation.
