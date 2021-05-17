@@ -51,6 +51,13 @@ This is a notification message which is called every time a running sequence has
 
 _It is quaranteed that you receive either a Cancelled or Finished callback at the end of every sqeuence._
 
+# CallbackExtended
+The extended version of the callback interface is only needed if you want to implement a private Contoller (see [[ControlAPI]]). 
+
+### printException
+    public void printException(LibSequenceException e);
+Since it's a goal of the ControlAPI to be exception-free, all exceptions must be handled in the callback. So on every exception in your private controller this function is called. Normally you would print the cascaded error-message to the server console.
+
 # Generic implementation
 To help you with handling the callback, we have created a very generic implementation of the Callback interface. In most circumstances you can use it without any modifications. But you can inherited it and add your own business logic if you want.
 
