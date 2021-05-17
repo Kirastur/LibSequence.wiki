@@ -94,7 +94,7 @@ Before you can publish your own sequences, you need to register yorself as a seq
                       LibSequenceDirectoryOptions directoryOptions)
                    throws LibSequenceDirectoryException
 
-If the callback not already has a section, a dummy section is created (see [[ConfigManager]] for more details). The [directoryOptions]-object is described in a separate chapter.
+If the callback not already has a section, a dummy section is created (see [[ConfigManager]] for more details). The [[directoryOptions]]-object is described in a separate chapter.
 
 ### unregisterProvider
     public void unregisterProvider(LibSequenceCallback callback)
@@ -118,13 +118,27 @@ Remove the sequence with the given name from the directory. You can only remove 
 
 An exception is thrown if you try to remove a foreign sequence.
 
-
-
-
-
-
-
-
 ### isMySequence
-public final boolean isMySequence(String sequenceName, LibSequenceCallback callback) {
+    public final boolean isMySequence(String sequenceName, LibSequenceCallback callback)
+Check if the sequence with the given name belogs to the given callback.
+
+### syncAllMySequences
+    public int syncAllMySequences(LibSequenceCallback callback)
+        throws LibSequenceDirectoryException
+Instead of calling _addSequence_ for every sequence in your section, you can simply call this function. It removes all sequences from the directory which you do no longer have loaded in your section, and then adds all sequences from your section to the directory.
+
+### clearAllMySequences
+    public int clearAllMySequences(LibSequenceCallback callback)
+Removes all sequences from the directory which are previously registered using the given callback-object.
+
+# Reload
+    public void reload() throws LibSequenceDirectoryException
+Loads or Reloads the section from all callbacks (providers) where the [[directoryOptions]] allows a _reload_. Afterwards a _syncAllMySequences_ is called for all sections where the [[directoryOptions]] allows an _IncludeAll_.
+
+An exception is thrown if any of the section-reloads detect a failure (e.g. a syntax error in sequence definition).
+
+
+
+
+
 
