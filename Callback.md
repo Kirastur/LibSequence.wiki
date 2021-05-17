@@ -13,6 +13,10 @@ Normally, the load process is under complete control of the 3rd-party-plugin, bu
 
 The **actionValidator** is needed during this build process, so the procedure must simply store it and hand it over to the ConfigManager.
 
+### getOwnerName
+    public String getOwnerName()
+Normally this function should simply call `plugin.getName()` to get the name of the plugin. This is only needed for some error-messages.
+
 ### scheduleTask
     public BukkitTask scheduleTask (BukkitRunnable task, Integer wait)
 Normally this function should simply call `task.runTaskLater(plugin, wait)`. This is needed because the LibSecquence is not aware of the _Plugin_ object.
@@ -24,6 +28,10 @@ The LibSequence Plugin does not write itself any warnings or errors to console o
 ### onCheckFailed
     public void onCheckFailed(LibSequenceRunningSequence sequence, String checkName, String failMessage)
 Every time an action performs a "check" which fails, this function is called. In a production environment you can discard the info, but for testing it is sometimes helpful to know why a check has failed. 
+
+### onPlaceholderWarn
+    public void onPlaceholderWarn(LibSequenceRunningSequence sequence, String attributeName, String valueText)
+If the PlaceholderManager have the suspicion that not all placeholders are replaced (e.g. too many remaining "%"), it will call this funtion. In a production environment you can discard the info, but for testing it is sometimes helpful to know if a placeholder replacement may have failed.
 
 ### debugSequenceStarted
     public void debugSequenceStarted(LibSequenceRunningSequence sequence)
