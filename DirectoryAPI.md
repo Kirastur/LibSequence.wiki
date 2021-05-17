@@ -22,11 +22,11 @@ The runOptions is fully optional, so you can safely use _null_ on any LibSequenc
 
 
 ### DirectoryOptions
-If you want to publish your own sequences in the directroy, you need a directoryOption Objects which defines what permissions are delegated to the directory:
+If you want to publish your own sequences in the directroy, you need a [[directoryOptions]] Objects which defines what permissions are delegated to the directory:
 
-* **setCanCancel(boolean canCancel)**: Allow other plugins to cancel sequences you provide
-* **setCanReload(boolean canReload)**: Allow other plugins to trigger a reload your sequences (e.g. from config.file)
-* **setIncludeAll(boolean includeAll)**: All sequences in the callback section are automatically published, so there is no need for individual registering
+* **CanCancel**: Allow other plugins to cancel sequences you provide
+* **CanReload**: Allow other plugins to trigger a reload your sequences (e.g. from config.file)
+* **IncludeAll**: All sequences in the callback section are automatically published, so there is no need for individual registering
 
 
 # Getting the DirectoryAPI object
@@ -77,11 +77,11 @@ When you start a new sequence, you receive a _LibSequenceRunningSequence_-Object
 
 ### findRunningSequences
     public Set<LibSequenceRunningSequence> findRunningSequences(String sequenceName)
-The owner can define if other plugins can cancel a sequence after the sequence was started (Remember: If the sequence was started by yourself, you already have the LibSequenceRunningSequence-object, so you can alway cancel this sequence). But if you want to cancel sequences started by other plugins, you first must find this object. With findRunningSequences you get a set of LibSequenceRunningSequence objects with all the sequences which are currently running and where the owner has allowed others to cancel them.
+The owner can define if other plugins can cancel a sequence after the sequence was started (Remember: If the sequence was started by yourself, you already have the LibSequenceRunningSequence-object, so you can alway cancel this sequence). But if you want to cancel sequences started by other plugins, you must first find this object. With findRunningSequences you get a set of LibSequenceRunningSequence objects with all the sequences which are currently running and where the owner has allowed others to cancel them.
 
 ### cancel
     public int cancel(String sequenceName) throws LibSequenceDirectoryException
-Cancel all currently running sequences with the given name. The return value is the number of sequences that are canceled by this acion (and zero if no sequence with this name is running).
+Cancel all currently running sequences with the given name. The return value is the number of sequences that are cancelled by this action (and zero if no sequence with this name is running).
 
 An exception is thrown if the given name is unknown or the owner has forbidden the cancellation.
 
@@ -94,11 +94,31 @@ Before you can publish your own sequences, you need to register yorself as a seq
                       LibSequenceDirectoryOptions directoryOptions)
                    throws LibSequenceDirectoryException
 
-With the directroy op
+If the callback not already has a section, a dummy section is created (see [[ConfigManager]] for more details). The [directoryOptions]-object is described in a separate chapter.
+
+### unregisterProvider
+    public void unregisterProvider(LibSequenceCallback callback)
+Remove all published sequences from the directory and unregister the callback. This is needed if you safely want to dispose the callback.
+
+### hasDirectoryProvider
+    public boolean hasDirectoryProvider(LibSequenceCallback callback)
+Check if a callback is registered for publishing sequences.
+
+### addSequence
+    public void addSequence(String sequenceName, LibSequenceCallback callback)
+        throws LibSequenceDirectoryException
+Publish a sequence with the given name in the directory. 
+
+If the name does already exists, an exception is thrown. If the name exists, but the sequence behind is not valid, the name gets overwritten instead.
+
+### removeSequence
+    public void removeSequence(String sequenceName, LibSequenceCallback callback)
+        throws LibSequenceDirectoryException
+Remove the sequence with the given name from the directory. You can only remove your own sequences.
+
+An exception is thrown if you try to remove a foreign sequence.
 
 
-public void unregisterProvider(LibSequenceCallback callback)
-public boolean hasDirectoryProvider(LibSequenceCallback callback)
 
 
 
