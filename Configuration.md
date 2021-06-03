@@ -23,6 +23,9 @@ The Sequencer API ist used if you are a plugin developer and are using LibSequen
 
 The complete LibSequencer Framework is not startet up if all four options here are disabled. In this case, you can use only private sequencers.
 
+### maxCurrentSequences: 20
+Set the maximal number of currently running sequences. The optimal value depends on your server configuration.
+
 # Orchestrator
 ### enableCommandAction: true
 Using commands as part of a sequence is a security risk because they are executed in the console context. So we give you the option to disable them.
@@ -50,4 +53,4 @@ If disabled, the sequences are still loaded, but not published, so they can only
 Here you can define your sequences. You can delete the out-of-the-box „demo“ sequence.
 
 # messages
-If  you want to translate the player-messages to other languages, here you can adjust them. You can use a two-letter-code („de“) or a five-letter-code („de_de“) to identify the language. They are only used for the commands, not for the ControllerAPI or SequencerAPI.
+If  you want to translate the player-messages to other languages, here you can adjust them. You can use a two-letter-code („de“) or a five-letter-code („de_de“) to identify the language. They are only used for the commands, not for the ControllerAPI or SequencerAPI. To overwrite the hardcoded system language (e.g. for CONSOLE), use "default".
