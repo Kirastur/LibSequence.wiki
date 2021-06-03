@@ -94,7 +94,7 @@ If no localized attribute is found, the normal attribute is taken. If this does 
 Returns a list with all attribute keys contained in the step.
 
 # Accessing the running sequence
-The runningSequence object act as an interface between your action and the LibSequence backend. You can use the following functions to access spefiec services provided by LibSequence:
+The _runningSequence_ object acts as an interface between your action and the LibSequence backend. You can use the following functions to access spefiec services provided by LibSequence:
 
 ### getName
     public String getName()
@@ -113,8 +113,20 @@ Get the [[runOptions]] for the runnung sequence.
 Get the micecraft plugin for the running sequence. The plugin is taken from the [[Callback]]-object of the sequence-starter.
 
 ### resolvePlaceholder
-    public String resolvePlaceholder(String messageText) throws LibSequencePlaceholderException
-Use the [[PlaceholderManager]] to resolve [[Placeholders]].
+    public String resolvePlaceholder(String attributeName, String messageText) throws LibSequencePlaceholderException
+Use the [[PlaceholderManager]] to resolve [[Placeholders]]. The _attributeName_ is only used to printout a meanful warning if not all placeholders could resolved via _callback.onPlaceholderWarn_.
+
+### findValueLocalizedAndResolvePlaceholder
+    public String findValueLocalizedAndResolvePlaceholder (
+                            LibSequenceConfigStep configStep,
+                            String attributeName, 
+                            CommandSender target)
+                         throws LibSequencePlaceholderException {
+This Combo-Function perform three Step at once:
+
+* Get the locale if the target (CommandSender) is of Player. Target can be null to indicate that no localization should be used.
+* Get a localized or normal value from config (configStep.getValueLocalized or configStep.GetValue)
+* Resolve Placeholders for this value
 
 ### resolveCondition
     public boolean resolveCondition(String conditionText)
