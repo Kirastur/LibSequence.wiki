@@ -48,6 +48,10 @@ The inverse operator "!" acts on every single player while checking if he meets 
     include_list: <List of player-names>
 Include all players from the given list. The player-names must be separated by ", ". If the list is empty after placeholder-replacement, no player is added by this rule. The inverse operator "!" inverts the complete list (all online players not on the list are added).
 
+## include_world
+    include_world: <Worldname>
+Include all players in the given world, e.g. "world", "world_nether" or "world_the_end".
+
 ## include_all
     include_all: <Condition>
 if the Condition is true (e.g. set to "yes"), all players are added. This is usefull, if you want to substract specific players using the "-" operator.
