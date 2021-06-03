@@ -122,7 +122,7 @@ Use the [[PlaceholderManager]] to resolve [[Placeholders]]. The _attributeName_ 
                             String attributeName, 
                             CommandSender target)
                          throws LibSequencePlaceholderException {
-This Combo-Function perform three Step at once:
+This Combo-Function perform three Steps at once:
 
 * Get the locale if the target (CommandSender) is of Player. Target can be null to indicate that no localization should be used.
 * Get a localized or normal value from config (configStep.getValueLocalized or configStep.GetValue)
