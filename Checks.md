@@ -40,6 +40,10 @@ Tests if the sender is a server operator. This is tested on both: standard minec
     check_list: <List of player-names>
 Tests if the initiator is included in the given list of player-names. The player-names must be separated by ", ".
 
+## check_world
+    check_world: <Wordname>
+Tests if the initiator is currently staying in the given world, e.g. "world" or "world_nether" or "world_the_end".
+
 # Operators
 ## Inverse: "!"
 This operator inverts the content of the rule.
