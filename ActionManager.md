@@ -43,7 +43,7 @@ You should return here a list of required attributes. If one of these attributes
 
 ### getOptionalAttributes
     public Set<String> getOptionalAttributes()
-You should return here a list of optional attributes. If the Syntax Manager finds an attribute in the Sequence Step which is not requiered and and not optional (and not belongs to include or check), the SyntaxManager will handle this as a syntax error.
+You should return here a list of optional attributes. If the Syntax Manager finds an attribute in the Sequence Step which is not required and and not optional (and not belongs to include or check), the SyntaxManager will handle this as a syntax error.
 
 ### validateSyntax
     public void validateSyntax(LibSequenceConfigStep configStep) throws LibSequenceException
