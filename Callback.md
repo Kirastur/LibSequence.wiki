@@ -7,7 +7,7 @@ The Callback is designed as an abstract interface. You need to implement the fol
 ### createConfigSection
     public LibSequenceConfigSection createConfigSection (LibSequenceActionValidator actionValidator)
        throws LibSequenceConfigException
-The LibSequence calls this fuction every time the sequence definition must be read from source. This happens the first time direct afterwards a 3rd-party-plugin creates a new section or commands the LibSequence to reload the sequence definition.
+The LibSequence calls this function every time the sequence definition must be read from source. This happens the first time direct afterwards a 3rd-party-plugin creates a new section or commands the LibSequence to reload the sequence definition.
 
 Normally, the load process is under complete control of the 3rd-party-plugin, but we have implemented some helper function e.g. for reading the definitions from a *.yml file or from a nested Java Map object (see below).
 
