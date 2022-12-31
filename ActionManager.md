@@ -61,7 +61,7 @@ Normally, an action can be used by all sequences. But sometimes you need to rest
 ### execute
     public void execute(LibSequenceRunningSequence sequence, LibSequenceConfigStep configStep)
         throws LibSequenceException;
-This method is called when a sequence reaches a step where the action name matches the registred name for this action handler.
+This method is called when a sequence reaches a step where the action name matches the registered name for this action handler.
 Now the ActionManager expects that the action-object handles the action.
 
 You must throw an exception if there is any error during action execution. The sequence will report this via the callback-object, wait for the "wait-after-action" time and jumpover to the next step.
