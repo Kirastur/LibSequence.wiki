@@ -52,7 +52,7 @@ This is a notification message which is called every time a running sequence has
 _It is quaranteed that you receive either a Cancelled or Finished callback at the end of every sqeuence._
 
 # CallbackExtended
-The extended version of the callback interface is only needed if you want to implement a private Contoller (see [[ControlAPI]]). 
+The extended version of the callback interface is only needed if you want to implement a private Controller (see [[ControlAPI]]). 
 
 ### printException
     public void printException(LibSequenceException e);
