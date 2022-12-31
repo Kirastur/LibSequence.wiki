@@ -31,7 +31,7 @@ Every time an action performs a "check" which fails, this function is called. In
 
 ### onPlaceholderWarn
     public void onPlaceholderWarn(LibSequenceRunningSequence sequence, String attributeName, String valueText)
-If the PlaceholderManager have the suspicion that not all placeholders are replaced (e.g. too many remaining "%"), it will call this funtion. In a production environment you can discard the info, but for testing it is sometimes helpful to know if a placeholder replacement may have failed.
+If the PlaceholderManager have the suspicion that not all placeholders are replaced (e.g. too many remaining "%"), it will call this function. In a production environment you can discard the info, but for testing it is sometimes helpful to know if a placeholder replacement may have failed.
 
 ### debugSequenceStarted
     public void debugSequenceStarted(LibSequenceRunningSequence sequence)
