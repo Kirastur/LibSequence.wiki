@@ -35,7 +35,7 @@ Perfoms a check. The checkName is given because the object itself is not aware o
 
 If the check fails, the function shoud return a String describing the fail. If the check is OK, a NULL or an empty string must returned.
 
-The inverse operatror "!" is fully managed by the checkManager so your custom check-rule does not need to care about it.
+The inverse operator "!" is fully managed by the checkManager so your custom check-rule does not need to care about it.
 
 # Exception
 If something unexpected happens during a check, a **LibSequenceCheckException** is thrown. You can throw an exception in one of the following ways:
