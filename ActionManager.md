@@ -23,7 +23,7 @@ This procedure is called every time a sequence is cancelled, regardless if this 
     public void onFinish(LibSequenceRunningSequence sequence)
 This procedure is called every time a sequence is regular finished, regardless if this sequence contains a step with this action or not.    
 
-_It is guaranteed that you receive either a Cancelled or Finished callback at the end of every sqeuence._
+_It is guaranteed that you receive either an onCancelor onFinish callback at the end of every sequence._
 
 ### skipAttributeVerification
     public boolean skipAttributeVerification()
