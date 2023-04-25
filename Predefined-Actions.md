@@ -47,7 +47,7 @@ Normally the command is executed as server console. But you can select that the 
 Chained interactions (e.g. Player => Button => CommandBlock => Sequence) are resolved automatically to get the "real" initiator.
 
 ## info
-Sends a info-message to the server-console (like _plugin.getLogger().info_)
+Sends an info-message to the server-console (like _plugin.getLogger().info_)
 
     message: <Message-Text sent to console>
     level: info|warning
