@@ -36,7 +36,7 @@ Before you can use the DirectoryAPI, you must fetch the DirectoryAPI-Object firs
     LibSequenceDirectory DirectoryAPI = lsAPI.getDirectory();
 
 # Using the DirectoryAPI
-There are several functions to query the directroy and start sequences published in the directory:
+There are several functions to query the public directroy and start sequences published in the public directory:
 
 ### getAllSequenceNames
     public Set<String> getAllSequenceNames()
