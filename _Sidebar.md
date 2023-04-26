@@ -32,6 +32,7 @@
 * [[Advanced Topics]]
 > * [[Custom Actions]]
 > * [[directoryOptions]]
+> * [[Security]]
 > * [[Private Sequencers]]
 > * [[Naming Rules]]
 * [[Java Example]]
