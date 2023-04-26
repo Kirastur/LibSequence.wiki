@@ -37,7 +37,7 @@ Get a list of all running sequences which are cancelable. If more than one seque
 
 ### reload
     public void reload()
-Force the Public Directory to reload all sequences which are reloadble. This normally contains the sequences defined in the LibSequence's config.yml. Currently running sequences are not affeced, they are still continuing using the old definitions. The new definitions are only used in subsequent starts.
+Force the Public Directory to reload all sequences which are reloadable. This normally contains the sequences defined in the LibSequence's config.yml. Currently running sequences are not affeced, they are still continuing using the old definitions. The new definitions are only used in subsequent starts.
 
 The return value is "OK" if the reload performed successfully for all sections, otherwiese it contains the error text, ready for printout.
 
