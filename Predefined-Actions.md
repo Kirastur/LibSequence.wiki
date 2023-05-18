@@ -27,7 +27,7 @@ There are different checks-rules avail:
 * check_operator: If set to "yes" the sender/initiator must be OP
 * check_permission: The sender/initiator must have the given permission
 * check_region: The sender/initiator must stay inside the given WorldGuard region
-* check_list: The player sender/initiator must be included in the given player-name enumeration. Multiple player-names are sperated by ", "
+* check_list: The player sender/initiator must be included in the given player-name enumeration. Multiple player-names are sperated by "," or ";" or " ".
 
 The "check" action is also is very usefull in conjunction with PlaceholderAPI "Math" and "CheckIitem" placeholders.
 
@@ -73,7 +73,7 @@ There are different include-rules avail:
 * include_initiator: If "yes", includes the sender/initiator of the sequence (after chain resolving)
 * include_permission: Includes all players with the given permission
 * include_region: Includes all palyer staying insid ethe given region
-* include_list: Includes all players in the given player-name enumeration. Multiple player-names are sperated by ", "
+* include_list: Includes all players in the given player-name enumeration. Multiple player-names are sperated by "," or ";" or " ".
 * include_all: Includes all players. Useful if you want to exclude specific players with the "-" operator.
 
 You can use "-" and "!" as exclude resp. inverse operator. If no includes are given, the message has no receiver and is therefore dropped. Every include-role can be applied only once. Please see [[Includes]] for more information about the possible include-rules and their options .
