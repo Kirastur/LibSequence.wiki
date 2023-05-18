@@ -4,6 +4,8 @@ This is a plugin for bukkit/spigot minecraft server.
 
 Please use the navigation bar on the right to select a topic.
 
-For support please contact us as discord at https://discord.gg/MBJjqUHQHR
+This documentation is based on **Release 2.0**
 
-Or you can visit our Homepage https://www.spigotmc.org/resources/libsequence.90664
+The sourcecode and binary will be published after the documentation is finished, so this wiki can contain information not yet usable in public. In this case please check the download page again in a few days. (see [[Final Remarks]])
+
+**Version 2.0 has a huge change in the API. This documentation does no longer fit to version 1.19 and before**
