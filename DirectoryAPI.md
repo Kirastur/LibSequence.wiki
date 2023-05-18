@@ -111,11 +111,6 @@ An exception is thrown if you try to remove a foreign sequence.
     public final boolean isMySequence(LibSequenceToken ownerToken, String sequenceName)
 Check if the sequence with the given name belogs to the given callback.
 
-### syncAllMySequences
-    public int syncAllMySequences(LibSequenceCallback callback)
-        throws LibSequenceDirectoryException
-Instead of calling _addSequence_ for every sequence in your section, you can simply call this function. It removes all sequences from the directory which you do no longer have loaded in your section, and then adds all sequences from your section to the directory.
-
 ### clearAllMySequences
     public int clearAllMySequences(LibSequenceCallback callback)
 Removes all sequences from the directory which are previously registered using the given callback-object.
