@@ -69,9 +69,8 @@ After you have started a sequence, you certainly want to manage the sequences cu
     	public void cancel()
 When you start a new sequence, you receive a _LibSequenceRunningSequence_-Object. This object is used to control this specific sequence. The most important command is "cancel" to cancel this sequence. If you do not have this handle, you need a _find_ before.
 
-
 ### findRunningSequences
-    public Set<LibSequenceRunningSequence> findRunningSequences(String sequenceName)
+    public List<LibSequenceRunningSequence> findRunningSequences(String sequenceName)
 The owner can define if other plugins can cancel a sequence after the sequence was started (Remember: If the sequence was started by yourself, you already have the LibSequenceRunningSequence-object, so you can always cancel this sequence). But if you want to cancel sequences started by other plugins, you must first find this object. With findRunningSequences you get a set of LibSequenceRunningSequence objects with all the sequences which are currently running and where the owner has allowed others to cancel them.
 
 ### cancel
@@ -84,10 +83,8 @@ An exception is thrown if the given name is unknown or the owner has forbidden t
 Before you can publish your own sequences, you need to register yorself as a sequence provider. You identifiy yourself by your callback-object:
 
 ### registerProvider
-    public void registerProvider(
-                      LibSequenceCallback callback,
-                      LibSequenceDirectoryOptions directoryOptions)
-                   throws LibSequenceDirectoryException
+    public void registerProvider(LibSequenceToken ownerToken, String sectionName,
+        LibSequenceDirectoryOptions directoryOptions) throws LibSequenceDirectoryException
 
 If the callback not already has a section, a dummy section is created (see [[ConfigManager]] for more details). The [[directoryOptions]]-object is described in a separate chapter.
 
