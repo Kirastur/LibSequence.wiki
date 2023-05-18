@@ -49,7 +49,7 @@ Check if a sequence with the given name does exist in the directory and is ready
     public String getSequenceOwnerName(String sequenceName) throws LibSequenceDirectoryException
 Sequences are published in the directory by name. You only need to know the name of the sequence to start it. It dosn't matter which plugin has published the sequence. But in some circumstances you want to know witch pluging has contributed a specific sequence, so you can use this function to query this.
 
-An exception is thown if the given sequenceName is not found in the directroy.
+An exception is thrown if the given sequenceName is not found in the directory.
 
 ### execute
     public LibSequenceRunningSequence execute(
