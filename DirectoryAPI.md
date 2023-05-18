@@ -108,7 +108,7 @@ Remove the sequence with the given name from the directory. You can only remove 
 An exception is thrown if you try to remove a foreign sequence.
 
 ### isMySequence
-    public final boolean isMySequence(String sequenceName, LibSequenceCallback callback)
+    public final boolean isMySequence(LibSequenceToken ownerToken, String sequenceName)
 Check if the sequence with the given name belogs to the given callback.
 
 ### syncAllMySequences
