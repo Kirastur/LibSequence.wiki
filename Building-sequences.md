@@ -13,7 +13,7 @@ This action needs additional information: The text which should be broadcasted t
 So this action requires an additional attribute containing the message which should be sent.
 This additional attribute has a fixed name „message“. Other actions can use other attribte names. The attributes needed for an action are described in the documentation for this specific action.
 
-After the message is sent via brodacst, the sequence wait 5 seconds before going to the next step.
+After the message is sent via brodacst, the sequence waits 5 seconds before going to the next step.
 
 The order of the attributes in the step is not relevant. But it's a good design to place the „action“ attribute on top, the „wait-after-action“ attribute on the botton and the action-specific attributes between them.
 
