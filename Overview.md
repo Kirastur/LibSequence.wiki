@@ -51,7 +51,7 @@ You can use the _command_ `/sequence` to start a sequence. The command can be ex
 ### 2. Use API to integrate LibSequence in your own plugin
 Depending on the level of integration, we provide 3 different APIs:
 
-* **ControllerAPI**: Simple High-Level API to startd existing sequences with small effort
+* **ControllerAPI**: Simple High-Level API to load sequences from a config file and start existing sequences with small effort
 * **DirectoryAPI**: Register your own sequences in the Directory and execute sequences from the Directory
 * **SequencerAPI**: Take full advantage of all the featues LibSequence presents using this Medium-Level API
 
@@ -78,4 +78,3 @@ If you have a specific need to detect the real initiator (player) of an interact
 
 ## Your first step
 Together with the plugin default config you receive an example sequence called "demo". Simple run `/sequence start demo` from the console. If this command should be executed by a player, you must give him the permissions "libsequence.command.start" and "libsequence.sequence.demo" first.
-
