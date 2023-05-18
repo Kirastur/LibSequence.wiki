@@ -77,12 +77,19 @@ Cancel all currently running sequences with the given name. The return value is 
 An exception is thrown if the given name is unknown or the owner has forbidden the cancellation.
 
 # Publishing my own sequences in the directory
-Before you can publish your own sequences, you need to register yorself as a sequence provider. You identifiy yourself by your callback-object:
+There are two options how you can contribute sequences to the directoy. You can use our all-in-one service function, or provide the sequences manually.
+
+### addSequencesFromFile
+    public void addSequencesFromFile(Plugin plugin, LibSequenceToken ownerToken,
+        String fileName, String fileSection)
+        throws LibSequenceConfigException, LibSequenceDirectoryException
+Register the ownerToken as distributor, attach the given config-file and -section to the reloader, so that the file content is loaded as a section into LibSequence, and register the section with the directoy option "includeAll" so all sequences in this section are published automatically.
 
 ### registerContributor
     public void registerContributor(LibSequenceToken ownerToken, String sectionName,
         LibSequenceDirectoryOptions directoryOptions) throws LibSequenceDirectoryException
 
+Before you can publish your own sequences, you need to register yorself as a sequence provider. You identifiy yourself by your ownerToken..
 Register a new Directory contributor. A contributor is a config section which wants to publish its sequences in this directory. If this is a registration for an existing ownerToken, the old registration gets deleted. If the ownerToken not already has a section, a dummy section is created (see [[ConfigManager]] for more details). The [[directoryOptions]]-object is described in a separate chapter.
 
 ### unregisterContributor
