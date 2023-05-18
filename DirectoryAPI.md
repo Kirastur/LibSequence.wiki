@@ -137,6 +137,10 @@ An exception is thrown if any of the section-reloads detect a failure (e.g. a sy
     public void refreshDirectory() throws LibSequenceDirectoryException
 Repopulate the directory with all sequences from contributrs which have the directotyOption Flag _includeAll_ set. Normally this is done automatically when you add/remove a contributor or perform a reload. So I hope you never need this.
 
+### isDisabled
+    public boolean isDisabled()
+Returns TRUE if the directory has already shut down (e.g. because server is stopping). In this case you cannot start new sequences.
+
 # Example
 If you want to start the demo sequence using the DirectoryAPI, you can use the following code:
 
