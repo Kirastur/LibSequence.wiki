@@ -1,7 +1,7 @@
 Tokens are the libsequences way to authorize some operations. There are 5 differend kinds of Tokens, all are using the _LibSequenceToken_ object
 
 ## ownerToken
-This token is used to prove ownership of a section (a set of sequences). You need this e.g. if you want to reload or remove sequences, or perform some other admin-functions with them. Note: Each section must have its own ownerToken, you can't reuse an ownerToken for more sections.
+This token is used to prove ownership of a section (a set of sequences). You need this e.g. if you want to reload or remove sequences, or perform some other admin-functions with them. Note: Each section must have its own ownerToken, you can't reuse an ownerToken for more than one sections.
 
 ## securityToken
 This token is used to start a sequence. You as the owner of a sequence can acquire a securityToken for the sequences you own. Then you can handover this Token to a 3rd party plugin. This plugin can now use the securityToken to start the sequence. You don't need a security token if the sequence is published in a directory. 
