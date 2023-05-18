@@ -86,8 +86,8 @@ Before you can publish your own sequences, you need to register yorself as a seq
 Register a new Directory contributor. A contributor is a config section which wants to publish its sequences in this directory. If this is a registration for an existing ownerToken, the old registration gets deleted. If the ownerToken not already has a section, a dummy section is created (see [[ConfigManager]] for more details). The [[directoryOptions]]-object is described in a separate chapter.
 
 ### unregisterContributor
-    public void unregisterContributor(LibSequenceCallback callback)
-Remove all published sequences from the directory and unregister the callback. This is needed if you safely want to dispose the callback.
+    public void unregisterContributor(LibSequenceToken ownerToken)
+Remove all published sequences from the directory and unregister the section associated with the given ownerToken.
 
 ### hasDirectoryContributor
     public boolean hasDirectoryContributor(LibSequenceCallback callback)
