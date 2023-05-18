@@ -147,14 +147,14 @@ If you want to start the demo sequence using the DirectoryAPI, you can use the f
     LibSequenceAPI lsAPI = LibSequenceProvider.getAPI();
     LibSequenceDirectory DirectoryAPI = lsAPI.getDirectory();
     
-    LibSequenceCallbackGeneric callback = new LibSequenceCallbackGeneric(plugin);
+    LibSequenceToken runnerToken = new LibSequenceToken();
 
     LibSequenceRunOptions runOptions = new LibSequenceRunOptions();
     runOptions.setInitiator(commandSender);
     
     try {
-        execute("demo", runOptions, callback);
-    } catch (LibSequenceException e) {
+        execute(runnerToken, "demo", runOptions);
+    } catch (LibSequenceDirectoyException e) {
         plugin.getLogger().warning(e.getMessageCascade());
     }
 
