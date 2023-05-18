@@ -116,8 +116,8 @@ Check if the sequence with the given name belongs to the given owner.
 Removes all sequences from the directory which are previously registered by the ownerToken.
 
 # Reload
-    public void reload() throws LibSequenceDirectoryException
-Loads or Reloads the section from all callbacks (providers) where the [[directoryOptions]] allows a _reload_. Afterwards a _syncAllMySequences_ is called for all sections where the [[directoryOptions]] allows an _IncludeAll_.
+    public int reload() throws LibSequenceException
+Reloads all sequences. Simply calls the sequeceAPI for this. So you don't need to leave the directoyAPI only for reloading sequences. The return-value is the number of sequences loaded.
 
 An exception is thrown if any of the section-reloads detect a failure (e.g. a syntax error in sequence definition).
 
