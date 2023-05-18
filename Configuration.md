@@ -8,17 +8,14 @@ Only parameters defined in the „sequences“ section can be reloaded during ru
 Enables the `/sequence` command.
 If the option is disabled, sequences can only be started by the API.
 
-### enableControlAPI: true
-Enables the ControlAPI.
+### enableAPI: true
+Enables the all three APIs, so they can be used in other plugins.
+
 The ControlAPI is a simple lightweight method start sequences from the Public Directory.
 Sequences loaded in the Shared Sequencer are managed by the SequencerAPI, not by the ControlAPI.
 
-### enableDirectoryAPI: true
-Enables the DirectoryAPI.
 The DirectoryAPI enables plugins to publish their own sequences in the Public Directory and allow other plugins to execute them.
 
-### enableSequencerAPI: true
-Enables the SequencerAPI.
 The Sequencer API ist used if you are a plugin developer and are using LibSequence to run your own sequences. You don't need the SequencerAPI if you are instanciating the LibSequencer objects on your own (so called „private sequencers“).
 
 The complete LibSequencer Framework is not startet up if all four options here are disabled. In this case, you can use only private sequencers.
