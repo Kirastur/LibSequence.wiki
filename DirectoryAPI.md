@@ -4,30 +4,25 @@ There can exists more than one Directory on the Minecraft server, but one direct
 
 # Prerequisits
 
-### Callback
+### runnerToken
+Befor you can start sequences from the Directoy you must create a runnerToken (see [[Tokens]]). This object identifies youself resp. your plugin as the owner of running instance of the sequence. You can use the same RunnerToken for all sequences you start.
 
-Befor you can use the DirectoryAPI, you must create a [[Callback]] object. This object identifies youself resp. your plugin, so the LibSequence knows where it should send error messages to. In most circumstances you can use our generic callback object:
-
-    LibSequenceCallback callback = new LibSequenceCallbackGeneric(plugin);
+    LibSequenceToken runnerToken = new LibSequenceToken();
 
 
 ### RunOptions
-
-If you want to start a sequence, you need a [[RunOptions]] object. This object contains additional start-parameters e.g. the initiator. For example if the sequence start is triggered by a _PlayerInteractEvent_, you can create the runOption object as follows:
+If you want to start a sequence, you need a [[RunOptions]] object. This object contains additional start-parameters e.g. the initiator or the logger. For example if the sequence start is triggered by a _PlayerInteractEvent_, you can create the runOption object as follows:
 
     LibSequenceRunOptions runOptions = new LibSequenceRunOptions();
     runOptions.setInitiator = playerInteractEvent.getPlayer();
 
 The runOptions is fully optional, so you can safely use _null_ on any LibSequence funtions requesting this object.
 
-
 ### DirectoryOptions
 If you want to publish your own sequences in the directroy, you need a [[directoryOptions]] Objects which defines what permissions are delegated to the directory:
 
 * **CanCancel**: Allow other plugins to cancel sequences you provide
-* **CanReload**: Allow other plugins to trigger a reload your sequences (e.g. from config.file)
-* **IncludeAll**: All sequences in the callback section are automatically published, so there is no need for individual registering
-
+* **IncludeAll**: All sequences in the section are automatically published, so there is no need for individual registering
 
 # Getting the DirectoryAPI object
 Before you can use the DirectoryAPI, you must fetch the DirectoryAPI-Object first.
