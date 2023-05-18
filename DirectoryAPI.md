@@ -35,7 +35,7 @@ There are several functions to query the public directroy and start sequences pu
 
 ### getAllSequenceNames
     public Set<String> getAllSequenceNames()
-Return a list of all sequence names pubished in the directory.
+Return a list of all sequence names published in the directory.
 
 ### getRunnableSequenceNames
     public Set<String> getRunnableSequenceNames()
@@ -58,7 +58,7 @@ An exception is thown if the given sequenceName is not found in the directroy.
                                           LibSequenceCallback callback) 
                                       throws LibSequenceDirectoryException;
 
-This starts a sequence listed in the directory. You must provide YOUR [[callback]]-object so the sequence can run in YOUR plugin-context, not in the context of the sequence owner. You can specify additional information like the _initiator_ in the [[runOptions]]. Please see the example below.
+This starts a sequence listed in the directory. You must provide a runnerToken, to claim the ownership of the the new running instance of the sequence. You can specify additional information like the _initiator_ in the [[runOptions]]. You can specify additional information like the _initiator_ in the [[runOptions]]. Please see the example below. Also see [[Tokens]].
 
 The result is a handle to the running sequence instance. If the sequence is not found or can not start, an exception is thrown.
 
