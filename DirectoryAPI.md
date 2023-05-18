@@ -94,7 +94,7 @@ Remove all published sequences from the directory and unregister the section ass
 Check if the given ownerToken is registered as a contributor for publishing sequences.
 
 ### addSequence
-    public void addSequence(String sequenceName, LibSequenceCallback callback)
+    public void addSequence(LibSequenceToken ownerToken, String sequenceName)
         throws LibSequenceDirectoryException
 Publish a sequence with the given name in the directory. 
 
