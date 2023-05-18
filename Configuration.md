@@ -18,7 +18,7 @@ The DirectoryAPI enables plugins to publish their own sequences in the Public Di
 
 The Sequencer API ist used if you are a plugin developer and are using LibSequence to run your own sequences. You don't need the SequencerAPI if you are instanciating the LibSequencer objects on your own (so called „private sequencers“).
 
-The complete LibSequencer Framework is not startet up if all four options here are disabled. In this case, you can use only private sequencers.
+The complete LibSequencer Framework is not started up if enableCommands and enableAPI are both disabled. In this case, you can use only private sequencers.
 
 ### maxCurrentSequences: 20
 Set the maximal number of currently running sequences. The optimal value depends on your server configuration.
