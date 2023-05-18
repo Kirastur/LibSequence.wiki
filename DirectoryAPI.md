@@ -90,8 +90,8 @@ Register a new Directory contributor. A contributor is a config section which wa
 Remove all published sequences from the directory and unregister the section associated with the given ownerToken.
 
 ### hasDirectoryContributor
-    public boolean hasDirectoryContributor(LibSequenceCallback callback)
-Check if a callback is registered for publishing sequences.
+    public boolean hasDirectoryContributor(LibSequenceToken ownerToken)
+Check if the given ownerToken is registered as a contributor for publishing sequences.
 
 ### addSequence
     public void addSequence(String sequenceName, LibSequenceCallback callback)
