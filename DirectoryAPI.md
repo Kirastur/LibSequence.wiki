@@ -109,11 +109,11 @@ An exception is thrown if you try to remove a foreign sequence.
 
 ### isMySequence
     public final boolean isMySequence(LibSequenceToken ownerToken, String sequenceName)
-Check if the sequence with the given name belogs to the given callback.
+Check if the sequence with the given name belongs to the given owner.
 
 ### clearAllMySequences
-    public int clearAllMySequences(LibSequenceCallback callback)
-Removes all sequences from the directory which are previously registered using the given callback-object.
+    public int clearAllMySequences(LibSequenceToken ownerToken)
+Removes all sequences from the directory which are previously registered by the ownerToken.
 
 # Reload
     public void reload() throws LibSequenceDirectoryException
