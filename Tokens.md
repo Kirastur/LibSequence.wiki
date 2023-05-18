@@ -1,4 +1,4 @@
-Tokens are a way to authorize some actions. There are 5 differend kinds of Tokens, all are using the _LibSequenceToken_ object
+Tokens are the libsequences way to authorize some operations. There are 5 differend kinds of Tokens, all are using the _LibSequenceToken_ object
 
 ## ownerToken
 This token is used to prove ownership of a section (a set of sequences). You need this e.g. if you want to reload or remove sequences, or perform some other admin-functions with them. Note: Each section must have its own ownerToken, you can't reuse an ownerToken for more sections.
