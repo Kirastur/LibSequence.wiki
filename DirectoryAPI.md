@@ -83,7 +83,7 @@ Before you can publish your own sequences, you need to register yorself as a seq
     public void registerContributor(LibSequenceToken ownerToken, String sectionName,
         LibSequenceDirectoryOptions directoryOptions) throws LibSequenceDirectoryException
 
-If the callback not already has a section, a dummy section is created (see [[ConfigManager]] for more details). The [[directoryOptions]]-object is described in a separate chapter.
+Register a new Directory contributor. A contributor is a config section which wants to publish its sequences in this directory. If this is a registration for an existing ownerToken, the old registration gets deleted. If the ownerToken not already has a section, a dummy section is created (see [[ConfigManager]] for more details). The [[directoryOptions]]-object is described in a separate chapter.
 
 ### unregisterContributor
     public void unregisterContributor(LibSequenceCallback callback)
