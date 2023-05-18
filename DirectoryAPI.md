@@ -79,18 +79,18 @@ An exception is thrown if the given name is unknown or the owner has forbidden t
 # Publishing my own sequences in the directory
 Before you can publish your own sequences, you need to register yorself as a sequence provider. You identifiy yourself by your callback-object:
 
-### registerProvider
-    public void registerProvider(LibSequenceToken ownerToken, String sectionName,
+### registerContributor
+    public void registerContributor(LibSequenceToken ownerToken, String sectionName,
         LibSequenceDirectoryOptions directoryOptions) throws LibSequenceDirectoryException
 
 If the callback not already has a section, a dummy section is created (see [[ConfigManager]] for more details). The [[directoryOptions]]-object is described in a separate chapter.
 
-### unregisterProvider
-    public void unregisterProvider(LibSequenceCallback callback)
+### unregisterContributor
+    public void unregisterContributor(LibSequenceCallback callback)
 Remove all published sequences from the directory and unregister the callback. This is needed if you safely want to dispose the callback.
 
-### hasDirectoryProvider
-    public boolean hasDirectoryProvider(LibSequenceCallback callback)
+### hasDirectoryContributor
+    public boolean hasDirectoryContributor(LibSequenceCallback callback)
 Check if a callback is registered for publishing sequences.
 
 ### addSequence
