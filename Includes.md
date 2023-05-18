@@ -46,7 +46,7 @@ The inverse operator "!" acts on every single player while checking if he meets 
 
 ## include_list
     include_list: <List of player-names>
-Include all players from the given list. The player-names must be separated by ", ". If the list is empty after placeholder-replacement, no player is added by this rule. The inverse operator "!" inverts the complete list (all online players not on the list are added).
+Include all players from the given list. The player-names must be separated by ","or ";" or " ". If the list is empty after placeholder-replacement, no player is added by this rule. The inverse operator "!" inverts the complete list (all online players not on the list are added).
 
 ## include_world
     include_world: <Worldname>
