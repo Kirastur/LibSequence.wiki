@@ -115,11 +115,15 @@ Check if the sequence with the given name belongs to the given owner.
     public int clearAllMySequences(LibSequenceToken ownerToken)
 Removes all sequences from the directory which are previously registered by the ownerToken.
 
-# Reload
+### Reload
     public int reload() throws LibSequenceException
 Reloads all sequences. Simply calls the sequeceAPI for this. So you don't need to leave the directoyAPI only for reloading sequences. The return-value is the number of sequences loaded.
 
 An exception is thrown if any of the section-reloads detect a failure (e.g. a syntax error in sequence definition).
+
+### refreshDirectory
+    public void refreshDirectory() throws LibSequenceDirectoryException
+Repopulate the directory with all sequences from contributrs which have the directotyOption Flag _includeAll_ set. Normally this is done automatically when you add/remove a contributor or perform a reload. So I hope you never need this.
 
 # Example
 If you want to start the demo sequence using the DirectoryAPI, you can use the following code:
