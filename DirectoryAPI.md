@@ -101,7 +101,7 @@ Publish a sequence with the given name in the directory.
 If the name does already exists, an exception is thrown. If the name exists, but the sequence behind is not valid, the name gets overwritten instead.
 
 ### removeSequence
-    public void removeSequence(String sequenceName, LibSequenceCallback callback)
+    public void removeSequence(LibSequenceToken ownerToken, String sequenceName)
         throws LibSequenceDirectoryException
 Remove the sequence with the given name from the directory. You can only remove your own sequences.
 
