@@ -11,7 +11,7 @@ Before you can use the ControlAPI, you must fetch the ControlAPI-Object first.
 ### getNames
     public List<String> getNames()
 
-Give you a list of all availaible sequences. Only sequences which have passed the syntax check are included. If there are no sequences avail, the list is empty.
+Give you a list of all available sequences. Only sequences which have passed the syntax check are included. If there are no sequences avail, the list is empty.
 
 ### hasSequence
     public boolean hasSequence(String sequenceName)
@@ -37,9 +37,9 @@ Get a list of all running sequences which are cancelable. If more than one seque
 
 ### reload
     public void reload()
-Force the Public Directory to reload all sequences which are reloadable. This normally contains the sequences defined in the LibSequence's config.yml. Currently running sequences are not affeced, they are still continuing using the old definitions. The new definitions are only used in subsequent starts.
+Force the Public Directory to reload all sequences which are reloadable. This normally contains the sequences defined in the LibSequence's config.yml. Currently running sequences are not affected, they are still continuing using the old definitions. The new definitions are only used in subsequent starts.
 
-The return value is "OK" if the reload performed successfully for all sections, otherwiese it contains the error text, ready for printout.
+The return value is "OK" if the reload performed successfully for all sections, otherwise it contains the error text, ready for printout.
 
 # Example
 To start the demo-sequence, just call:
