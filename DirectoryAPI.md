@@ -83,7 +83,12 @@ There are two options how you can contribute sequences to the directoy. You can 
     public void addSequencesFromFile(Plugin plugin, LibSequenceToken ownerToken,
         String fileName, String fileSection)
         throws LibSequenceConfigException, LibSequenceDirectoryException
-Register the ownerToken as distributor, attach the given config-file and -section to the reloader, so that the file content is loaded as a section into LibSequence, and register the section with the directoy option "includeAll" so all sequences in this section are published automatically.
+Register the ownerToken as distributor, attach the given config-file and -section to the reloader, so that the file content is loaded as a section into LibSequence, and register the section with the directory option "includeAll" so all sequences in this section are published automatically.
+
+* **plugin**: The plugin defines the data directory in the filesystem where the YAML file reside. The plugin name is also used as the section name.
+* **ownerToken**: You must create an ownerToken first which will be used as an authentication handler to this section
+* **fileName**: The file where the sequences should be read from. Can be NULL or "" if it's the default config.yml
+* **fileSection**: Section inside the file where the sequences are stored. We suggest to use "sequences". If empty the root section is used.
 
 ### registerContributor
     public void registerContributor(LibSequenceToken ownerToken, String sectionName,
