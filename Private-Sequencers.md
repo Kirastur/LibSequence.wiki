@@ -2,17 +2,16 @@
 You can simply instanciate the out-of-the-box _LibSequenceSequencer_ object if you don't want do add any additional functionality.
 First you must define the start-options. The "startOptions"-object does currently contain two options:
 
-### OPTION_INCLUDE_COMMAND
+### Include Commands
 Enables the "command" action. Same as "orchestrator.enableCommandAction" in config.yml
 
-### OPTION_ENABLE_CHAIN_EVENTS
+### Enable Chain Events
 Enables the _PlayerInteraction Listener_ for the ChainManager resolver. Same as "orchestrator.enableChainEvents" in config.yml
 
 ## Example
-    LibSequenceStartOptions startOptions = new LibSequenceStartOptions();
-    startOptions.setOption(LibSequenceStartOptions.OPTION_INCLUDE_COMMAND, true);
-    startOptions.setOption(LibSequenceStartOptions.OPTION_ENABLE_CHAIN_EVENTS, true);
-    LibSequenceSequencer sequencer = new LibSequenceSequencer(plugin, startOptions);
+    LibSequenceStartOptions startOptions = new LibSequenceStartOptions(startupMaxCurrentSequences,
+        orchestratorEnableCommandAction, orchestratorEnableChainEvents);
+
 
 # Extend the functionallity of the Sequencer
 
@@ -35,8 +34,9 @@ Then you create your own orchestrator by inherit and overwrite the creators for 
     protected LibSequenceConfigManager createConfigManager()
     protected LibSequenceChainManager createChainManager()
     protected LibSequenceRunManager createRunManager()
+    protected LibSequenceReloadManage createReloadManager()
 
-The "Plugin" in the constructor is only needed to register the EventListener and to connect to other plugins (PlaceholderAPI).
+The "Plugin" in the constructor is only needed to register the EventListener, start Bukkit tasks, and to connect to other plugins (PlaceholderAPI).
 
 Another integration point is the registration of the predefined actions, placeholders, chainresolver etc.
 
@@ -52,7 +52,6 @@ Please see the source code for more information about the used objects.
 # Disposing a private Sequencer
 You can dispose a sequencer only if the following conditions are fullfilled:
 
-* The OPTION_ENABLE_CHAIN_EVENTS was disabled during creation
 * All sections are unregistered
 * No directory is refering to this sequencer
 
