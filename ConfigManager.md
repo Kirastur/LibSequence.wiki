@@ -29,11 +29,11 @@ With this function you can request a security token. Then you can handover this 
 An exception is thrown if the sequence with the given name does not exists in your section. This can happens if the sequence is not loaded due to a syntax error.
 
 ### hasForeignSequence
-    public boolean hasForeignSequence(String securityToken)
-This simply validates if a given security token is valid, this means if it fits to one sequence, regardles of the sequence owner or the section where it is contained in.
+    public boolean hasForeignSequence(LibSequenceToken securityToken)
+This simply validates if a given security token is valid, this means if it fits to one sequence, regardless of the sequence owner or the section where it is contained in.
 
 ### hasOwnSequence
-    public boolean hasOwnSequence(LibSequenceCallback callback, String sequenceName)
+    public boolean hasOwnSequence(LibSequenceToken ownerToken, String sequenceName)
 Checks if the section contains a sequence with the given name. Please remember: Sequences with syntax error or which are not executable for any reason are not listed anywhere, so this is a valid mechanism to check if a session was loaded properly before using it.
 
 ### getSequenceNames
