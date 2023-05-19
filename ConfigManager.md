@@ -3,7 +3,7 @@ This chapter describes the procedures insde the SequencerAPI witch are communica
 # SequencerAPI
 
 ### loadSection
-    public void loadSection(LibSequenceCallback callback) throws LibSequenceConfigException
+    public void setSection(LibSequenceToken ownerToken, LibSequenceConfigSection newSection) throws LibSequenceConfigException
 This is the first API call you must perform. It creates a new section inside the ConfigManager. As a result, the callback procedure _createConfigSection_ is called so to the sequences get loaded for the first time.
 
 If this function is called again with the same callback, it simply reloads the section. As a result, the current set of sequences is thrown away and a _createConfigSection_ is called to load the new sequences. Currently running sequences are still using the old config and will not get interrupted.
