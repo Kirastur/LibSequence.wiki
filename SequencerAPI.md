@@ -7,16 +7,10 @@ Normally only one instance of the sequencer is running - this is the so called _
 
 # Sections
 A section is a set of sequences delivered by a single source. Normally every plugin which delivers sequences is a "source". But you can split up your plugin to be seen as more than one source.
-All sequences of a section have the same "owner". Only the owner can start, cancel or modify a sequence. The owner can create a "token" for the sequence and give this token to other plugins, so they are able to start the sequence even if they are not the owner.
+All sequences of a section have the same "owner". Only the owner can start, cancel or modify a sequence. The owner can create a "securityToken" for the sequence and give this token to other plugins, so they are able to start the sequence even if they are not the owner.
 
-# Callback
-Each section is identified by its callback object. The callback-object is responsable for:
-* Load and relod the sequences into the shared sequencer memory.
-* Start the Bukkit wait task, so the sequence is executed in the context of your plugin and not in the context of the library.
-* Handle exceptions during sequence execution.
-* Receive debug notifications, e.g. when a sequence step is reached.
-
-It is also used as an authentication for the owner, so the callback object must not be given to other untrusted plugins.
+# Token
+Each section is identified by its ownerToken. The [[Token]] is needed to perform administrative operation on the section.
 
 # Actions
 Custom actions are also added using the the SequencerAPI. But this is covered is a separate chapter [[Custom Actions]].
@@ -39,6 +33,7 @@ The sequencer is build on top of subsystems, called "managers"
 * The [[ConditionManager]] is a simple way to make a boolean decision based on a string input
 * The [[SyntaxManager]] performs the standard syntax validation of newly loaded sequences
 * The [[IntegrationManager]] handles the link to other plugins (Worldguard, PlaceholerAPI)
+* The [[ReloadManager]] handles the loading and reloading of sequences
 
 # Exceptions
 All errors are throws as Exceptions. Please see [[Error Handling]] for more information.
