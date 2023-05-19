@@ -2,6 +2,10 @@ This chapter describes the procedures insde the SequencerAPI witch are communica
 
 # SequencerAPI
 
+### preregisterSection
+    public void preregisterSection(LibSequenceToken ownerToken, String sectionName)
+Register an empty session. This is normally done, if you need a sesson-object (e.g. for directory registrations) but want to fill the section with sequences later.
+
 ### loadSection
     public void setSection(LibSequenceToken ownerToken, LibSequenceConfigSection newSection) throws LibSequenceConfigException
 This is the first API call you must perform. It creates a new section inside the ConfigManager. As a result, the callback procedure _createConfigSection_ is called so to the sequences get loaded for the first time.
