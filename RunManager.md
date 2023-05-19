@@ -11,12 +11,10 @@ This starts a foreign sequence. The sequence is identified by its SecurityToken.
 An exception is thrown if the security token does not match to any sequence or the sequence could not be started.
 
 ### executeOwnSequence
-    public LibSequenceRunningSequence executeOwnSequence(
-                                              LibSequenceCallback ownerCallback,
-                                              String sequenceName,
-                                              LibSequenceRunOptions runOptions
-                                        ) throws LibSequenceRunException 
-This starts a sequence with the given name. For authorization you must provide your callback-object. Only sequences contined in the section associated with this callback-object can be started by this way. If you want to start other sequences, you need the securityToken from the owner. 
+    public LibSequenceRunningSequence executeOwnSequence(LibSequenceToken ownerToken,
+        String sequenceName, LibSequenceRunOptions runOptions) 
+        throws LibSequenceRunException 
+This starts a sequence with the given name. For authorization you must provide your ownerToken. Only sequences contained in the section associated with this ownerToken can be started by this way. If you want to start other sequences, you need the securityToken from the owner. 
 
 An exception is thrown if for some circumstances the sequence could not be started, e.g. if there is no sequence with the given name or the sequence has not passed the syntax valdation.
 
