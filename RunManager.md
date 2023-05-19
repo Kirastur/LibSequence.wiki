@@ -34,8 +34,8 @@ Cancel all sequences with a given name. For authorization you must provide your 
 List all currently running sequences which where started by the given runnerToken, regardless of the sequence-owner.
 
 ### sneakRunningSequencesOwnedByMe
-    public Set<LibSequenceRunningSequence> sneakRunningSequencesOwnedByMe(LibSequenceCallback ownerCallback)
-List all currently running sequnces which are owned by you, regardless who has stared them.
+    public List<LibSequenceRunningSequence> sneakRunningSequencesOwnedByMe(LibSequenceToken ownerToken)
+List all currently running sequneces which are owned by you, regardless who has stared them.
 
 # Exception
 A _LibSequenceRunException_ contails the following information:
