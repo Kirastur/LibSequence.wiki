@@ -17,14 +17,14 @@ If this function is called again with the same callback, it simply reloads the s
 An exception is thrown if the new sequence definitions could not be loaded, e.g. if they contain a syntax error.
 
 ### unregisterSection
-    public void unregisterSection(LibSequenceCallback callback) throws LibSequenceConfigException
+    public void unregisterSectionLibSequenceToken ownerToken) throws LibSequenceConfigException
 This removes the section from ConfigManager. All sequences of this sections become invalid. This is only used if your 3rd-party-plugin wants to perform a manual cleanup.
 
 An exception is thrown if the section could not be removed, e.g. if it does not exists.
 
 ### getSecurityToken
-    public String getSecurityToken (LibSequenceCallback callback, String sequenceName) throws LibSequenceConfigException
-With this function you can request a security token. Then you can handover this token to another plugin. With this SecurityToken that plugin can start the sequence even if he has no knowledge about the callback-object.
+    public String getSecurityToken (LibSequenceToken ownerToken, String sequenceName) throws LibSequenceConfigException
+With this function you can request a security token. Then you can handover this token to another plugin. With this SecurityToken that plugin can start the sequence even if he has no knowledge about the ownerToken.
 
 An exception is thrown if the sequence with the given name does not exists in your section. This can happens if the sequence is not loaded due to a syntax error.
 
