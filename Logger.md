@@ -71,6 +71,11 @@ Print the given message as _Info_ to the console (only if `enableConsoleNotifica
 ### All of `debugSequence...`
 A string containing a debug message is created and then _printSequenceMessage_ is called.
 
+# Usage
+The logger is part of the [[runOptions]]. The runOptions are a set of options attached to a sequence during start. If you obmitt runOptions or obmitt setting a specific logger there, a default setting of the DefaultLogger is used.
+
+    runOptions.setLogger(LibSequenceLogger logger);
+
 # Example
 The following code starts a sequence called "demo" from the directory and enable debug messages to be print out to the console using the plugin's minecraft logger:
 
