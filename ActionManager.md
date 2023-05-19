@@ -54,7 +54,7 @@ In most circumstances you will just return here.
 ### validateAuthorization
     public void validateAuthorization(LibSequenceRunOptions runOptions, LibSequenceConfigStep configStep)
         throws LibSequenceException
-Normally, an action can be used by all sequences. But sometimes you need to restrict the sequences who can use a specific action, e.g. limit the use of an action to sequences delivered with the action-owner plugin. Before a sequence is executed, the RunManager checks all steps if the action is allowed to execute. Normally this validation would simply return , but it could also call e.g. "runOptions.verifyAuthorizationKey" to check if the owner has a key for the action. You must throw an exception if you do not permit the execution of this action here.
+Normally, an action can be used by all sequences. But sometimes you need to restrict the sequences who can use a specific action, e.g. limit the use of an action to sequences delivered with the action-owner plugin. Before a sequence is executed, the RunManager checks all steps if the action is allowed to execute. Normally this validation would simply return , but it could also call e.g. "runOptions.verifyAuthorizationToken" to check if the owner has a Token for the action. You must throw an exception if you do not permit the execution of this action here.
 
 **Important:** The difference between validateSyntax and validateAuthorization is that validateSyntax is called on sequence load, and validateAuthorization on sequence start.
 
