@@ -69,9 +69,10 @@ You must throw an exception if there is any error during action execution. The s
 # Remarks
 
 * The action-object can access the _runOptions_ by using "sequence.getRunOptions()"
-* The action-object can get the Plugin by using "sequence.getPlugin()" (needed for some Bukkit-functions).
+* The action.object can access the _logger_ by useing "sequence.getRunOptions().getLogger()"
 * The action-object can test a condition by using "sequence.resolveCondition(String conditionText)"
 * The action-object can call the Placeholder resolver by using "sequence.resolvePlaceholder(String messageText)"
+* the action-object can perform placeholders also for other players by using "resolvePlaceholderForOtherPlayer(.."
 * The action-object can get a player-list by analyzing the includes_* using "sequence.performIncludes(LibSequenceConfigStep configStep)"
 * The action-object can perform a check like the check-action by using "LibSequenceCheckResult performChecks(LibSequenceConfigStep configStep)"
 * The action-object can test for an authorization key by using "verifyAccess(LibSequenceCallback callbackToCheck)"
