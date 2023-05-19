@@ -19,7 +19,7 @@ Custom actions are also added using the the SequencerAPI. But this is covered is
 Before you can use the SequencerAPI, you must fetch the SequencerAPI-Object first.
 
     LibSequenceAPI lsAPI=LibSequenceProvider.getAPI();
-    LibSequenceSequencer SequencerAPI=lsAPI.getSequencer();
+    LibSequenceSequencer sequencerAPI=lsAPI.getSequencer();
 
 # Managers
 The sequencer is build on top of subsystems, called "managers"
