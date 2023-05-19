@@ -1,13 +1,13 @@
 # Overview
-Sequence are running asynchron, this means you only start the sequence and the sequence is running in the background while you can perform other tasks (The sequence is still running in the Java Main Thread, so the sequence can use all Minecraft API functions). But this also means, the intiator of the seuence can get a feedback only for the successful start of the sequence, but not the successful execution.
-Tne LibSequence does not print errormessages itself.  Instead messages created during execution are sent via this logger. You can write your own logger or use the Default Logger (see below) which writes the logmessages to the console.
+Sequence are running asynchron, this means you only start the sequence and the sequence is running in the background while you can perform other tasks (The sequence is still running in the Java Main Thread, so the sequence can use all Minecraft API functions). But this also means, the initiator of the sequence can get a feedback only for the successful start of the sequence, but not the successful execution.
+The LibSequence does not print errormessages itself.  Instead messages created during execution are sent via this logger. You can write your own logger or use the Default Logger (see below) which writes the logmessages to the console.
 
 # Abstract Logger Interface
 The **LibSequenceLogger** is designed as an abstract interface. You need to implement the following procedures:
 
 ### onExecutionError
     public void onExecutionError (LibSequenceRunningSequence secuence, LibSequenceRunException e)
-This procedure is called when an error occures while a sequence executes. The the 3rd-party-plugin is responsible for handling the error, e.g. printing a message to the console.
+This procedure is called when an error occurs while a sequence executes. The the 3rd-party-plugin is responsible for handling the error, e.g. printing a message to the console.
 
 ### onCheckFailed
     public void onCheckFailed(LibSequenceRunningSequence sequence, String checkName, String failMessage)
@@ -33,21 +33,14 @@ This is a notification message which is called every time a running sequence was
     public void debugSequenceFinished(LibSequenceRunningSequence sequence)
 This is a notification message which is called every time a running sequence has finished normally.
 
-_It is quaranteed that you receive either a Cancelled or Finished callback at the end of every sqeuence._
-
-# CallbackExtended
-The extended version of the callback interface is only needed if you want to implement a private Controller (see [[ControlAPI]]). 
-
-### printException
-    public void printException(LibSequenceException e);
-Since it's a goal of the ControlAPI to be exception-free, all exceptions must be handled in the callback. So on every exception in your private controller this function is called. Normally you would print the cascaded error-message to the server console.
+_It is quaranteed that you receive either a Cancelled or Finished callback at the end of every sequence._
 
 # Generic implementation
-To help you with handling the callback, we have created a very generic implementation of the Callback interface. In most circumstances you can use it without any modifications. But you can inherited it and add your own business logic if you want.
+To help you with handling the logger, we have created a very generic implementation of the logger interface. In most circumstances you can use **LibSequenceLoggerDefault** without any modifications. But you can inherited it and add your own business logic if you want.
 
-### LibSequenceCallbackGeneric
+### LibSequenceLoggerDefault
     public LibSequenceCallbackGeneric(Plugin plugin)
-This is the constructor for the callback-object. The _plugin_ is you minecraft plugin object.
+This is the constructor for the logger-object. The _plugin_ is you minecraft plugin object. It is only used to get the plugin-specifiv minecraft logger so messages to the console are print out with the correct prefix. If the Plugin is NULL, the generic server logger is used.
 
 ### ConsoleNotifications
     public boolean isEnableConsoleNotifications()
