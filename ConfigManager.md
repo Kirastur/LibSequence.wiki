@@ -2,10 +2,6 @@ This chapter describes the procedures insde the SequencerAPI witch are communica
 
 # SequencerAPI
 
-### preregisterSection
-    public void preregisterSection(LibSequenceToken ownerToken, String sectionName)
-Register an empty session. This is normally done, if you need a sesson-object (e.g. for directory registrations) but want to fill the section with sequences later.
-
 ### setSection
     public void setSection(LibSequenceToken ownerToken, LibSequenceConfigSection newSection) throws LibSequenceConfigException
 Add or replace a section. If in ConfigManager no section is associated with the given owner token, the section is added as new section. If the ownerToken already has a section associated, the old section is thrown away and replaced by the new one. This affects only new sequences, all existing running sequences will continue using the old sequence definition until they are finished.
@@ -37,14 +33,16 @@ This simply validates if a given security token is valid, this means if it fits 
 Checks if the section contains a sequence with the given name. Please remember: Sequences with syntax error or which are not executable for any reason are not listed anywhere, so this is a valid mechanism to check if a session was loaded properly before using it.
 
 ### getSequenceNames
-    public Set<String> getSequenceNames(LibSequenceCallback callback) throws LibSequenceConfigException
+    public Set<String> getSequenceNames(LibSequenceToken ownerToken) throws LibSequenceConfigException
 Returns a list of all valid sequences contained in the section.
 
 An exception is thrown if you not have successfully loaded the sequences before.
 
 ### preregisterSection
-    public void preregisterSection(LibSequenceCallback callback)
-This creates a dummy section without any sequences. If a section does already exists for this callback, nothing is changed. This function is needed in some circumstances if you wan to publish your sequences in a directory.
+    public void preregisterSection(LibSequenceToken ownerToken, String sectionName)
+Register an empty session. This is normally done, if you need a section-object (e.g. for directory registrations) but want to fill the section with sequences later. If a section for the ownerToken already exists, nothing is changed.
+
+This function is needed in some circumstances if you wan to publish your sequences in a directory.
 
 # Exception
 A _LibSequenceConfigException_ contails the following information:
