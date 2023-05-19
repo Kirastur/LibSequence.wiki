@@ -30,8 +30,8 @@ An exception is thrown if the sequence is not running, e.g. if it is already fin
 Cancel all sequences with a given name. For authorization you must provide your runnerToken-object. The return value is the number of sequences cancelled.
 
 ### findRunningSequences
-    public Set<LibSequenceRunningSequence> findRunningSequences(LibSequenceCallback runnerCallback)
-List all currently running sequences which where started by the given callback, regardles of the sequence-owner.
+    public List<LibSequenceRunningSequence> findRunningSequences(LibSequenceToken runnerToken)
+List all currently running sequences which where started by the given runnerToken, regardless of the sequence-owner.
 
 ### sneakRunningSequencesOwnedByMe
     public Set<LibSequenceRunningSequence> sneakRunningSequencesOwnedByMe(LibSequenceCallback ownerCallback)
