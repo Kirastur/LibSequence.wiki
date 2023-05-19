@@ -17,6 +17,7 @@
 * [[SequencerAPI]]
 > * [[Logger]]
 > * [[RunManager]]
+> * [[ReloadManager]]
 > * [[ConfigManager]]
 > * [[ActionManager]]
 > * [[PlaceholderManager]]
