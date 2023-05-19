@@ -3,12 +3,10 @@ This chapter describes the procedures insde the SequencerAPI witch are communica
 # SequencerAPI
 
 ### executeForeignSequence
-    public LibSequenceRunningSequence executeForeignSequence(
-                                              LibSequenceCallback runnerCallback,
-                                              String securityToken,
-                                              LibSequenceRunOptions runOptions
-                                        ) throws LibSequenceRunException 
-This starts a foreign sequence. The sequence is identified by its SecurityToken. The sequence is running in your plugin context (given by YOUR callback-object), not in the context of the plugin which owns the section resp. the sequence.
+    public LibSequenceRunningSequence executeForeignSequence(ibSequenceToken runnerToken,
+        LibSequenceToken securityToken, LibSequenceRunOptions runOptions)
+        throws LibSequenceRunException 
+This starts a foreign sequence. The sequence is identified by its SecurityToken. The sequence is running in LibSequence plugin context.
 
 An exception is thrown if the security token does not match to any sequence or the sequence could not be started.
 
