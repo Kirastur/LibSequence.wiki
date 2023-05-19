@@ -58,20 +58,22 @@ To help you with developing your own action, we have created a very generic impl
 
 You should overwrite the default functions if you want to customize them.
 
-# Key-based authorization
-To proteced your custom action, you can lock them with a key. Normally this key is created by your plugin using _UUID.randomUUID().toString()_ 
+# Token-based authorization
+To proteced your custom action, you can lock them with a authorizationToken. Normally this token is created by your plugin using 
 
-If you use the ActionGeneric template, you set the key during action creation:
+    LibSequenceToken authorizationToken = new LibSequenceToken();
 
-    protected LibSequenceActionGeneric(String authorizationKey)
+If you use the ActionGeneric template, you set the Token during action creation:
 
-Lateron, if you want to start a sequence containing a private (locked) action, you place a copy of this authorization sting into the _runOption_-object by using _addAuthorizationKey(String newKey)_.
+    protected LibSequenceActionGeneric(LibSequenceToken authorizationToken)
 
-If now someone tries to start the sequence and has not placed the propper authorization key in his runOption-object, the start is denied with a LSRERR_ACTION_AUTH_FAILED LibSequenceRunException.
+Lateron, if you want to start a sequence containing a private (locked) action, you place a copy of this authorization Token into the _runOption_-object by using _addAuthorizationToken(LibSequenceToken authorizationToken)_.
 
-The runOptopns can store more than one authorization key, so a sequence can have more than one locked action with different authorization key each.
+If now someone tries to start the sequence and has not placed the propper authorization Token in his runOption-object, the start is denied with a LSRERR_ACTION_AUTH_FAILED LibSequenceRunException.
 
-If you obmit the auhorizationKey during action creation or set it to "", the action is public.
+The runOptopns can store more than one authorization Token, so a sequence can have more than one locked action with different authorization Tokens each.
+
+If you obmit the auhorizationToken during action creation or set it to null, the action is public.
 
 # Accessing attributes
 As you remember, the name/value pairs associated with the sequence-sep are called _attributes_. Most actions need some attributes to do their work, e.g. a broadcast-action needs the messagetext it should send to all players. In the _execute_ funtion you get the _configStep_-object which contains all information about the current step. You can use the following functions to query the step:
@@ -107,10 +109,6 @@ Get the step number you are currently in.
 ### getRunOptions
     public LibSequenceRunOptions getRunOptions()
 Get the [[runOptions]] for the runnung sequence.
-
-### getPlugin
-    public Plugin getPlugin()
-Get the micecraft plugin for the running sequence. The plugin is taken from the [[Callback]]-object of the sequence-starter.
 
 ### resolvePlaceholder
     public String resolvePlaceholder(String attributeName, String messageText) throws LibSequencePlaceholderException
