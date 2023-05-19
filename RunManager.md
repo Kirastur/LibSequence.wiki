@@ -58,3 +58,6 @@ The following errorCodes are defined:
 * LSRERR_SINGLETON_RUNNING ("The singeton sequence is already running")
 * LSRERR_ACTION_AUTH_FAILED ("At least one action is not authorizing us")
 * LSRERR_CHAIN_RESOLVE_FAILED ("Failed resolving chains")
+
+# Examples
+See [[Logger]] and [[ReloadManager]].
