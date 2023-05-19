@@ -50,6 +50,29 @@ Now you want to add this file to the comfort configfile-reloader and start the s
 
     LibSequence.executeOwnSequence(ownerToken, "test", null);
 
+# Generic sequences
+Supposed you have again a sequence called "test". But now instead of loading the sequence from file, you have already developed a function which creates the ConfigSection on demand, in our example we will name the function "createMyCustomConfigSection". Also you have an existing function "getMyOwnerToken" to get your Token. Now you want to attach the sequece to the reloader. Let's build the Reloader-Object first
 
+    public class MyReloader implements LibSequenceReloader {
 
+        protected LibSequenceReloaderHelper reloaderHelper;
 
+        @Override
+        public void setHelper(LibSequenceReloaderHelper reloaderHelper) {
+            this.reloaderHelper = reloaderHelper;
+        }
+
+        @Override
+	public int reload() throws LibSequenceException {
+            LibSequenceConfigSection newConfigSection = createMyCustomConfigSection();
+            reloaderHelper.setSection(myOwnerToken, newConfigSection);
+            return mySection.getSize();
+        }
+
+        @Override
+        public void clear() {
+            reloaderHelper.removeSection(getMyCOwnerToken);
+        }
+    }
+
+Now we can register this relaoder, load the sequence and start it:
