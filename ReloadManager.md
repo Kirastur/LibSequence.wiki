@@ -33,12 +33,13 @@ An exception is thrown if any of the section-reloads detect a failure (e.g. a sy
 
 # Examples
 ### File based sequences
-Supposed you have developed a plugin called "xxx". For this plugin you already have an existing config file "config.yml". Now you add a section called "sequences" there and place a sequence called "demo":
+Supposed you have developed a plugin called "xxx". For this plugin you already have an existing config file "config.yml". Now you add a section called "sequences" there and place a sequence called "test":
+
     sequences:
         test:
             1:
                 action: broadcast
-                message: This is test
+                message: This is a test
 
 Now you want to add this file to the comfort configfile-reloader and start the sequence once.
 
@@ -46,11 +47,11 @@ Now you want to add this file to the comfort configfile-reloader and start the s
     LibSequenceSequencer sequencerAPI=lsAPI.getSequencer();
 
     LibSequenceToken ownerToken = new LibSequenceToken();
-    sequencerAPI.attachConfigFileToReloader(plugin, ownerToken, "sequences");
+    sequencerAPI.attachConfigFileToReloader(plugin, ownerToken, null, "sequences");
 
-    LibSequence.executeOwnSequence(ownerToken, "test", null);
+    sequencerAPI.executeOwnSequence(ownerToken, "test", null);
 
-# Generic sequences
+### Generic sequences
 Supposed you have again a sequence called "test". But now instead of loading the sequence from file, you have already developed a function which creates the ConfigSection on demand, in our example we will name the function "createMyCustomConfigSection". Also you have an existing function "getMyOwnerToken" to get your Token. Now you want to attach the sequece to the reloader. Let's build the Reloader-Object first
 
     public class MyReloader implements LibSequenceReloader {
@@ -63,16 +64,25 @@ Supposed you have again a sequence called "test". But now instead of loading the
         }
 
         @Override
-	public int reload() throws LibSequenceException {
+        public int reload() throws LibSequenceException {
             LibSequenceConfigSection newConfigSection = createMyCustomConfigSection();
             reloaderHelper.setSection(myOwnerToken, newConfigSection);
-            return mySection.getSize();
+            return newConfigSection.getSize();
         }
 
         @Override
         public void clear() {
-            reloaderHelper.removeSection(getMyCOwnerToken);
+            reloaderHelper.removeSection(getMyOwnerToken());
         }
     }
 
 Now we can register this relaoder, load the sequence and start it:
+
+    LibSequenceAPI lsAPI=LibSequenceProvider.getAPI();
+    LibSequenceSequencer sequencerAPI=lsAPI.getSequencer();
+
+    MyReloader myReloader = new myReloader();
+    sequencerAPI.registerReloader(myReloader);
+    sequencerAPI.reload();
+
+    sequencerAPI.executeOwnSequence(getMyOwnerToken(), "test", null);
