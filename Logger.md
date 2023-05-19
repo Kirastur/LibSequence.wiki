@@ -45,35 +45,12 @@ This is the constructor for the logger-object. The _plugin_ is you minecraft plu
 ### ConsoleNotifications
     public boolean isEnableConsoleNotifications()
     public void setEnableConsoleNotifications(boolean enableConsoleNotifications)
-The Generic Callback has an integrated mechanism to printout all info-messages received through the debugSequence... fuctions to the server-console. With this function you can control this feature. It also effects Placeholder-warnings and check-fail reports. Default is false.
+The Generic Logger has an integrated mechanism to printout all info-messages received through the debugSequence... fuctions to the server-console. With this function you can control this feature. It also effects Placeholder-warnings and check-fail reports. Default is false.
 
 ### InitiatorNotifications
     public boolean isEnableInitiatorNotifications()
     public void setEnableInitiatorNotifications(boolean enableInitiatorNotifications)
 Normally a sequence is started by a chain or by another business logic. The logic starts the sequence and is done, the lateron errors and exceptions are reported to the server console. But for debugging it could be useful if the initiator (CommandSender) also gets a notification that something has failed on the sequence. So you can enable this feature here. Default is false.
-
-### getOwnerName;
-    public String getOwnerName() {
-This simply calls `plugin.getName();`
-
-### getSectionIdentifier
-    protected String getSectionIdentifier()
-Get the section name in the config-file where the sequences are defined in. Per default, this is "sequences".
-
-### getConfigurationSection
-    public ConfigurationSection getConfigurationSection ()
-This defines the bukkit configuraton-file section where the sequences should be read from. If not overwritten it uses the 3rd-party-plugin's config.yml file and searches there for a section which name is taken from _getSectionIdentifier_.
-
-### createConfigSection
-    public LibSequenceConfigSection createConfigSection (LibSequenceActionValidator actionValidator)
-       throws LibSequenceConfigException
-This simply creates the ConfigSection by reading it from a *.yml configuration file. The file source is defined in _getConfigurationSection_.
-
-You do not need to handle the exception, this is done by LibSequence itself.
-
-### scheduleTask
-    public BukkitTask scheduleTask (BukkitRunnable task, Integer wait)
-As described above, this calls only `task.runTaskLater(plugin, wait)`.
 
 ### onCheckFailed
     public void onCheckFailed(LibSequenceRunningSequence sequence, String checkName, String failMessage)
@@ -83,16 +60,12 @@ Print a debug notification to console when a check fails (only if `enableConsole
     public void onPlaceholderWarn(LibSequenceRunningSequence sequence, String attributeName, String valueText)
 This is called as an informational notification only that it may has happend that a placeholder was not resolved during placeholder resolving. If  `enableConsoleNotifications` is set to true, an info-message is printed to the server-console.
 
-### printException
-    public void printException(LibSequenceException e)
-Prints the given exception to the server console,
-
 ### onExecutionError
     public void onExecutionError(LibSequenceRunningSequence secuence, LibSequenceRunException e)
 Print a warning to console when an error occurs during sequence execution. If _InitiatorNotifications_ are enabled, the initiator is also notified.
 
 ### printSequenceMessage
-    public void printSequenceMessage(LibSequenceRunningSequence sequence, String message)
+    protected void printSequenceMessage(LibSequenceRunningSequence sequence, String message)
 Print the given message as _Info_ to the console (only if `enableConsoleNotifications` is set to true).
 
 ### All of `debugSequence...`
