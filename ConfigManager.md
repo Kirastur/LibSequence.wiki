@@ -18,6 +18,15 @@ This removes the section from ConfigManager. All sequences of this sections beco
 
 An exception is thrown if the section could not be removed, e.g. if it does not exists.
 
+### hasSection
+    public boolean hasSection(LibSequenceToken ownerToken)
+Check of the given ownerTpken has already a section associated.
+
+### findOwnSection
+    public LibSequenceConfigSection findOwnSection(LibSequenceToken ownerToken)
+Get the section associated with the given ownerToken.
+
+
 ### getSecurityToken
     public String getSecurityToken (LibSequenceToken ownerToken, String sequenceName) throws LibSequenceConfigException
 With this function you can request a security token. Then you can handover this token to another plugin. With this SecurityToken that plugin can start the sequence even if he has no knowledge about the ownerToken.
