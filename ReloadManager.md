@@ -86,3 +86,8 @@ Now we can register this relaoder, load the sequence and start it:
     sequencerAPI.reload();
 
     sequencerAPI.executeOwnSequence(getMyOwnerToken(), "test", null);
+
+# Notes
+1. The ConfigFile reloader does automatically load the sequences on attach. If you provide you own reloader, you must manually call "reload()"
+2. If the LibSequenceProvider is set, the ConfigFile does automatically performs a "Plugin.reloadConfig()" before attaching or reloading. This is not done during startup to prevent a double-loading.
+
