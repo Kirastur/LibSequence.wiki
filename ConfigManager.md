@@ -56,11 +56,12 @@ This function is needed in some circumstances if you wan to publish your sequenc
 # Exception
 A _LibSequenceConfigException_ contails the following information:
 
+* String sectionName
 * String sequenceName
 * int stepNr
 * LibSequenceConfigErrors errorCode
 
-and also the properites inherited from LibSequenceException (errorDetailText, cause). The LibSequenceException "contextName" is automatically build from _sequenceName_ and _stepNr_.
+and also the properites inherited from LibSequenceException (errorDetailText, cause). The LibSequenceException "contextName" is automatically build from _sectionName_, _sequenceName_ and _stepNr_.
 
 # Error Codes
 The following errorCodes are defined:
@@ -75,6 +76,7 @@ The following errorCodes are defined:
 * LSCERR_SEQUENCE ("Cannot identify sequence")
 * LSCERR_SECTION_NOT_FOUND ("Section not found")
 * LSCERR_SECTION_ALREADY_EXISTS ("Section already exists")
-* LSCERR_NO_CONFIGFILE ("Section not found in configfile")
+* LSCERR_NO_CONFIGSECTION("Section not found in configfile or YAML syntax error"),
+* LSCERR_NO_CONFIGFILE ("File not found")
 * LSCERR_SECTION_GENERATION_ERROR ("Cannot get section generation data")
 * LSCERR_NOT_AUTHORIZED ("Unauthorized access")
