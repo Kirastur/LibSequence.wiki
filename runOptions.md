@@ -17,5 +17,5 @@ The "check" action performs its checks against the given initiator.
 A sequence set to Singleton can run only once at the same time.
 
 ### addAuthorizationKey
-    public void addAuthorizationKey(String newKey)
-Set an authorization key. An authorization key is normally gnerated using "UUID.randomUUID().toString()". It can be useded lateron by the action "isAuthorized" function to verify that the sequence is allowed to use this action.
+    public void addAuthorizationKey(LibSequenceToken newToken)
+Set an authorization key. It is used by some actions to verify that the sequence is allowed to use this action. 
