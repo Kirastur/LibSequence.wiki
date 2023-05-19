@@ -1,8 +1,8 @@
 # Overview
-The Callback-object is needed in circumstances where the LibSequences must request further information from the owner or caller of a sequence. It is also used for sending notifications from the LibSequence to the owner plugin.
+Tne LibSequence does not print errormessages itself. Instead it uses a "logger" object. You can write your own logger or use the Default Logger (see below) which writes the logmessages to the console.
 
-# Abstract Callback Interface
-The Callback is designed as an abstract interface. You need to implement the following procedures:
+# Abstract Logger Interface
+The **LibSequenceLogger** is designed as an abstract interface. You need to implement the following procedures:
 
 ### createConfigSection
     public LibSequenceConfigSection createConfigSection (LibSequenceActionValidator actionValidator)
