@@ -3,7 +3,8 @@ This chapter describes the procedures insde the SequencerAPI witch are communica
 # SequencerAPI
 
 ### setSection
-    public void setSection(LibSequenceToken ownerToken, LibSequenceConfigSection newSection) throws LibSequenceConfigException
+    public void setSection(LibSequenceToken ownerToken, LibSequenceConfigSection newSection)
+        throws LibSequenceConfigException
 Add or replace a section. If in ConfigManager no section is associated with the given owner token, the section is added as new section. If the ownerToken already has a section associated, the old section is thrown away and replaced by the new one. This affects only new sequences, all existing running sequences will continue using the old sequence definition until they are finished.
 
 This is the first API call you must perform. It creates a new section inside the ConfigManager. As a result, the callback procedure _createConfigSection_ is called so to the sequences get loaded for the first time.
