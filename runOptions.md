@@ -22,5 +22,5 @@ Set an authorizationToken. It is used by some actions to verify that the sequenc
 
 ### setLogger
     public void setLogger(LibSequenceLogger logger)
-Se a new [[logger]].
+Set a new [[logger]].
 
