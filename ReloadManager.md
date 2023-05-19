@@ -25,3 +25,8 @@ Register an new Reloader. See the example below.
     public void unregisterReloader(LibSequenceReloader oldReloader)
 Unregister an existing Reloader.
 
+### reload
+    public int reload() throws LibSequenceException
+Reloads all sequences. The return-value is the number of sequences loaded.
+
+An exception is thrown if any of the section-reloads detect a failure (e.g. a syntax error in sequence definition).
