@@ -15,7 +15,7 @@
 * [[ControlAPI]]
 * [[DirectoryAPI]]
 * [[SequencerAPI]]
-> * [[Callback]]
+> * [[Logger]]
 > * [[ConfigManager]]
 > * [[RunManager]]
 > * [[ActionManager]]
