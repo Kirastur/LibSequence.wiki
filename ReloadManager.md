@@ -1,0 +1,15 @@
+Even if you can load sequences manually by creating the section-object and register it at the [[ConfigManager]], it's best to automate this using ths ReloadManager. You implement the LibSequenceReloader interface, place your code for reloading there, and register this Reloader to the ReloadManager. 
+
+To make things simpler, we have implemented a _ConfigFile_ Reloader which loads sequences from a YAML file in the plugin's config directory, e.g. the _config.yml_
+
+### attachConfigFileToReloader
+    public int attachConfigFileToReloader(Plugin plugin,
+        LibSequenceToken ownerToken, String fileName,
+        String fileSection) throws LibSequenceConfigException
+
+Add a section to the reloader. The section gets automatically loaded.
+* **plugin**: The plugin defines the data directory in the filesystem where the YAML file reside. The plugin name is also used as the section name.
+* **ownerToken**: You must create an ownerToken first which will be used as an authentication handler to this section
+* **fileName**: The file where the sequences should be read from. Can be NULL or "" if it's the default config.yml
+* **fileSection**: Section inside the file where the sequences are stored. We suggest to use "sequences". If empty the root section is used.
+
