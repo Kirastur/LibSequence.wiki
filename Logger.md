@@ -1,29 +1,13 @@
 # Overview
-Tne LibSequence does not print errormessages itself. Instead it uses a "logger" object. You can write your own logger or use the Default Logger (see below) which writes the logmessages to the console.
+Sequence are running asynchron, this means you only start the sequence and the sequence is running in the background while you can perform other tasks (The sequence is still running in the Java Main Thread, so the sequence can use all Minecraft API functions). But this also means, the intiator of the seuence can get a feedback only for the successful start of the sequence, but not the successful execution.
+Tne LibSequence does not print errormessages itself.  Instead messages created during execution are sent via this logger. You can write your own logger or use the Default Logger (see below) which writes the logmessages to the console.
 
 # Abstract Logger Interface
 The **LibSequenceLogger** is designed as an abstract interface. You need to implement the following procedures:
 
-### createConfigSection
-    public LibSequenceConfigSection createConfigSection (LibSequenceActionValidator actionValidator)
-       throws LibSequenceConfigException
-The LibSequence calls this function every time the sequence definition must be read from source. This happens the first time direct afterwards a 3rd-party-plugin creates a new section or commands the LibSequence to reload the sequence definition.
-
-Normally, the load process is under complete control of the 3rd-party-plugin, but we have implemented some helper function e.g. for reading the definitions from a *.yml file or from a nested Java Map object (see below).
-
-The **actionValidator** is needed during this build process, so the procedure must simply store it and hand it over to the ConfigManager.
-
-### getOwnerName
-    public String getOwnerName()
-Normally this function should simply call `plugin.getName()` to get the name of the plugin. This is only needed for some error-messages.
-
-### scheduleTask
-    public BukkitTask scheduleTask (BukkitRunnable task, Integer wait)
-Normally this function should simply call `task.runTaskLater(plugin, wait)`. This is needed because the LibSecquence is not aware of the _Plugin_ object.
-
 ### onExecutionError
     public void onExecutionError (LibSequenceRunningSequence secuence, LibSequenceRunException e)
-The LibSequence Plugin does not write itself any warnings or errors to console output or other destinations. Instead the LibSequence calls this callback procedure. Then the 3rd-party-plugin is responsible for handling the error, e.g. printing a message to the console.
+This procedure is called when an error occures while a sequence executes. The the 3rd-party-plugin is responsible for handling the error, e.g. printing a message to the console.
 
 ### onCheckFailed
     public void onCheckFailed(LibSequenceRunningSequence sequence, String checkName, String failMessage)
