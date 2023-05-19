@@ -30,3 +30,26 @@ Unregister an existing Reloader.
 Reloads all sequences. The return-value is the number of sequences loaded.
 
 An exception is thrown if any of the section-reloads detect a failure (e.g. a syntax error in sequence definition).
+
+# Examples
+### File based sequences
+Supposed you have developed a plugin called "xxx". For this plugin you already have an existing config file "config.yml". Now you add a section called "sequences" there and place a sequence called "demo":
+    sequences:
+        test:
+            1:
+                action: broadcast
+                message: This is test
+
+Now you want to add this file to the comfort configfile-reloader and start the sequence once.
+
+    LibSequenceAPI lsAPI=LibSequenceProvider.getAPI();
+    LibSequenceSequencer sequencerAPI=lsAPI.getSequencer();
+
+    LibSequenceToken ownerToken = new LibSequenceToken();
+    sequencerAPI.attachConfigFileToReloader(plugin, ownerToken, "sequences");
+
+    LibSequence.executeOwnSequence(ownerToken, "test", null);
+
+
+
+
