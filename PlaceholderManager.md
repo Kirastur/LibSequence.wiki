@@ -1,5 +1,5 @@
 # Overview
-The PlaceholderManager treats the resolvement of placeholders. For this it manages a list of resolvers. Together with LibSequence there are two out-of-the-box resolvers included:
+The PlaceholderManager treats the resolvement of [[Placeholders]]. For this it manages a list of resolvers. Together with LibSequence there are two out-of-the-box resolvers included:
 
 * Local Placeholders (defined in the runOptions)
 * PlaceholderAPI
