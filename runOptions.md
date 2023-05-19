@@ -16,6 +16,6 @@ The "check" action performs its checks against the given initiator.
     public void setSingleton(boolean singleton)
 A sequence set to Singleton can run only once at the same time.
 
-### addAuthorizationKey
-    public void addAuthorizationKey(LibSequenceToken newToken)
-Set an authorization key. It is used by some actions to verify that the sequence is allowed to use this action. 
+### addAuthorizationToken
+    public void addAuthorizationToken(LibSequenceToken newToken)
+Set an authorizationToken. It is used by some actions to verify that the sequence is allowed to use this action. 
