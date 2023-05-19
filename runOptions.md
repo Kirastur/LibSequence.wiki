@@ -19,3 +19,8 @@ A sequence set to Singleton can run only once at the same time.
 ### addAuthorizationToken
     public void addAuthorizationToken(LibSequenceToken newToken)
 Set an authorizationToken. It is used by some actions to verify that the sequence is allowed to use this action. 
+
+### setLogger
+    public void setLogger(LibSequenceLogger logger)
+Se a new [[logger]].
+
