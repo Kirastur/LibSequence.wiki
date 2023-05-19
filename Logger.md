@@ -70,3 +70,22 @@ Print the given message as _Info_ to the console (only if `enableConsoleNotifica
 
 ### All of `debugSequence...`
 A string containing a debug message is created and then _printSequenceMessage_ is called.
+
+# Example
+The following code starts a sequence called "demo" from the directory and enable debug messages to be print out to the console using the plugin's minecraft logger:
+
+    LibSequenceAPI lsAPI = LibSequenceProvider.getAPI();
+    LibSequenceDirectory DirectoryAPI = lsAPI.getDirectory();
+
+    LibSequenceToken runnerToken = new LibSequenceToken();
+    LibSequenceRunOptions runOptions = new LibSequenceRunOptions();
+
+    LibSequenceLogger logger = new LibSequenceLogger(plugin);
+    logger.setEnableConsoleNotifications(true);
+    runOptions.setLogger(logger);
+
+    try {
+        execute(runnerToken, "demo", runOptions);
+    } catch (LibSequenceDirectoyException e) {
+        plugin.getLogger().warning(e.getMessageCascade());
+    }
