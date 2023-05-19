@@ -13,7 +13,15 @@ Add a section to the reloader. The section gets automatically loaded.
 * **fileName**: The file where the sequences should be read from. Can be NULL or "" if it's the default config.yml
 * **fileSection**: Section inside the file where the sequences are stored. We suggest to use "sequences". If empty the root section is used.
 
-###detachConfigFileFromReloader
+### detachConfigFileFromReloader
     public void detachConfigFileFromReloader(LibSequenceToken ownerToken)
 Remove a config file section from the reloader.
+
+### registerReloader
+    public void registerReloader(LibSequenceReloader newReloader)
+Register an new Reloader. See the example below.
+
+### unregisterReloader
+    public void unregisterReloader(LibSequenceReloader oldReloader)
+Unregister an existing Reloader.
 
