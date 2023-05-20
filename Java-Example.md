@@ -43,37 +43,16 @@ Now let's get a bit in deeper. Suppose you want to set an initiator (e.g. one st
     }
 
 
+In the next example we want to publish a new sequence in the directory and start it. 
+Copy the complete "sequences" section fom LibSequence's config.yml to your plugin's config.yml and rename the sequence form "demo" to "test" the. Now we can use the follwing code:
 
+    LibSequenceAPI lsAPI=LibSequenceProvider.getAPI();
+    LibSequenceSequencer sequencerAPI=lsAPI.getSequencer();
 
-In this exampe we have set the runOption to NULL. If you want to handober custom parameters to the seqzence (for example setting an initiator, see the example in the [[directroy]] chapter.
+    LibSequenceToken ownerToken = new LibSequenceToken();
+    sequencerAPI.attachConfigFileToReloader(plugin, ownerToken, null, "sequences");
 
-Copy the complete "sequences" section fom LibSequence's config.yml to your plugin's config.yml (so you can use the "demo" sequence inside of your own plugin). Then include the following code in your plugin:
-
-    // Get the LibSequence Sequencer API     
-    LibSequenceSequencer sqSequencer = LibSequenceProvider.getAPI().getSequencer();
-	
-    // Generate the callback object with all defaults
-    // Replace "plugin" with your plugin object
-    LibSequenceCallback sqCallback = new LibSequenceCallbackGeneric(plugin);
-
-    try {
-        // Load the sequence definition
-        sqSequencer.loadSection(sqCallback);
-
-        // Set the Options
-        LibSequenceRunOptions runOptions = new LibSequenceRunOptions();
-        // Add needed options here (or leave it blank)
- 
-        // Start the sequence
-        LibSequenceRunningSequence runningSequence = sqSequencer.executeOwnSequence(sqCallback, "demo", runOptions);
-
-        // Unload the sequence definition
-        // It is safe to unload while the sequence is still running
-        sqSequencer.removeSection(sqCallback);
-
-    } catch (LibSequenceException e) {
-        plugin.getLogger().warning(e.getMessageCascade());
-    }
+    sequencerAPI.executeOwnSequence(ownerToken, "test", null);
 
 
 ## Ragnarök
