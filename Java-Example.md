@@ -1,4 +1,27 @@
 ## First example
+For our first example we want to start the out-of-the-box sequence "demo" frum the LibSequence config.yml. With the default configuration settings this sequence is automatically published in the public directory.
+
+If you want to use the High-Level Control API, you can use the folling code
+
+    LibSequenceAPI lsAPI = LibSequenceProvider.getAPI();
+    LibSequenceController controlAPI = lsAPI.getController();
+
+    String resultString =  controllAPI.execute("demo", null);
+    plugin.getLogger().info(resultString);
+
+If you want to do the same thing with the DirectoryAPI, you can use
+
+    LibSequenceAPI lsAPI = LibSequenceProvider.getAPI();
+    LibSequenceDirectory DirectoryAPI = lsAPI.getDirectory();
+    
+    LibSequenceToken runnerToken = new LibSequenceToken();
+
+    try {
+        execute(runnerToken, "demo", null);
+    } catch (LibSequenceDirectoyException e) {
+        plugin.getLogger().warning(e.getMessageCascade());
+    }
+
 
 Copy the complete "sequences" section fom LibSequence's config.yml to your plugin's config.yml (so you can use the "demo" sequence inside of your own plugin). Then include the following code in your plugin:
 
