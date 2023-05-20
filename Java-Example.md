@@ -22,6 +22,30 @@ If you want to do the same thing with the DirectoryAPI, you can use
         plugin.getLogger().warning(e.getMessageCascade());
     }
 
+Now let's get a bit in deeper. Suppose you want to set an initiator (e.g. one step in the sequence will send a message only to him) and want the logger to print debug-messages in the context of your plugin, you could extend the exampe as follows:
+
+    LibSequenceAPI lsAPI = LibSequenceProvider.getAPI();
+    LibSequenceDirectory DirectoryAPI = lsAPI.getDirectory();
+    
+    LibSequenceToken runnerToken = new LibSequenceToken();
+
+    LibSequenceRunOptions runOptions = new LibSequenceRunOptions();
+    runOptions.setInitiator(commandSender);
+    
+    LibSequenceLogger logger = new LibSequenceLogger(plugin);
+    logger.setEnableConsoleNotifications(true);
+    runOptions.setLogger(logger);
+
+    try {
+        execute(runnerToken, "demo", runOptions);
+    } catch (LibSequenceDirectoyException e) {
+        plugin.getLogger().warning(e.getMessageCascade());
+    }
+
+
+
+
+In this exampe we have set the runOption to NULL. If you want to handober custom parameters to the seqzence (for example setting an initiator, see the example in the [[directroy]] chapter.
 
 Copy the complete "sequences" section fom LibSequence's config.yml to your plugin's config.yml (so you can use the "demo" sequence inside of your own plugin). Then include the following code in your plugin:
 
