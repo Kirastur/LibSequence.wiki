@@ -1,7 +1,7 @@
 ## First example
-For our first example we want to start the out-of-the-box sequence "demo" frum the LibSequence config.yml. With the default configuration settings this sequence is automatically published in the public directory.
+For our first example we want to start the out-of-the-box sequence "demo" from the LibSequence config.yml. With the default configuration settings this sequence is automatically published in the public directory, so we can access it from there.
 
-If you want to use the High-Level Control API, you can use the folling code
+If you want to use the High-Level Control API, you can use the folling code:
 
     LibSequenceAPI lsAPI = LibSequenceProvider.getAPI();
     LibSequenceController controlAPI = lsAPI.getController();
@@ -9,7 +9,7 @@ If you want to use the High-Level Control API, you can use the folling code
     String resultString =  controllAPI.execute("demo", null);
     plugin.getLogger().info(resultString);
 
-If you want to do the same thing with the DirectoryAPI, you can use
+If you want to do the same thing with the DirectoryAPI, you can use:
 
     LibSequenceAPI lsAPI = LibSequenceProvider.getAPI();
     LibSequenceDirectory DirectoryAPI = lsAPI.getDirectory();
@@ -43,7 +43,7 @@ Now let's get a bit in deeper. Suppose you want to set an initiator (e.g. one st
     }
 
 
-In the next example we want to publish a new sequence in the directory and start it. 
+In the next example we want load a new sequence and start it, using the sequencerAPI.
 Copy the complete "sequences" section fom LibSequence's config.yml to your plugin's config.yml and rename the sequence form "demo" to "test" the. Now we can use the follwing code:
 
     LibSequenceAPI lsAPI=LibSequenceProvider.getAPI();
