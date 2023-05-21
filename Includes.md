@@ -3,7 +3,7 @@ Some actions (like _notify_ and _title_) act on a list of players, not only on a
 
 ## include_region
     include_region: <WorldGuard Region Name>
-Add all players which are crurrently staying inside the given WorldGuard region. This check is only avail if LibSequence has detected the WorldGuard Plugin at system-start. Together with the inverse operator "!" it adds all players _outside_ the region.
+Add all players which are currently staying inside the given WorldGuard region. This check is only avail if LibSequence has detected the WorldGuard Plugin at system-start. Together with the inverse operator "!" it adds all players _outside_ the region.
 
 ## include_permission
     include_permission: <permission>
@@ -11,7 +11,7 @@ Add all players with the given permission. The check is done using the normal mi
 
 ## include_console
     include_console: <condition>
-If the _condition_ returns true, the server console ("CONSOLE") ist added to the list.
+If the _condition_ returns true, the server console ("CONSOLE") is added to the list.
 
 You can just say "yes" here, or you can write a more sophisticated _condition_ including placeholders. Please see [[Conditions]] for more information.
 
@@ -25,10 +25,9 @@ For the _condition_ you can just say "yes" here, or you can write a more sophist
 
 The inverse operator "!" only inverts the condition, not the player-list.
 
-
 ## include_initiator
     include_initiator: <Condition>
-If the _condition_ returns true, the initiator ist added to the list. The initiator is the player, item, block or console who started the sequence. If the chain resolver is active, the initiator is the real player triggering the sequence (e.g. Player => Button => CommandBlock => Sequence).
+If the _condition_ returns true, the initiator is added to the list. The initiator is the player, item, block or console who started the sequence. If the chain resolver is active, the initiator is the real player triggering the sequence (e.g. Player => Button => CommandBlock => Sequence).
 
 You can just say "yes" here, or you can write a more sophisticated _condition_ including placeholders. Please see [[Conditions]] for more information.
 
@@ -54,7 +53,7 @@ Include all players in the given world, e.g. "world", "world_nether" or "world_t
 
 ## include_all
     include_all: <Condition>
-if the Condition is true (e.g. set to "yes"), all players are added. This is usefull, if you want to substract specific players using the "-" operator.
+if the Condition is true (e.g. set to "yes"), all players are added. This is useful, if you want to subract specific players using the "-" operator.
 
 
 # Operators
