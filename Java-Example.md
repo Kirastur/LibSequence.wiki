@@ -32,7 +32,7 @@ Now let's get a bit in deeper. Suppose you want to set an initiator (e.g. one st
     LibSequenceRunOptions runOptions = new LibSequenceRunOptions();
     runOptions.setInitiator(commandSender);
     
-    LibSequenceLogger logger = new LibSequenceLogger(plugin);
+    LibSequenceLoggerDefault logger = new LibSequenceLoggerDefault(plugin);
     logger.setEnableConsoleNotifications(true);
     runOptions.setLogger(logger);
 
