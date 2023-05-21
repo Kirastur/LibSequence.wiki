@@ -31,6 +31,12 @@ Reloads all sequences. The return-value is the number of sequences loaded.
 
 An exception is thrown if any of the section-reloads detect a failure (e.g. a syntax error in sequence definition).
 
+# Events
+An event is thrown after all sequences are reloaded
+
+    LibSequenceReloadedEvent(LibSequenceActionValidator actionValidator, int count,
+        LibSequenceException lastException)
+
 # Examples
 ### File based sequences
 Supposed you have developed a plugin called "xxx". For this plugin you already have an existing config file "config.yml". Now you add a section called "sequences" there and place a sequence called "test":
