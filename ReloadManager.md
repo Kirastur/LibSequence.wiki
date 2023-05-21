@@ -13,6 +13,12 @@ Add a section to the reloader. The section gets automatically loaded.
 * **fileName**: The file where the sequences should be read from. Can be NULL or "" if it's the default config.yml
 * **fileSection**: Section inside the file where the sequences are stored. We suggest to use "sequences". If empty the root section is used.
 
+### partialReloadFromConfigFile
+    public int partialReloadFromConfigFile(LibSequenceToken ownerToken)
+        throws LibSequenceException
+
+Reload the sequences from a specific file.
+
 ### detachConfigFileFromReloader
     public void detachConfigFileFromReloader(LibSequenceToken ownerToken)
 Remove a config file section from the reloader.
@@ -35,7 +41,7 @@ An exception is thrown if any of the section-reloads detect a failure (e.g. a sy
 An event is thrown after all sequences are reloaded
 
     LibSequenceReloadedEvent(LibSequenceActionValidator actionValidator, int count,
-        LibSequenceException lastException)
+        boolean isPartial, LibSequenceException lastException)
 
 # Examples
 ### File based sequences
