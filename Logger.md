@@ -85,7 +85,7 @@ The following code starts a sequence called "demo" from the directory and enable
     LibSequenceToken runnerToken = new LibSequenceToken();
     LibSequenceRunOptions runOptions = new LibSequenceRunOptions();
 
-    LibSequenceLogger logger = new LibSequenceLogger(plugin);
+    LibSequenceLoggerDefault logger = new LibSequenceLoggerDefault(plugin);
     logger.setEnableConsoleNotifications(true);
     runOptions.setLogger(logger);
 
