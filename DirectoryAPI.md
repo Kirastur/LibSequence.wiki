@@ -90,6 +90,12 @@ Register the ownerToken as distributor, attach the given config-file and -sectio
 * **fileName**: The file where the sequences should be read from. Can be NULL or "" if it's the default config.yml
 * **fileSection**: Section inside the file where the sequences are stored. We suggest to use "sequences". If empty the root section is used.
 
+### partialReloadFromConfigFile
+    public int partialReloadFromConfigFile(LibSequenceToken ownerToken)
+        throws LibSequenceException
+
+Reload the sequences from a specific file.
+
 ### registerContributor
     public void registerContributor(LibSequenceToken ownerToken, String sectionName,
         LibSequenceDirectoryOptions directoryOptions) throws LibSequenceDirectoryException
