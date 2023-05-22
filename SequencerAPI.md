@@ -10,7 +10,7 @@ A section is a set of sequences delivered by a single source. Normally every plu
 All sequences of a section have the same "owner". Only the owner can start, cancel or modify a sequence. The owner can create a "securityToken" for the sequence and give this token to other plugins, so they are able to start the sequence even if they are not the owner.
 
 # Token
-Each section is identified by its ownerToken. The [[Token]] is needed to perform administrative operation on the section.
+Each section is identified by its ownerToken. [[Tokens]] are needed to perform administrative operation on the section.
 
 # Actions
 Custom actions are also added using the the SequencerAPI. But this is covered is a separate chapter [[Custom Actions]].
