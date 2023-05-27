@@ -26,7 +26,7 @@ All of these functions are described in the chapter about the [[ActionManager]].
 ## onInit, onCancel, onFinish
 This is only a notification that a new sequence has started, cancelled or finished. These functions is called regardless if the newly started sequence contains you custom action or not. In most cases you can simply return here.
 
-We can guarantee that you receive either an onCancel or onFinish for every running sequence.
+We can guarantee that you receive either an onCancel or onFinish for every running sequence, except server shutdown.
 
 ### skipAttributeVerification
 It's best to return FALSE here, so you cou can get the advantage of the automatic Syntax Validator
