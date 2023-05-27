@@ -18,6 +18,13 @@ This starts a sequence with the given name. For authorization you must provide y
 
 An exception is thrown if for some circumstances the sequence could not be started, e.g. if there is no sequence with the given name or the sequence has not passed the syntax valdation.
 
+### executeSequence
+    public LibSequenceRunningSequence executeSequence(LibSequenceToken runnerToken,
+        LibSequenceConfigSequence configSequence, LibSequenceToken securityToken, LibSequenceRunOptions runOptions)
+        throws LibSequenceRunException 
+
+This starts the explicit given sequence. There is no need that the sequence is placed in a ConfigSecion or Directory. You can even build the sequence on the fly just before, by creating a new ConfigSequence object.
+
 ### cancelSequence
     public void cancelSequence(LibSequenceRunningSequence runningSequence)
        throws LibSequenceRunException
