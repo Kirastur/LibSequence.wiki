@@ -90,6 +90,12 @@ Register the ownerToken as distributor, attach the given config-file and -sectio
 * **fileName**: The file where the sequences should be read from. Can be NULL or "" if it's the default config.yml
 * **fileSection**: Section inside the file where the sequences are stored. We suggest to use "sequences". If empty the root section is used.
 
+### addSequencesFromFileLater
+    public boolean addSequencesFromFileLater(Plugin plugin, LibSequenceToken ownerToken, String fileName,
+        String fileSection)
+
+The same, but loads the sequences one minecraft tick later. This is needed only for server start to take care that all custom actions are loaded before the sequences perform their syntax check.
+
 ### partialReloadFromConfigFile
     public int partialReloadFromConfigFile(LibSequenceToken ownerToken)
         throws LibSequenceException
