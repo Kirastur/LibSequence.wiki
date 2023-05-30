@@ -17,3 +17,9 @@ For support please contact us at discord https://discord.gg/MBJjqUHQHR
 
 ## Homepage
 https://www.spigotmc.org/resources/libsequence.90664
+
+## What next?
+For the next versions of LibSequence we are planning the following features:
+* Sequence follows the player when he changes server (bungeecord)
+* Addon for Integration in BetonQuest
+* Addon for Integration in LuckPerms (start a sequence when group or permission for a player changes)
